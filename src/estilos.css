@@ -1,0 +1,196 @@
+:root {
+  --color-fondo: #1b2838;
+  --color-panel: #233447;
+  --color-texto: #e8eef4;
+  --color-acento: #ffcb05; /* amarillo Pokémon */
+  --color-acento-oscuro: #3b4cca; /* azul Pokémon */
+  --color-acierto: #4caf50;
+  --color-fallo: #e53935;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+}
+
+.aplicacion {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cabecera h1 {
+  margin: 0;
+  color: var(--color-acento);
+  font-size: 1.6rem;
+}
+
+.progreso {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.enunciado,
+.combate,
+.taller {
+  background: var(--color-panel);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.enunciado h2 {
+  margin: 0 0 0.25rem;
+}
+
+.saber {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  opacity: 0.85;
+}
+
+.combate {
+  display: flex;
+  justify-content: center;
+}
+
+.escena {
+  padding: 1rem 2rem;
+}
+
+.sprite {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.editor {
+  border: 2px solid #34506b;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cm-editor {
+  max-height: 280px;
+  font-size: 0.95rem;
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.boton-ejecutar {
+  margin-top: 1rem;
+  background: var(--color-acento);
+  color: #1b2838;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton-ejecutar:hover {
+  filter: brightness(1.05);
+}
+
+.feedback {
+  margin: 1rem 0 0;
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+
+.feedback-acierto {
+  color: var(--color-acierto);
+}
+
+.feedback-fallo {
+  color: var(--color-fallo);
+}
+
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navegacion button {
+  background: var(--color-acento-oscuro);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.navegacion button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Animaciones de feedback sobre el sprite del Pokémon */
+.sprite.acierto {
+  animation: rebote 0.6s ease;
+}
+
+.sprite.fallo {
+  animation: sacudida 0.5s ease;
+}
+
+@keyframes rebote {
+  0%,
+  100% {
+    transform: translateY(0);
+    filter: drop-shadow(0 0 0 rgba(76, 175, 80, 0));
+  }
+  30% {
+    transform: translateY(-24px) scale(1.05);
+    filter: drop-shadow(0 0 12px rgba(76, 175, 80, 0.9));
+  }
+  60% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sacudida {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: drop-shadow(0 0 0 rgba(229, 57, 53, 0));
+  }
+  20% {
+    transform: translateX(-12px);
+    filter: drop-shadow(0 0 10px rgba(229, 57, 53, 0.9));
+  }
+  40% {
+    transform: translateX(12px);
+  }
+  60% {
+    transform: translateX(-8px);
+  }
+  80% {
+    transform: translateX(8px);
+  }
+}
