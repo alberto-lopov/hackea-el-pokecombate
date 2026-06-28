@@ -91,8 +91,13 @@ body {
 }
 
 .cm-editor {
-  max-height: 280px;
+  min-height: 200px;
+  max-height: 320px;
   font-size: 0.95rem;
+}
+
+.cm-scroller {
+  overflow: auto;
 }
 
 .cm-editor.cm-focused {
