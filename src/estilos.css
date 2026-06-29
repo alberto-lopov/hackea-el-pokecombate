@@ -176,16 +176,16 @@ body {
   transition: width 0.4s ease;
 }
 
-.barra-vida {
+.barra-vida-alta {
   background: var(--color-acierto);
 }
 
-.barra-ataque {
+.barra-vida-media {
   background: var(--color-acento);
 }
 
-.barra-defensa {
-  background: var(--color-acento-oscuro);
+.barra-vida-baja {
+  background: var(--color-fallo);
 }
 
 .editor {

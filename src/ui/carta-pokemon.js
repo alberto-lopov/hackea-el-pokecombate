@@ -1,12 +1,16 @@
 import { LitElement, html } from 'lit';
 import { obtenerSprite } from '../motor/sprites.js';
 
-// Referencia para dibujar las barras de ataque y defensa (la vida usa su propia
-// vidaMaxima). No es un tope del juego, solo una escala visual de la barra.
-const STAT_MAXIMO = 150;
-
 function porcentaje(valor, maximo) {
   return Math.max(0, Math.min(100, (valor / maximo) * 100));
+}
+
+// Color de la barra de PS según la vida restante: verde por defecto, amarillo
+// por debajo del 50 % y rojo por debajo del 25 %.
+function claseVida(porcentajeVida) {
+  if (porcentajeVida < 25) return 'barra-vida-baja';
+  if (porcentajeVida < 50) return 'barra-vida-media';
+  return 'barra-vida-alta';
 }
 
 // Carta de un Pokémon: nombre, tipo, sprite y stats (PS, ataque, defensa) con
@@ -57,6 +61,8 @@ export class CartaPokemon extends LitElement {
     const pokemon = this.pokemon;
     if (!pokemon) return html``;
 
+    const porcentajeVida = porcentaje(pokemon.vida, pokemon.vidaMaxima);
+
     return html`
       <article class="carta ${this.animacion}">
         <header class="carta-cabecera">
@@ -71,28 +77,28 @@ export class CartaPokemon extends LitElement {
         </div>
 
         <dl class="carta-stats">
-          ${this.stat('PS', `${pokemon.vida}/${pokemon.vidaMaxima}`, pokemon.vida, pokemon.vidaMaxima, 'barra-vida')}
-          ${this.stat('Ataque', pokemon.ataque, pokemon.ataque, STAT_MAXIMO, 'barra-ataque')}
-          ${this.stat('Defensa', pokemon.defensa, pokemon.defensa, STAT_MAXIMO, 'barra-defensa')}
+          <div class="stat stat-vida">
+            <dt>PS</dt>
+            <dd>
+              <span class="stat-numero">${pokemon.vida}/${pokemon.vidaMaxima}</span>
+              <span class="barra">
+                <span
+                  class="barra-relleno ${claseVida(porcentajeVida)}"
+                  style="width:${porcentajeVida}%"
+                ></span>
+              </span>
+            </dd>
+          </div>
+          <div class="stat">
+            <dt>Ataque</dt>
+            <dd><span class="stat-numero">${pokemon.ataque}</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Defensa</dt>
+            <dd><span class="stat-numero">${pokemon.defensa}</span></dd>
+          </div>
         </dl>
       </article>
-    `;
-  }
-
-  stat(etiqueta, texto, valor, maximo, claseBarra) {
-    return html`
-      <div class="stat">
-        <dt>${etiqueta}</dt>
-        <dd>
-          <span class="stat-numero">${texto}</span>
-          <span class="barra">
-            <span
-              class="barra-relleno ${claseBarra}"
-              style="width:${porcentaje(valor, maximo)}%"
-            ></span>
-          </span>
-        </dd>
-      </div>
     `;
   }
 }
