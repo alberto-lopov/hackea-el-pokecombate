@@ -14,11 +14,12 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 ## 2. Visualización de combate (cartas)
 
-- [ ] Componente `carta-pokemon`: sprite + nombre + stats, con los stats **reactivos** (reflejan los cambios que produce el código del alumno). Sustituye la animación simple del sprite y la idea Showdown.
-- [ ] `ejecutarEjercicio` devuelve el mundo final para que la carta refleje el resultado.
-- [ ] Soportar varios Pokémon en escena (el nuestro y el rival del Team Rocket).
-- [x] Sprite del Pokémon vía PokéAPI con caché en memoria.
-- [x] Animaciones CSS de acierto y fallo (provisional, sobre el sprite).
+- [x] Componente `carta-pokemon`: sprite + nombre + tipo + stats (PS, ataque, defensa) con barras. Los stats son **reactivos**: reflejan los cambios que produce el código del alumno.
+- [x] El código se ejecuta sobre un "mundo de muestra" (`ejecutarEnMundo` en `motor/ejecutar.js`) para que la carta muestre el estado resultante, aunque la validación no se supere.
+- [x] Sprite del Pokémon vía PokéAPI con caché en memoria (la carta carga el suyo desde el nombre).
+- [x] Animaciones CSS de acierto y fallo (ahora sobre la carta).
+- [~] Soportar varios Pokémon en escena: el render ya pinta una carta por Pokémon del mundo; falta el contenido con un rival (Team Rocket).
+- [ ] Resaltar el stat concreto que cambia (flash al variar un número), como refuerzo visual.
 
 ## 3. Navegación y pantallas
 
