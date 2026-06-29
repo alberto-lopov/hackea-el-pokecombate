@@ -123,55 +123,56 @@ export class PantallaEjercicio extends LitElement {
     const plural = this.superados === 1 ? 'superado' : 'superados';
 
     return html`
-      <main class="aplicacion">
-        <header class="cabecera">
-          <h1>Hackea el combate</h1>
-          <p class="progreso">
-            Ejercicio ${this.indice + 1} de ${ejercicios.length} · ${this.superados} ${plural}
-          </p>
-        </header>
+      <div class="ejercicio">
+        <div class="ejercicio-centro">
+          <nav class="navegacion">
+            <button type="button" ?disabled=${this.indice === 0} @click=${() => this.ir(-1)}>
+              ← Anterior
+            </button>
+            <p class="progreso">
+              Ejercicio ${this.indice + 1} de ${ejercicios.length} · ${this.superados} ${plural}
+            </p>
+            <button
+              type="button"
+              ?disabled=${this.indice === ejercicios.length - 1}
+              @click=${() => this.ir(1)}
+            >
+              Siguiente →
+            </button>
+          </nav>
 
-        <section class="enunciado">
+          <section class="combate">
+            ${this.cartas.map(
+              (pokemon) =>
+                html`<carta-pokemon
+                  .pokemon=${pokemon}
+                  animacion=${this.animacion}
+                ></carta-pokemon>`,
+            )}
+          </section>
+
+          <section class="taller">
+            <editor-codigo></editor-codigo>
+            <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>Ejecutar</button>
+            <p
+              class="feedback ${resultado
+                ? resultado.superado
+                  ? 'feedback-acierto'
+                  : 'feedback-fallo'
+                : ''}"
+              role="status"
+            >
+              ${resultado ? resultado.mensaje : ''}
+            </p>
+          </section>
+        </div>
+
+        <aside class="ejercicio-descripcion">
           <h2>${ejercicio.titulo}</h2>
           <p class="saber">${ejercicio.concepto} · ${ejercicio.saber}</p>
           <p>${ejercicio.enunciado}</p>
-        </section>
-
-        <section class="combate">
-          ${this.cartas.map(
-            (pokemon) =>
-              html`<carta-pokemon .pokemon=${pokemon} animacion=${this.animacion}></carta-pokemon>`,
-          )}
-        </section>
-
-        <section class="taller">
-          <editor-codigo></editor-codigo>
-          <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>Ejecutar</button>
-          <p
-            class="feedback ${resultado
-              ? resultado.superado
-                ? 'feedback-acierto'
-                : 'feedback-fallo'
-              : ''}"
-            role="status"
-          >
-            ${resultado ? resultado.mensaje : ''}
-          </p>
-        </section>
-
-        <nav class="navegacion">
-          <button type="button" ?disabled=${this.indice === 0} @click=${() => this.ir(-1)}>
-            ← Anterior
-          </button>
-          <button
-            type="button"
-            ?disabled=${this.indice === ejercicios.length - 1}
-            @click=${() => this.ir(1)}
-          >
-            Siguiente →
-          </button>
-        </nav>
-      </main>
+        </aside>
+      </div>
     `;
   }
 }

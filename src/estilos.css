@@ -28,28 +28,68 @@ body {
   gap: 1.25rem;
 }
 
-/* Pantalla de ejercicio: barra lateral + contenido. La barra se estira a la
-   altura del contenido (align-items: stretch). */
+/* Pantalla de ejercicio: barra lateral + contenido. Los hosts de los
+   componentes son los ítems flex; align-items: stretch los iguala en altura
+   para que el fondo de la barra llegue hasta abajo. */
 .disposicion {
   display: flex;
   align-items: stretch;
   gap: 1rem;
 }
 
-.disposicion .aplicacion {
+barra-lateral {
+  display: flex;
+  flex-shrink: 0;
+}
+
+pantalla-ejercicio {
+  display: block;
   flex: 1;
   min-width: 0;
 }
 
-/* Barra lateral de navegación entre niveles. */
+/* Barra lateral de navegación entre niveles. Se estira en vertical dentro de su
+   host (display: flex), así que su fondo cubre toda la altura. */
 .barra-lateral {
-  flex-shrink: 0;
   width: 240px;
   padding: 1.5rem 1rem;
   background: var(--color-panel);
   display: grid;
   gap: 1.25rem;
   align-content: start;
+}
+
+/* Tres zonas de la pantalla de ejercicio: la navegación es la barra lateral
+   (zona 1, fuera de este componente); aquí van el centro (zona 2) y la
+   descripción a la derecha (zona 3). */
+.ejercicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: 'centro descripcion';
+  gap: 1.25rem;
+  padding: 1.5rem;
+  align-items: start;
+}
+
+.ejercicio-centro {
+  grid-area: centro;
+  min-width: 0;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.ejercicio-descripcion {
+  grid-area: descripcion;
+  background: var(--color-panel);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.ejercicio-descripcion h2 {
+  margin: 0 0 0.25rem;
 }
 
 .barra-volver {
@@ -168,6 +208,21 @@ body {
   opacity: 0.7;
 }
 
+/* En pantallas estrechas la descripción deja de ir a la derecha y pasa arriba,
+   sobre el centro, para que el alumno lea primero qué se le pide. */
+@media (max-width: 900px) {
+  .ejercicio {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'descripcion'
+      'centro';
+  }
+
+  .ejercicio-descripcion {
+    position: static;
+  }
+}
+
 @media (max-width: 720px) {
   .disposicion {
     flex-direction: column;
@@ -231,16 +286,11 @@ body {
   font-size: 0.9rem;
 }
 
-.enunciado,
 .combate,
 .taller {
   background: var(--color-panel);
   border-radius: 12px;
   padding: 1.25rem;
-}
-
-.enunciado h2 {
-  margin: 0 0 0.25rem;
 }
 
 .saber {
@@ -423,8 +473,13 @@ body {
 
 .navegacion {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.navegacion .progreso {
+  margin: 0;
 }
 
 .navegacion button {
