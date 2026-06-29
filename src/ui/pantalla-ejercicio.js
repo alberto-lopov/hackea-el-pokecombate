@@ -4,6 +4,7 @@ import { ejecutarEjercicio, ejecutarEnMundo } from '../motor/ejecutar.js';
 import { esPokemon } from '../dominio/pokemon.js';
 import * as progreso from '../estado/progreso.js';
 import { t, textoEjercicio } from '../i18n/index.js';
+import { formatearTexto } from './formato-texto.js';
 import './editor-codigo.js';
 import './carta-pokemon.js';
 
@@ -184,7 +185,7 @@ export class PantallaEjercicio extends LitElement {
         <aside class="ejercicio-descripcion" aria-label=${t('interfaz.ejercicio.ariaDescripcion')}>
           <h1 class="ejercicio-titulo" tabindex="-1">${textos.titulo}</h1>
           <p class="saber">${textos.concepto} · ${ejercicio.saber}</p>
-          <p>${textos.enunciado}</p>
+          <p>${formatearTexto(textos.enunciado)}</p>
         </aside>
         <main class="ejercicio-centro">
           <nav class="navegacion" aria-label=${t('interfaz.ejercicio.ariaNavegacion')}>
