@@ -27,19 +27,23 @@ src/
 ├── motor/      ejecutar.js         ejecuta el código del alumno en un "mundo" (new Function).
 │               errores.js          traduce errores de JS a mensajes en clave Pokémon.
 │               sprites.js          sprites desde PokéAPI con caché en memoria.
-├── ejercicios/ NN-*.js             un ejercicio por fichero (datos declarativos).
+├── ejercicios/ NN-*.js             un ejercicio por fichero (solo mecánica; el texto va en i18n).
 │               indice.js           lista ordenada, temas y agrupación por saber.
+├── i18n/       index.js            resolutor del idioma activo: t(), tituloTema(), textoEjercicio().
+│               es.js               catálogo español (interfaz, errores, temas, ejercicios).
 ├── estado/     progreso.js         persistencia en localStorage (superados + código).
+│               idioma.js           idioma activo (store observable, persistido).
 ├── ui/         app-root.js         shell y única fuente de verdad de la navegación.
 │               pantalla-lista.js   pantalla de inicio: ejercicios por temas.
 │               pantalla-ejercicio.js  escena de combate + editor + feedback.
 │               barra-lateral.js    navegación entre niveles.
 │               carta-pokemon.js    carta con stats reactivos y destello.
 │               editor-codigo.js    aloja CodeMirror de forma estable.
+│               formato-texto.js    marcado ligero (backticks → código) para los enunciados.
 └── main.js     registra <app-root>.
 ```
 
-**Dirección de dependencias** (no invertir): `dominio` no depende de nadie; `motor` solo de `dominio`; `ui` y `estado` consumen `motor`, `ejercicios` y `dominio`; `app-root` orquesta.
+**Dirección de dependencias** (no invertir): `dominio` no depende de nadie; `motor` solo de `dominio` e `i18n` (errores); `i18n` solo de `estado/idioma`; `ui`, `estado` y `ejercicios` consumen `motor`, `i18n`, `ejercicios` y `dominio`; `app-root` orquesta.
 
 ## Decisiones de stack (UI)
 
@@ -60,18 +64,13 @@ La accesibilidad es una medida de atención a la diversidad (DUA) de la propuest
 
 ## Contrato del objeto ejercicio
 
-Cada fichero `ejercicios/NN-*.js` exporta por defecto un objeto con esta forma. Al añadir uno, respetar los nombres de campo:
+Cada fichero `ejercicios/NN-*.js` exporta por defecto un objeto **solo con la mecánica**; el texto visible (titulo, concepto, enunciado, exito, pista) vive en el catálogo i18n indexado por `id` (ver la sección de i18n). Al añadir uno, respetar los nombres de campo:
 
 ```js
 export default {
-  id: '04-condicional-rival',     // único; coincide con el nombre del fichero. Clave de persistencia.
-  concepto: 'Condicionales',      // etiqueta corta visible en la lista.
+  id: '04-condicional-rival',     // único; coincide con el nombre del fichero. Clave de persistencia y de texto i18n.
   saber: 'PRYC.2.A.1.2',          // saber del currículo; agrupa el ejercicio en un tema (ver indice.js).
-  titulo: 'Plantar cara a Team Rocket',
-  enunciado: '…',                 // qué se pide, en lenguaje del alumno.
-  codigoInicial: `…`,             // andamiaje del codebox (ver convenciones abajo).
-  exito: '¡…!',                   // mensaje al superar.
-  pista: '…',                     // mensaje cuando falla la comprobación.
+  codigoInicial: `…`,             // andamiaje del codebox, en español (ver convenciones abajo).
   paramsMuestra: { … },           // opcional: params para el mundo que se muestra al cargar.
   crearMundo(params) {            // construye el "mundo" del ejercicio.
     const pokemon = crearPokemon('Pikachu', { … });
@@ -106,23 +105,36 @@ El codebox arranca con `codigoInicial`: código guiado donde el alumno solo comp
 
 ## Añadir un ejercicio nuevo
 
-1. Crear `ejercicios/NN-descripcion.js` siguiendo el contrato y las convenciones de andamiaje.
-2. Importarlo en `ejercicios/indice.js` y añadirlo al array `ejercicios` (su posición define el orden de dificultad y la navegación).
-3. Si estrena un `saber` que aún no está en `temas` (en `indice.js`), añadir el tema en su orden curricular.
-4. `npm run build` para validar. Probar en `npm run dev` (con "Reiniciar mi progreso" se descarta el código guardado y se ve el andamiaje nuevo).
+1. Crear `ejercicios/NN-descripcion.js` con la mecánica (sin texto), siguiendo el contrato y las convenciones de andamiaje.
+2. Añadir su texto a `i18n/es.js` en `ejercicios['NN-descripcion']` (`concepto`, `titulo`, `enunciado` con backticks para el código, `exito`, `pista`).
+3. Importarlo en `ejercicios/indice.js` y añadirlo al array `ejercicios` (su posición define el orden de dificultad y la navegación).
+4. Si estrena un `saber` que aún no está en `temas` (en `indice.js`), añadir el tema y su título en `i18n/es.js → temas`.
+5. `npm run build` para validar. Probar en `npm run dev` (con "Reiniciar mi progreso" se descarta el código guardado y se ve el andamiaje nuevo).
 
 ## Motor y errores
 
 - `ejecutarEnMundo(mundo, codigo)`: crea `new Function(...nombres, '"use strict";\\n' + codigo)` con los nombres de `variables`+`acciones`, lo ejecuta y devuelve `{ ok }` o `{ ok: false, mensaje }`. El modo estricto evita que una asignación a algo no declarado cree un global silencioso. Es un sandbox ligero, de uso educativo (sin adversario hostil).
-- `traducirError(error)` (en `errores.js`): convierte los errores de JS más comunes a mensajes en clave Pokémon. Es una capa fina; ampliarla si aparecen errores frecuentes nuevos.
+- `ejecutarEjercicio(ejercicio, codigo)`: ejecuta contra cada caso y devuelve un **resultado estructurado por su `motivo`**, sin texto de contenido: `{ superado: true, motivo: 'superado' }`, `{ superado: false, motivo: 'incorrecto', caso }` o `{ superado: false, motivo: 'error', mensaje, caso }`. El motor no conoce los enunciados ni los mensajes de éxito/pista; quien llama (ver `mensajeResultado` en `pantalla-ejercicio.js`) compone el mensaje a partir del motivo, sacando `exito`/`pista` del catálogo i18n y usando genéricos de reserva.
+- `traducirError(error)` (en `errores.js`): decide la **clave** del error (`errores.*`) y devuelve el texto con `t()`. Es una capa fina; ampliarla si aparecen errores frecuentes nuevos (la clave aquí, el texto en `i18n/es.js`).
 
-El motor es funciones puras (sin DOM), así que está cubierto por tests: `motor/ejecutar.test.js` y `motor/errores.test.js` (Vitest, junto a los ficheros que prueban). Cubren la ejecución y mutación del mundo, el modo estricto, la discriminación entre casos, la detección de huecos `____` y la validación de un ejercicio real. Al tocar el motor o la traducción de errores, mantén y amplía estos tests; corre `npm test`.
+El motor es funciones puras (sin DOM), así que está cubierto por tests: `motor/ejecutar.test.js` y `motor/errores.test.js` (Vitest, junto a los ficheros que prueban). Cubren la ejecución y mutación del mundo, el modo estricto, la discriminación entre casos por `motivo`, la detección de huecos `____` y la validación de un ejercicio real. Al tocar el motor o la traducción de errores, mantén y amplía estos tests; corre `npm test`.
 
 ## Estado y persistencia
 
 `estado/progreso.js` guarda en `localStorage` bajo la clave `pokemon-programacion`, con formato `{ superados: { [id]: true }, codigo: { [id]: codigo }, ultimo: id }`. API: `codigoGuardado`, `guardarCodigo`, `borrarCodigo`, `estaSuperado`, `marcarSuperado`, `desmarcarSuperado`, `contarSuperados`, `recordarUltimo`, `olvidarUltimo`, `ultimoEjercicio`, `reiniciar`. Mantiene un espejo en memoria y reescribe el almacén en cada cambio. El campo `ultimo` es el id del ejercicio donde está el alumno (se olvida al volver a la lista): `app-root` lo lee en su constructor para reabrir ese ejercicio si recarga la página, y cae a la lista si el id ya no existe.
 
 Es además un **store observable**: cada mutación pasa por `guardar()`, que persiste y luego avisa a los oyentes. Un componente que dependa del progreso (lista, barra lateral, contador) se suscribe con `suscribir(oyente)` en `connectedCallback` y se da de baja con la función que devuelve en `disconnectedCallback`. Así ninguna vista cachea una copia desincronizada ni necesita saber de las demás: superar o reiniciar un ejercicio en cualquier sitio repinta todas. No leas el progreso una sola vez en el constructor esperando que se mantenga al día; suscríbete.
+
+## Internacionalización (i18n)
+
+**Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). De momento solo hay español; no hay selector todavía.
+
+- **`estado/idioma.js`**: store observable del idioma activo (mismo patrón que `progreso.js`), persistido en `localStorage` (`pokemon-idioma`), seguro sin almacenamiento (Node/tests caen a `'es'`). API: `idiomaActual`, `cambiarIdioma`, `suscribir`. Hoy `IDIOMAS = ['es']`.
+- **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `temas` (título por código de saber) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
+- **`i18n/index.js`**: `t(clave, params)` baja por ruta de puntos (`'interfaz.lista.titulo'`) e interpola `{marcadores}`; si la clave no existe devuelve la propia clave (el fallo se ve en pantalla). `tituloTema(saber)` va aparte porque los códigos llevan puntos. `textoEjercicio(id)` devuelve el bundle de texto del ejercicio.
+- **Regla**: ningún literal visible nuevo se escribe en una vista; va al catálogo y se lee con `t()` / `textoEjercicio()`. No se traducen los códigos de saber (`PRYC.2.A.x`) ni los identificadores del código.
+- **Límite deliberado (codebox)**: el `codigoInicial` (código y sus comentarios) **se queda en español** en el fichero de ejercicio, no se externaliza. El alumno programa con identificadores en español por diseño; la traducción cubre las consignas, no el código. Documentar así la medida en la memoria, sin venderla como localización total.
+- **Enunciado con formato**: el `enunciado` admite marcado ligero con comillas invertidas (`` `vida < 20` `` → `<code>`), que `ui/formato-texto.js` convierte en nodos Lit seguros (texto escapado, sin `unsafeHTML`). Al redactar enunciados, envuelve en backticks los nombres, llamadas y valores de código.
 
 ## Commits
 
