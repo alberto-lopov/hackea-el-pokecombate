@@ -29,12 +29,13 @@ body {
 }
 
 /* Pantalla de ejercicio: barra lateral + contenido. Los hosts de los
-   componentes son los ítems flex; align-items: stretch los iguala en altura
-   para que el fondo de la barra llegue hasta abajo. */
+   componentes son los ítems flex; align-items: stretch los iguala en altura y
+   min-height: 100vh asegura que los banners laterales lleguen hasta el fondo de
+   la página aunque el contenido del centro sea más corto. */
 .disposicion {
   display: flex;
   align-items: stretch;
-  gap: 1rem;
+  min-height: 100vh;
 }
 
 barra-lateral {
@@ -43,7 +44,7 @@ barra-lateral {
 }
 
 pantalla-ejercicio {
-  display: block;
+  display: flex;
   flex: 1;
   min-width: 0;
 }
@@ -61,31 +62,29 @@ pantalla-ejercicio {
 
 /* Tres zonas de la pantalla de ejercicio: la navegación es la barra lateral
    (zona 1, fuera de este componente); aquí van el centro (zona 2) y la
-   descripción a la derecha (zona 3). */
+   descripción a la derecha (zona 3). Centro y descripción se estiran a toda la
+   altura para que ambos sean banners laterales. */
 .ejercicio {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  grid-template-areas: 'centro descripcion';
-  gap: 1.25rem;
-  padding: 1.5rem;
-  align-items: start;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
 }
 
 .ejercicio-centro {
-  grid-area: centro;
+  flex: 1;
   min-width: 0;
+  padding: 1.5rem;
   display: grid;
   gap: 1.25rem;
   align-content: start;
 }
 
 .ejercicio-descripcion {
-  grid-area: descripcion;
+  flex-shrink: 0;
+  width: 320px;
+  padding: 1.5rem;
   background: var(--color-panel);
-  border-radius: 12px;
-  padding: 1.25rem;
-  position: sticky;
-  top: 1.5rem;
 }
 
 .ejercicio-descripcion h2 {
@@ -210,16 +209,14 @@ pantalla-ejercicio {
 
 /* En pantallas estrechas la descripción deja de ir a la derecha y pasa arriba,
    sobre el centro, para que el alumno lea primero qué se le pide. */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .ejercicio {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'descripcion'
-      'centro';
+    flex-direction: column;
   }
 
   .ejercicio-descripcion {
-    position: static;
+    width: auto;
+    order: -1;
   }
 }
 
