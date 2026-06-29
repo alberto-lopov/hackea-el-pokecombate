@@ -53,5 +53,38 @@ export default {
     'PRYC.2.A.1.3': 'Funciones',
     'PRYC.2.A.2.1': 'Orientación a objetos',
   },
-  ejercicios: {},
+  ejercicios: {
+    '01-variables-ataque': {
+      concepto: 'Variables',
+      titulo: 'El ataque de Pikachu',
+      enunciado:
+        'Pikachu va a entrar en combate, pero su ataque es demasiado bajo. Declara una variable con el valor 100; el código ya está preparado para usarla y subir su ataque.',
+      exito: '¡Genial! El ataque de Pikachu ahora es 100. Está listo para luchar.',
+      pista: 'En lugar de ____ escribe el número 100.',
+    },
+    '02-variables-danza-espada': {
+      concepto: 'Operadores y expresiones',
+      titulo: 'Danza Espada',
+      enunciado:
+        'Scyther usa Danza Espada y duplica su ataque. Su ataque actual vale 50: escribe una expresión que calcule el doble.',
+      exito: '¡Increíble! Scyther ha duplicado su ataque hasta 100.',
+      pista: 'Multiplica el valor actual: ataque * 2.',
+    },
+    '03-condicional-pocion': {
+      concepto: 'Condicionales',
+      titulo: 'La poción justa',
+      enunciado:
+        'Solo debes curar a Charmander si está malherido. El código ya saca su vida actual; si es menor que 20, usa una poción con usarPocion(). Si no, no hagas nada. Completa la condición.',
+      exito: '¡Bien pensado! Charmander solo gasta la poción cuando de verdad la necesita.',
+      pista: 'La condición es: vida < 20.',
+    },
+    '04-condicional-rival': {
+      concepto: 'Condicionales',
+      titulo: 'Plantar cara a Team Rocket',
+      enunciado:
+        'Un Meowth del Team Rocket (pokemonEnemigo) te corta el paso. El código ya saca tu ataque y su defensa; golpéalo solo si tu ataque supera su defensa. Completa la condición.',
+      exito: '¡Toma! Has dejado fuera de combate al Meowth del Team Rocket.',
+      pista: 'La condición es: ataque > defensa.',
+    },
+  },
 };

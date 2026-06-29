@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { ejercicios, ejerciciosAgrupados } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
+import { t, textoEjercicio } from '../i18n/index.js';
 
 // Pantalla de inicio: los ejercicios agrupados por tema (saberes del currículo),
 // con los superados marcados. Al pulsar uno emite `seleccionar` con su índice
@@ -45,21 +46,25 @@ export class PantallaLista extends LitElement {
   }
 
   reiniciar() {
-    const aviso =
-      '¿Seguro que quieres reiniciar tu progreso? Se borrarán los ejercicios superados y el código que hayas guardado.';
-    if (!confirm(aviso)) return;
+    if (!confirm(t('interfaz.lista.confirmReinicio'))) return;
     progreso.reiniciar();
   }
 
   render() {
     const grupos = ejerciciosAgrupados();
-    const plural = this.superados === 1 ? 'superado' : 'superados';
+    const plural = t(this.superados === 1 ? 'interfaz.superadoSingular' : 'interfaz.superadoPlural');
 
     return html`
       <main class="aplicacion">
         <header class="cabecera">
-          <h1 tabindex="-1">Hackea el combate</h1>
-          <p class="progreso">${this.superados} de ${ejercicios.length} ${plural}</p>
+          <h1 tabindex="-1">${t('interfaz.lista.titulo')}</h1>
+          <p class="progreso">
+            ${t('interfaz.lista.contador', {
+              superados: this.superados,
+              total: ejercicios.length,
+              plural,
+            })}
+          </p>
         </header>
 
         ${grupos.map(
@@ -68,8 +73,9 @@ export class PantallaLista extends LitElement {
               <h2 class="tema-titulo">${grupo.tema.titulo}</h2>
               <p class="saber">${grupo.tema.saber}</p>
               <ul class="lista-ejercicios">
-                ${grupo.ejercicios.map(
-                  ({ ejercicio, indice }) => html`
+                ${grupo.ejercicios.map(({ ejercicio, indice }) => {
+                  const textos = textoEjercicio(ejercicio.id);
+                  return html`
                     <li>
                       <button
                         type="button"
@@ -82,16 +88,16 @@ export class PantallaLista extends LitElement {
                           ${progreso.estaSuperado(ejercicio.id) ? '✔' : ''}
                         </span>
                         <span class="tarjeta-texto">
-                          <span class="tarjeta-titulo">${ejercicio.titulo}</span>
-                          <span class="tarjeta-concepto">${ejercicio.concepto}</span>
+                          <span class="tarjeta-titulo">${textos.titulo}</span>
+                          <span class="tarjeta-concepto">${textos.concepto}</span>
                         </span>
                         ${progreso.estaSuperado(ejercicio.id)
-                          ? html`<span class="sr-only"> (superado)</span>`
+                          ? html`<span class="sr-only">${t('interfaz.superadoSr')}</span>`
                           : ''}
                       </button>
                     </li>
-                  `,
-                )}
+                  `;
+                })}
               </ul>
             </section>
           `,
@@ -99,7 +105,7 @@ export class PantallaLista extends LitElement {
 
         <footer class="pie-lista">
           <button type="button" class="boton-reiniciar" @click=${this.reiniciar}>
-            <span aria-hidden="true">⚠️</span> Reiniciar mi progreso
+            <span aria-hidden="true">⚠️</span> ${t('interfaz.lista.reiniciar')}
           </button>
         </footer>
       </main>

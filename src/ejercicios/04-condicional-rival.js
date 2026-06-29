@@ -5,13 +5,10 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // defensa del rival y NO golpear cuando no la supera. Llamar a golpear() sin
 // condición falla el segundo caso. El andamiaje prerrellena una desestructuración
 // para que el alumno vea de dónde salen los datos y solo escriba la comparación.
+// El texto vive en el catálogo i18n por id.
 export default {
   id: '04-condicional-rival',
-  concepto: 'Condicionales',
   saber: 'PRYC.2.A.1.2',
-  titulo: 'Plantar cara a Team Rocket',
-  enunciado:
-    'Un Meowth del Team Rocket (pokemonEnemigo) te corta el paso. El código ya saca tu ataque y su defensa; golpéalo solo si tu ataque supera su defensa. Completa la condición.',
   codigoInicial: `// Te enfrentas al pokemonEnemigo: un Meowth de Team Rocket.
 // Ya hemos sacado de cada Pokémon el dato que necesitas:
 const { ataque } = pokemon;
@@ -22,8 +19,6 @@ if (____) {
   golpear();
 }
 `,
-  exito: '¡Toma! Has dejado fuera de combate al Meowth del Team Rocket.',
-  pista: 'La condición es: ataque > defensa.',
   paramsMuestra: { ataque: 55 },
   crearMundo(params) {
     const pokemon = crearPokemon('Pikachu', {

@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { ejerciciosAgrupados } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
+import { t, textoEjercicio } from '../i18n/index.js';
 
 // Barra lateral de la pantalla de ejercicio: lista todos los niveles agrupados
 // por tema, resalta el actual y permite saltar a cualquiera. Emite `seleccionar`
@@ -43,9 +44,9 @@ export class BarraLateral extends LitElement {
     const grupos = ejerciciosAgrupados();
 
     return html`
-      <nav class="barra-lateral" aria-label="Ejercicios">
+      <nav class="barra-lateral" aria-label=${t('interfaz.barra.aria')}>
         <button type="button" class="barra-volver" @click=${this.irALista}>
-          ← Todos los ejercicios
+          ${t('interfaz.barra.volver')}
         </button>
         ${grupos.map(
           (grupo) => html`
@@ -68,9 +69,9 @@ export class BarraLateral extends LitElement {
                         <span class="barra-marca" aria-hidden="true">
                           ${progreso.estaSuperado(ejercicio.id) ? '✔' : ''}
                         </span>
-                        ${ejercicio.titulo}
+                        ${textoEjercicio(ejercicio.id).titulo}
                         ${progreso.estaSuperado(ejercicio.id)
-                          ? html`<span class="sr-only"> (superado)</span>`
+                          ? html`<span class="sr-only">${t('interfaz.superadoSr')}</span>`
                           : ''}
                       </button>
                     </li>

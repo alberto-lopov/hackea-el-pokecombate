@@ -4,13 +4,10 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // escenarios. Por eso hay dos casos de prueba: curar cuando está malherido y
 // NO gastar la poción cuando está en plena forma. Un código sin condición
 // (que cure siempre) falla el segundo caso.
+// El texto vive en el catálogo i18n por id.
 export default {
   id: '03-condicional-pocion',
-  concepto: 'Condicionales',
   saber: 'PRYC.2.A.1.2',
-  titulo: 'La poción justa',
-  enunciado:
-    'Solo debes curar a Charmander si está malherido. El código ya saca su vida actual; si es menor que 20, usa una poción con usarPocion(). Si no, no hagas nada. Completa la condición.',
   codigoInicial: `// Cura a Charmander solo si está malherido.
 // Ya hemos sacado su vida actual del Pokémon:
 const { vida } = pokemon;
@@ -20,8 +17,6 @@ if (____) {
   usarPocion();
 }
 `,
-  exito: '¡Bien pensado! Charmander solo gasta la poción cuando de verdad la necesita.',
-  pista: 'La condición es: vida < 20.',
   paramsMuestra: { vida: 15 },
   crearMundo(params) {
     const pokemon = crearPokemon('Charmander', {

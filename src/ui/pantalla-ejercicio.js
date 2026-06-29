@@ -3,6 +3,7 @@ import { ejercicios } from '../ejercicios/indice.js';
 import { ejecutarEjercicio, ejecutarEnMundo } from '../motor/ejecutar.js';
 import { esPokemon } from '../dominio/pokemon.js';
 import * as progreso from '../estado/progreso.js';
+import { t, textoEjercicio } from '../i18n/index.js';
 import './editor-codigo.js';
 import './carta-pokemon.js';
 
@@ -112,12 +113,24 @@ export class PantallaEjercicio extends LitElement {
   // Como cargarEjercicio usa el código guardado si existe, basta con borrarlo
   // antes para que recaiga en el codigoInicial.
   reiniciarCodigo() {
-    const aviso =
-      '¿Volver al código inicial? Se borrará lo que hayas escrito y este ejercicio dejará de contar como superado.';
-    if (!confirm(aviso)) return;
+    if (!confirm(t('interfaz.ejercicio.confirmReinicioCodigo'))) return;
     progreso.borrarCodigo(this.ejercicio.id);
     progreso.desmarcarSuperado(this.ejercicio.id);
     this.cargarEjercicio();
+  }
+
+  // Compone el mensaje que se muestra al alumno a partir del motivo que devuelve
+  // el motor (que ya no conoce la prosa): éxito y pista salen del texto del
+  // ejercicio (con genéricos de reserva); el error ya viene traducido.
+  mensajeResultado(resultado, ejercicio) {
+    const textos = textoEjercicio(ejercicio.id);
+    if (resultado.motivo === 'superado') {
+      return textos.exito ?? t('interfaz.ejercicio.exitoGenerico');
+    }
+    if (resultado.motivo === 'incorrecto') {
+      return textos.pista ?? t('interfaz.ejercicio.pistaGenerica');
+    }
+    return resultado.mensaje;
   }
 
   ejecutar() {
@@ -126,7 +139,10 @@ export class PantallaEjercicio extends LitElement {
     progreso.guardarCodigo(ejercicio.id, codigo);
 
     const resultado = ejecutarEjercicio(ejercicio, codigo);
-    this.resultado = resultado;
+    this.resultado = {
+      superado: resultado.superado,
+      mensaje: this.mensajeResultado(resultado, ejercicio),
+    };
 
     // Ejecuta el código sobre un mundo de muestra recién creado para que las
     // cartas reflejen el resultado, aunque la validación no se haya superado.
@@ -159,37 +175,45 @@ export class PantallaEjercicio extends LitElement {
 
   render() {
     const ejercicio = this.ejercicio;
+    const textos = textoEjercicio(ejercicio.id);
     const resultado = this.resultado;
-    const plural = this.superados === 1 ? 'superado' : 'superados';
+    const plural = t(this.superados === 1 ? 'interfaz.superadoSingular' : 'interfaz.superadoPlural');
 
     return html`
       <div class="ejercicio">
-        <aside class="ejercicio-descripcion" aria-label="Descripción del ejercicio">
-          <h1 class="ejercicio-titulo" tabindex="-1">${ejercicio.titulo}</h1>
-          <p class="saber">${ejercicio.concepto} · ${ejercicio.saber}</p>
-          <p>${ejercicio.enunciado}</p>
+        <aside class="ejercicio-descripcion" aria-label=${t('interfaz.ejercicio.ariaDescripcion')}>
+          <h1 class="ejercicio-titulo" tabindex="-1">${textos.titulo}</h1>
+          <p class="saber">${textos.concepto} · ${ejercicio.saber}</p>
+          <p>${textos.enunciado}</p>
         </aside>
         <main class="ejercicio-centro">
-          <nav class="navegacion" aria-label="Navegación entre ejercicios">
+          <nav class="navegacion" aria-label=${t('interfaz.ejercicio.ariaNavegacion')}>
             <button type="button" ?disabled=${this.indice === 0} @click=${() => this.ir(-1)}>
-              ← Anterior
+              ${t('interfaz.ejercicio.anterior')}
             </button>
             <p class="progreso">
-              Ejercicio ${this.indice + 1} de ${ejercicios.length} · ${this.superados} ${plural}
+              ${t('interfaz.ejercicio.contador', {
+                actual: this.indice + 1,
+                total: ejercicios.length,
+                superados: this.superados,
+                plural,
+              })}
             </p>
             <button
               type="button"
               ?disabled=${this.indice === ejercicios.length - 1}
               @click=${() => this.ir(1)}
             >
-              Siguiente →
+              ${t('interfaz.ejercicio.siguiente')}
             </button>
           </nav>
 
           <section class="combate">
             ${this.cartas.map(
               (pokemon, posicion) => html`
-                ${posicion > 0 ? html`<span class="versus" aria-hidden="true">VS</span>` : ''}
+                ${posicion > 0
+                  ? html`<span class="versus" aria-hidden="true">${t('interfaz.ejercicio.versus')}</span>`
+                  : ''}
                 <carta-pokemon .pokemon=${pokemon} animacion=${this.animacion}></carta-pokemon>
               `,
             )}
@@ -198,9 +222,11 @@ export class PantallaEjercicio extends LitElement {
           <section class="taller">
             <editor-codigo></editor-codigo>
             <div class="acciones-taller">
-              <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>Ejecutar</button>
+              <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>
+                ${t('interfaz.ejercicio.ejecutar')}
+              </button>
               <button class="boton-secundario" type="button" @click=${this.reiniciarCodigo}>
-                ↺ Reiniciar código
+                ${t('interfaz.ejercicio.reiniciarCodigo')}
               </button>
             </div>
             <p
