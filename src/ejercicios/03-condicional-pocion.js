@@ -10,10 +10,12 @@ export default {
   saber: 'PRYC.2.A.1.2',
   titulo: 'La poción justa',
   enunciado:
-    'Solo debes curar a Charmander si está malherido. La variable «vida» guarda su vida actual: si es menor que 20, ya se usa una poción; si no, no pasa nada. Completa la condición.',
+    'Solo debes curar a Charmander si está malherido. El código ya saca su vida actual; si es menor que 20, usa una poción con usarPocion(). Si no, no hagas nada. Completa la condición.',
   codigoInicial: `// Cura a Charmander solo si está malherido.
-// 'vida' es su vida actual. Sustituye ____ por la condición:
-// que vida sea menor que 20.
+// Ya hemos sacado su vida actual del Pokémon:
+const { vida } = pokemon;
+
+// Sustituye ____ por la condición: que vida sea menor que 20.
 if (____) {
   usarPocion();
 }
@@ -29,7 +31,7 @@ if (____) {
       ataque: 52,
     });
     return {
-      variables: { pokemon, vida: pokemon.vida },
+      variables: { pokemon },
       acciones: {
         usarPocion: () => {
           pokemon.vida = pokemon.vidaMaxima;

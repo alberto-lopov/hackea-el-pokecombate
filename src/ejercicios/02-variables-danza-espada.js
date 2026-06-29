@@ -9,18 +9,20 @@ export default {
   enunciado:
     'Scyther usa Danza Espada y duplica su ataque. Su ataque actual vale 50: escribe una expresión que calcule el doble.',
   codigoInicial: `// Scyther usa Danza Espada para duplicar su ataque.
-// 'ataqueActual' vale 50. Sustituye ____ por una expresión
-// que multiplique ataqueActual para obtener el doble.
+// Ya hemos sacado su ataque actual (50) del Pokémon:
+const { ataque } = pokemon;
+
+// Sustituye ____ por una expresión que multiplique ataque para el doble.
 const ataqueDoble = ____;
 
 // Esto ya está hecho: aplica el resultado a Scyther.
 pokemon.ataque = ataqueDoble;
 `,
   exito: '¡Increíble! Scyther ha duplicado su ataque hasta 100.',
-  pista: 'Multiplica el valor actual: ataqueActual * 2.',
+  pista: 'Multiplica el valor actual: ataque * 2.',
   crearMundo() {
     const pokemon = crearPokemon('Scyther', { tipo: 'Bicho', vida: 100, ataque: 50 });
-    return { variables: { pokemon, ataqueActual: pokemon.ataque }, acciones: {} };
+    return { variables: { pokemon }, acciones: {} };
   },
   casos: [{ descripcion: 'Combate', comprobar: (m) => m.variables.pokemon.ataque === 100 }],
 };
