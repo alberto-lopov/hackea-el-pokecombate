@@ -72,16 +72,120 @@ body {
 .combate {
   display: flex;
   justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
-.escena {
-  padding: 1rem 2rem;
+.carta {
+  width: 220px;
+  background: linear-gradient(180deg, #2b3d52, #233447);
+  border: 2px solid var(--color-acento);
+  border-radius: 14px;
+  padding: 0.9rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-.sprite {
-  width: 180px;
-  height: 180px;
+.carta-cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.carta-nombre {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.carta-tipo {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-acento-oscuro);
+  color: #fff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.carta-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  margin-bottom: 0.6rem;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.carta-imagen img {
+  width: 120px;
+  height: 120px;
   object-fit: contain;
+}
+
+.carta-imagen-vacia {
+  width: 120px;
+  height: 120px;
+}
+
+.carta-stats {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.carta-stats .stat {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.carta-stats dt {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+}
+
+.carta-stats dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stat-numero {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.barra {
+  display: block;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.barra-vida {
+  background: var(--color-acierto);
+}
+
+.barra-ataque {
+  background: var(--color-acento);
+}
+
+.barra-defensa {
+  background: var(--color-acento-oscuro);
 }
 
 .editor {
@@ -155,12 +259,12 @@ body {
   cursor: not-allowed;
 }
 
-/* Animaciones de feedback sobre el sprite del Pokémon */
-.sprite.acierto {
+/* Animaciones de feedback sobre la carta del Pokémon */
+.carta.acierto {
   animation: rebote 0.6s ease;
 }
 
-.sprite.fallo {
+.carta.fallo {
   animation: sacudida 0.5s ease;
 }
 

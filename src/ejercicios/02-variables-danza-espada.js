@@ -5,7 +5,6 @@ export default {
   id: '02-variables-danza-espada',
   concepto: 'Operadores y expresiones',
   saber: 'PRYC.2.A.1.1',
-  pokemon: 'scyther',
   titulo: 'Danza Espada',
   enunciado:
     'Scyther usa Danza Espada y duplica su ataque. Su ataque vale ahora 50: usa una expresión para dejarlo en el doble.',

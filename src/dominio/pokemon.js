@@ -7,3 +7,9 @@ export function crearPokemon(
 ) {
   return { nombre, tipo, vida, vidaMaxima, ataque, defensa };
 }
+
+// Reconoce si un valor del "mundo" de un ejercicio es un Pokémon, para decidir
+// qué variables se muestran como cartas en la escena de combate.
+export function esPokemon(valor) {
+  return Boolean(valor) && typeof valor === 'object' && 'nombre' in valor && 'ataque' in valor;
+}

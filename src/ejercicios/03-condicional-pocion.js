@@ -8,13 +8,13 @@ export default {
   id: '03-condicional-pocion',
   concepto: 'Condicionales',
   saber: 'PRYC.2.A.1.2',
-  pokemon: 'charmander',
   titulo: 'La poción justa',
   enunciado:
     'Solo debes curar a Charmander si está malherido. Si su vida es menor que 20, usa una poción con usarPocion(). Si no, no hagas nada.',
   codigoInicial: '// Si la vida de Charmander es menor que 20, úsale una poción\n',
   exito: '¡Bien pensado! Charmander solo gasta la poción cuando de verdad la necesita.',
   pista: 'Usa un if con la condición pokemon.vida < 20 y, dentro, llama a usarPocion().',
+  paramsMuestra: { vida: 15 },
   crearMundo(params) {
     const pokemon = crearPokemon('Charmander', {
       tipo: 'Fuego',

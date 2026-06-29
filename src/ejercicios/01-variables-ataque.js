@@ -5,7 +5,6 @@ export default {
   id: '01-variables-ataque',
   concepto: 'Variables',
   saber: 'PRYC.2.A.1.1',
-  pokemon: 'pikachu',
   titulo: 'El ataque de Pikachu',
   enunciado:
     'Pikachu va a entrar en combate, pero su ataque es demasiado bajo. Cambia su ataque para que valga 100.',

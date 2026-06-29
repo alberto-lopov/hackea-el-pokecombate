@@ -1,18 +1,20 @@
 import { LitElement, html } from 'lit';
 import { ejercicios } from '../ejercicios/indice.js';
-import { ejecutarEjercicio } from '../motor/ejecutar.js';
-import { obtenerSprite } from '../motor/sprites.js';
+import { ejecutarEjercicio, ejecutarEnMundo } from '../motor/ejecutar.js';
+import { esPokemon } from '../dominio/pokemon.js';
 import * as progreso from '../estado/progreso.js';
 import './editor-codigo.js';
+import './carta-pokemon.js';
 
-// Pantalla de un ejercicio: enunciado, sprite del Pokémon, editor de código,
-// botón de ejecutar, feedback y navegación anterior/siguiente. De momento es la
-// única pantalla; más adelante convivirá con la lista de ejercicios y la barra
-// lateral bajo <app-root>.
+// Pantalla de un ejercicio: enunciado, cartas de los Pokémon, editor de código,
+// botón de ejecutar, feedback y navegación anterior/siguiente. Las cartas
+// reflejan el estado del "mundo de muestra" tras ejecutar el código del alumno.
+// De momento es la única pantalla; más adelante convivirá con la lista de
+// ejercicios y la barra lateral bajo <app-root>.
 export class PantallaEjercicio extends LitElement {
   static properties = {
     indice: { state: true },
-    urlSprite: { state: true },
+    cartas: { state: true },
     resultado: { state: true },
     animacion: { state: true },
     superados: { state: true },
@@ -25,7 +27,7 @@ export class PantallaEjercicio extends LitElement {
   constructor() {
     super();
     this.indice = 0;
-    this.urlSprite = null;
+    this.cartas = [];
     this.resultado = null;
     this.animacion = '';
     this.superados = progreso.contarSuperados();
@@ -46,15 +48,26 @@ export class PantallaEjercicio extends LitElement {
     this.cargarEjercicio();
   }
 
-  async cargarEjercicio() {
+  // Crea un mundo de muestra del ejercicio para visualizar las cartas. Se usa
+  // tanto al cargar (estado inicial) como tras ejecutar (estado resultante).
+  crearMundoMuestra() {
+    return this.ejercicio.crearMundo(this.ejercicio.paramsMuestra ?? {});
+  }
+
+  // Saca una instantánea de los Pokémon del mundo para alimentar las cartas.
+  // Son copias planas: reasignar el array dispara el repintado reactivo.
+  instantaneaCartas(mundo) {
+    return Object.values(mundo.variables)
+      .filter(esPokemon)
+      .map((pokemon) => ({ ...pokemon }));
+  }
+
+  cargarEjercicio() {
     const ejercicio = this.ejercicio;
     this.resultado = null;
     this.animacion = '';
     this.editor.ponerCodigo(progreso.codigoGuardado(ejercicio.id) ?? ejercicio.codigoInicial);
-
-    // Mientras llega el sprite de PokéAPI, ocultamos el hueco de la imagen.
-    this.urlSprite = null;
-    this.urlSprite = await obtenerSprite(ejercicio.pokemon);
+    this.cartas = this.instantaneaCartas(this.crearMundoMuestra());
   }
 
   ejecutar() {
@@ -64,6 +77,13 @@ export class PantallaEjercicio extends LitElement {
 
     const resultado = ejecutarEjercicio(ejercicio, codigo);
     this.resultado = resultado;
+
+    // Ejecuta el código sobre un mundo de muestra recién creado para que las
+    // cartas reflejen el resultado, aunque la validación no se haya superado.
+    const mundo = this.crearMundoMuestra();
+    ejecutarEnMundo(mundo, codigo);
+    this.cartas = this.instantaneaCartas(mundo);
+
     if (resultado.superado) {
       progreso.marcarSuperado(ejercicio.id);
       this.superados = progreso.contarSuperados();
@@ -110,14 +130,10 @@ export class PantallaEjercicio extends LitElement {
         </section>
 
         <section class="combate">
-          <div class="escena">
-            <img
-              class="sprite ${this.animacion}"
-              src=${this.urlSprite ?? ''}
-              alt="Pokémon protagonista del ejercicio"
-              style=${this.urlSprite ? '' : 'visibility:hidden'}
-            />
-          </div>
+          ${this.cartas.map(
+            (pokemon) =>
+              html`<carta-pokemon .pokemon=${pokemon} animacion=${this.animacion}></carta-pokemon>`,
+          )}
         </section>
 
         <section class="taller">
