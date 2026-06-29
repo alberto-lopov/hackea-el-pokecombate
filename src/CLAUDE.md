@@ -47,6 +47,17 @@ src/
 - **Componentes controlados**: `app-root` es la **única fuente de verdad** de la navegación (`pantalla`: `'lista'` | `'ejercicio'`, e `indice`). Las pantallas reciben el estado como propiedad y **emiten eventos** para pedir cambios (`seleccionar`, `navegar`, `ir-a-lista`); no mutan el estado global por su cuenta. Al añadir interacción, seguir este patrón (props hacia abajo, eventos hacia arriba).
 - **CodeMirror estable**: el `EditorView` se crea una vez en `firstUpdated()` de `editor-codigo.js` sobre un contenedor fijo. Lit no debe recrear ni re-renderizar ese nodo. No mover `<editor-codigo>` de sitio en las plantillas ni envolverlo en condicionales que lo destruyan.
 
+## Accesibilidad (mantener al añadir UI)
+
+La accesibilidad es una medida de atención a la diversidad (DUA) de la propuesta, así que cualquier UI nueva debe conservar estas reglas, no solo las pantallas actuales:
+
+- **Landmarks y encabezados**: cada pantalla tiene **un solo `<main>`** y **un solo `<h1>`**. La barra lateral es una **única `<nav aria-label>`** (no varias); el panel de descripción es un `<aside aria-label>`. No metas `<nav>` por grupo ni encabezados que rompan la jerarquía (`<h1>` y luego `<h2>`, sin saltos).
+- **Orden de lectura = orden del DOM**: el orden en el DOM manda para teclado y lector de pantalla. En la pantalla de ejercicio la descripción (título + enunciado) va **primero en el DOM** y se coloca a la derecha con `order` en CSS. Si necesitas recolocar algo visualmente, hazlo con CSS (`order`, grid), nunca reordenando el DOM a costa del orden lógico.
+- **Información que no dependa solo de color o icono**: lo que se comunica con un icono decorativo se duplica para lector de pantalla con texto `.sr-only` (utilidad en `estilos.css`). Ejemplo: el `✔` de "superado" va `aria-hidden` y al lado un `<span class="sr-only"> (superado)</span>`.
+- **Foco visible**: nunca quites el `outline` de los focos de teclado. El estilo de foco vive en `estilos.css` (`:focus-visible` de alto contraste). La única excepción documentada es el contenedor de CodeMirror, que gestiona su propio foco.
+- **Gestión de foco en transiciones de pantalla**: cuando una navegación **desmonta** el control que se pulsó (lista ↔ ejercicio), mueve el foco a un punto sensato (el `<h1>`, con `tabindex="-1"`) para que no caiga al `body`. Cuando el control **sigue montado** (prev/next, saltos en la barra) **no** muevas el foco: robarlo obligaría a re-tabular.
+- **Botones de solo icono**: deben tener nombre accesible (texto visible, o `.sr-only` si el icono va solo); los emojis/iconos puramente decorativos se marcan `aria-hidden`. El nivel activo de la barra lleva `aria-current="page"`.
+
 ## Contrato del objeto ejercicio
 
 Cada fichero `ejercicios/NN-*.js` exporta por defecto un objeto con esta forma. Al añadir uno, respetar los nombres de campo:
