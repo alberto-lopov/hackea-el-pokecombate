@@ -29,6 +29,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] `barra-lateral`: navegación entre niveles desde la pantalla de ejercicio, con el nivel actual resaltado.
 - [x] `pantalla-lista`: ejercicios agrupados por temas (saberes `PRYC.2.A.x`), con superados señalizados.
 - [ ] Temas plegables (collapsible) en la lista y/o la barra lateral, con el del ejercicio actual abierto por defecto, para que el grupo de niveles no ocupe tanto cuando crezcan.
+- [ ] Rediseñar el layout de la pantalla de ejercicio en tres zonas: navegación (barra lateral) · centro (anterior/siguiente arriba, cartas de combate y codebox) · descripción del ejercicio a la derecha.
 
 ## 4. Diseño didáctico de ejercicios
 
@@ -49,3 +50,4 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 - [ ] Justificar derechos de uso de los sprites de PokéAPI (para la memoria, 5.2).
 - [ ] Feedback en tiempo real mientras se escribe.
+- [ ] Cambiar la paleta de colores.
