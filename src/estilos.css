@@ -28,6 +28,189 @@ body {
   gap: 1.25rem;
 }
 
+/* Pantalla de ejercicio: barra lateral + contenido. La barra se estira a la
+   altura del contenido (align-items: stretch). */
+.disposicion {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.disposicion .aplicacion {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Barra lateral de navegación entre niveles. */
+.barra-lateral {
+  flex-shrink: 0;
+  width: 240px;
+  padding: 1.5rem 1rem;
+  background: var(--color-panel);
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.barra-volver {
+  background: none;
+  border: none;
+  color: var(--color-acento);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+
+.barra-tema-titulo {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+.barra-lista,
+.lista-ejercicios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.barra-nivel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  color: var(--color-texto);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.barra-nivel:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.barra-nivel.activo {
+  background: var(--color-acento-oscuro);
+  font-weight: 700;
+}
+
+.barra-marca,
+.tarjeta-marca {
+  color: var(--color-acierto);
+  font-weight: 700;
+}
+
+.barra-marca {
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+/* Pantalla de lista: ejercicios agrupados por tema. */
+.tema {
+  background: var(--color-panel);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.tema-titulo {
+  margin: 0 0 0.25rem;
+}
+
+.tarjeta-ejercicio {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  color: var(--color-texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tarjeta-ejercicio:hover {
+  border-color: var(--color-acento);
+}
+
+.tarjeta-ejercicio.superado {
+  border-color: rgba(76, 175, 80, 0.5);
+}
+
+.tarjeta-marca {
+  width: 1.25rem;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.tarjeta-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-titulo {
+  font-weight: 700;
+}
+
+.tarjeta-concepto {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 720px) {
+  .disposicion {
+    flex-direction: column;
+  }
+
+  /* La barra lateral pasa a ser una barra horizontal con desplazamiento. */
+  .barra-lateral {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+  }
+
+  .barra-volver {
+    flex-shrink: 0;
+  }
+
+  .barra-tema {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .barra-tema-titulo {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .barra-lista {
+    grid-auto-flow: column;
+    gap: 0.5rem;
+  }
+
+  .barra-nivel {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
 .cabecera {
   display: flex;
   align-items: baseline;

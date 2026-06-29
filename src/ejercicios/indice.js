@@ -5,3 +5,26 @@ import ejercicio03 from './03-condicional-pocion.js';
 // Lista ordenada de los ejercicios del prototipo. El orden define la
 // progresión de dificultad y la navegación anterior/siguiente.
 export const ejercicios = [ejercicio01, ejercicio02, ejercicio03];
+
+// Temas de la pantalla de lista, en orden curricular. Cada uno agrupa los
+// ejercicios cuyo campo `saber` coincide con el código del saber básico del
+// Bloque A del currículo (Orden de 30 de mayo de 2023).
+export const temas = [
+  { saber: 'PRYC.2.A.1.1', titulo: 'Variables, tipos y operadores' },
+  { saber: 'PRYC.2.A.1.2', titulo: 'Estructuras de control' },
+  { saber: 'PRYC.2.A.1.3', titulo: 'Funciones' },
+  { saber: 'PRYC.2.A.2.1', titulo: 'Orientación a objetos' },
+];
+
+// Agrupa los ejercicios por tema conservando su índice global (el que usa la
+// navegación). Omite los temas sin ejercicios todavía.
+export function ejerciciosAgrupados() {
+  return temas
+    .map((tema) => ({
+      tema,
+      ejercicios: ejercicios
+        .map((ejercicio, indice) => ({ ejercicio, indice }))
+        .filter((item) => item.ejercicio.saber === tema.saber),
+    }))
+    .filter((grupo) => grupo.ejercicios.length > 0);
+}

@@ -9,11 +9,11 @@ import './carta-pokemon.js';
 // Pantalla de un ejercicio: enunciado, cartas de los Pokémon, editor de código,
 // botón de ejecutar, feedback y navegación anterior/siguiente. Las cartas
 // reflejan el estado del "mundo de muestra" tras ejecutar el código del alumno.
-// De momento es la única pantalla; más adelante convivirá con la lista de
-// ejercicios y la barra lateral bajo <app-root>.
+// El índice es controlado por <app-root>: la pantalla lo recibe como propiedad
+// y emite `navegar` para pedir su cambio; la barra lateral hace lo propio.
 export class PantallaEjercicio extends LitElement {
   static properties = {
-    indice: { state: true },
+    indice: {},
     cartas: { state: true },
     resultado: { state: true },
     animacion: { state: true },
@@ -46,6 +46,15 @@ export class PantallaEjercicio extends LitElement {
     // le pidamos poner código.
     await this.editor.updateComplete;
     this.cargarEjercicio();
+  }
+
+  updated(propiedades) {
+    // Cambio de índice estando ya montada (p. ej. al elegir nivel en la barra
+    // lateral). En el primer ciclo no hay valor previo y de eso se encarga
+    // firstUpdated, así que se ignora.
+    if (propiedades.has('indice') && propiedades.get('indice') !== undefined) {
+      this.cargarEjercicio();
+    }
   }
 
   // Crea un mundo de muestra del ejercicio para visualizar las cartas. Se usa
@@ -105,8 +114,7 @@ export class PantallaEjercicio extends LitElement {
   ir(delta) {
     const nuevo = this.indice + delta;
     if (nuevo < 0 || nuevo >= ejercicios.length) return;
-    this.indice = nuevo;
-    this.cargarEjercicio();
+    this.dispatchEvent(new CustomEvent('navegar', { detail: { indice: nuevo }, bubbles: true }));
   }
 
   render() {

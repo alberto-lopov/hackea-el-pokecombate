@@ -25,9 +25,10 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 - [x] Anterior / siguiente con botones y contador de superados.
 - [x] Persistencia de superados y del último código por ejercicio en `localStorage`.
-- [ ] `app-root` con estado de pantalla (lista ↔ ejercicio).
-- [ ] `barra-lateral`: navegación entre niveles desde la pantalla de ejercicio.
-- [ ] `pantalla-lista`: ejercicios agrupados por temas/secciones, con superados y pendientes señalizados.
+- [x] `app-root` con estado de pantalla (lista ↔ ejercicio) como única fuente de verdad de la navegación; las pantallas son componentes controlados (reciben índice, emiten eventos).
+- [x] `barra-lateral`: navegación entre niveles desde la pantalla de ejercicio, con el nivel actual resaltado.
+- [x] `pantalla-lista`: ejercicios agrupados por temas (saberes `PRYC.2.A.x`), con superados señalizados.
+- [ ] Temas plegables (collapsible) en la lista y/o la barra lateral, con el del ejercicio actual abierto por defecto, para que el grupo de niveles no ocupe tanto cuando crezcan.
 
 ## 4. Diseño didáctico de ejercicios
 
