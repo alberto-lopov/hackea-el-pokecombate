@@ -2,42 +2,48 @@
 
 Seguimiento ligero de lo construido y lo pendiente en la plataforma de ejercicios. Marca: `[x]` hecho · `[~]` en curso · `[ ]` pendiente.
 
-## Arquitectura
+Orden de ataque (de más a menos crítico/irreversible): arquitectura base → cartas → pantallas/sidebar → diseño didáctico → contenido.
 
-- [x] Capas separadas: `dominio` (modelo puro), `motor` (ejecución/errores/sprites), `ejercicios` (datos declarativos), `ui` (DOM), `main` (orquestador).
-- [x] Dirección de dependencias sana: `ui` no conoce negocio; `ejercicios` son objetos de datos; `main` es el único que cablea todo.
-- [x] API de ejercicio "mundo" (`variables` + `acciones` + `casos`). Decisión 1, RESUELTA.
-- [ ] Separar el estado persistente (`localStorage`) en su propio módulo, fuera de `main.js`.
-- [ ] Definir un contrato/forma explícita del objeto ejercicio (validación o doc) para que añadir ejercicios sea a prueba de errores.
+## 1. Arquitectura base (Lit)
 
-## Motor de ejecución
+- [x] Capas separadas: `dominio` (modelo puro), `motor` (ejecución/errores/sprites), `ejercicios` (datos declarativos), `ui` (componentes), `estado` (persistencia).
+- [x] Migración a **Lit**: `app-root`, `pantalla-ejercicio`, `editor-codigo` (aloja CodeMirror de forma estable). Light DOM para reutilizar `estilos.css`.
+- [x] Extraer la persistencia a `estado/progreso.js` (fuera de `main.js`).
+- [x] API de ejercicio "mundo" (`variables` + `acciones` + `casos`).
+- [ ] Contrato/forma explícita del objeto ejercicio (validación o doc) para que añadir ejercicios sea a prueba de errores.
 
-- [x] Ejecución con `new Function` en modo estricto e inyección del mundo por parámetros.
-- [x] Casos de prueba múltiples por ejercicio (el condicional discrimina dos escenarios).
-- [x] Traducción de errores JS a "clave Pokémon" (capa fina en `motor/errores.js`).
-- [ ] Feedback en tiempo real mientras se escribe. Decisión 7, parcial.
+## 2. Visualización de combate (cartas)
 
-## Ejercicios
+- [ ] Componente `carta-pokemon`: sprite + nombre + stats, con los stats **reactivos** (reflejan los cambios que produce el código del alumno). Sustituye la animación simple del sprite y la idea Showdown.
+- [ ] `ejecutarEjercicio` devuelve el mundo final para que la carta refleje el resultado.
+- [ ] Soportar varios Pokémon en escena (el nuestro y el rival del Team Rocket).
+- [x] Sprite del Pokémon vía PokéAPI con caché en memoria.
+- [x] Animaciones CSS de acierto y fallo (provisional, sobre el sprite).
+
+## 3. Navegación y pantallas
+
+- [x] Anterior / siguiente con botones y contador de superados.
+- [x] Persistencia de superados y del último código por ejercicio en `localStorage`.
+- [ ] `app-root` con estado de pantalla (lista ↔ ejercicio).
+- [ ] `barra-lateral`: navegación entre niveles desde la pantalla de ejercicio.
+- [ ] `pantalla-lista`: ejercicios agrupados por temas/secciones, con superados y pendientes señalizados.
+
+## 4. Diseño didáctico de ejercicios
+
+- [ ] Andamiaje del codebox: texto inicial guiado (comentarios + sentencias incompletas que el alumno completa), para no exponerle conceptos que aún no ha visto.
+- [ ] Rediseñar el ejercicio 01 para no exigir POO antes de tiempo (prerrellenar `pokemon.ataque =` y que el alumno solo declare y asigne una variable).
+- [ ] Campo `seccion` por ejercicio, mapeado a los saberes `PRYC.2.A.x` del currículo (fuente: `docs/meta/indicaciones_05_propuesta/contextualizacion/curriculo_oficial_pyc_orden30mayo2023.md`).
+
+## 5. Contenido (arco didáctico)
 
 - [x] 01 Variables: subir el ataque de Pikachu.
 - [x] 02 Variables + operadores: Danza Espada.
 - [x] 03 Condicional: la poción justa (dos casos).
 - [ ] Bucles.
 - [ ] Funciones.
-- [ ] Objetos.
+- [ ] Objetos / POO.
 
-## Combate (UI)
+## Transversal
 
-- [x] Sprite del Pokémon vía PokéAPI con caché en memoria.
-- [x] Animaciones CSS de acierto y fallo.
-- [ ] Escenario de combate estilo Pokémon Showdown: combatir contra un Pokémon del Team Rocket; victoria = derrotarlo, fallo = que derroten al nuestro. Sustituye la animación simple actual.
-
-## Navegación y progreso
-
-- [x] Anterior / siguiente con botones y contador de superados.
-- [x] Persistencia de superados y del último código por ejercicio en `localStorage`.
-- [ ] Menú/nav vertical de ejercicios con los superados marcados. Decisión 5, parcial.
-
-## Pendientes transversales
-
-- [ ] Justificar derechos de uso de los sprites de PokéAPI (para la memoria, 5.2). Decisión 6, parcial.
+- [ ] Justificar derechos de uso de los sprites de PokéAPI (para la memoria, 5.2).
+- [ ] Feedback en tiempo real mientras se escribe.
