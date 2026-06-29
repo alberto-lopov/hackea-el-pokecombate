@@ -48,8 +48,6 @@ describe('ejecutarEnMundo', () => {
 // la validación y la discriminación entre casos.
 function ejercicioCondicional() {
   return {
-    exito: '¡bien!',
-    pista: 'la condición es vida < 20',
     crearMundo(params) {
       const pokemon = { nombre: 'Charmander', ataque: 52, vida: params.vida, vidaMaxima: 100 };
       return {
@@ -81,20 +79,21 @@ describe('ejecutarEjercicio', () => {
     const codigo = 'const { vida } = pokemon; if (vida < 20) { usarPocion(); }';
     const resultado = ejecutarEjercicio(ejercicioCondicional(), codigo);
     expect(resultado.superado).toBe(true);
-    expect(resultado.mensaje).toBe('¡bien!');
+    expect(resultado.motivo).toBe('superado');
   });
 
-  it('una solución sin condición (curar siempre) falla un caso y devuelve la pista', () => {
+  it('una solución sin condición (curar siempre) falla un caso por incorrecto', () => {
     const resultado = ejecutarEjercicio(ejercicioCondicional(), 'usarPocion();');
     expect(resultado.superado).toBe(false);
-    expect(resultado.mensaje).toBe('la condición es vida < 20');
+    expect(resultado.motivo).toBe('incorrecto');
     expect(resultado.caso).toBe('en forma');
   });
 
-  it('detecta un hueco ____ sin rellenar y lo reporta como tal', () => {
+  it('detecta un hueco ____ sin rellenar y lo reporta como error', () => {
     const codigo = 'const { vida } = pokemon; if (____) { usarPocion(); }';
     const resultado = ejecutarEjercicio(ejercicioCondicional(), codigo);
     expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('error');
     expect(resultado.mensaje).toMatch(/hueco/);
   });
 

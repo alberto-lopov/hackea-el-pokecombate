@@ -21,20 +21,24 @@ export function ejecutarEnMundo(mundo, codigo) {
 }
 
 // Ejecuta el código del alumno contra cada caso de prueba del ejercicio y
-// devuelve el resultado (superado o no, con su mensaje).
+// devuelve un resultado estructurado por su `motivo`, sin texto de contenido: el
+// motor no conoce los enunciados ni los mensajes de éxito/pista (viven en el
+// catálogo i18n). Quien llama compone el mensaje a partir del motivo:
+//   'superado'   → todos los casos pasan.
+//   'incorrecto' → un caso no se cumple (procede mostrar la pista).
+//   'error'      → el código lanzó; `mensaje` ya viene traducido por errores.js.
 export function ejecutarEjercicio(ejercicio, codigo) {
   for (const caso of ejercicio.casos) {
     const mundo = ejercicio.crearMundo(caso.params ?? {});
     const ejecucion = ejecutarEnMundo(mundo, codigo);
     if (!ejecucion.ok) {
-      return { superado: false, mensaje: ejecucion.mensaje, caso: caso.descripcion };
+      return { superado: false, motivo: 'error', mensaje: ejecucion.mensaje, caso: caso.descripcion };
     }
 
     if (!caso.comprobar(mundo)) {
-      const pista = ejercicio.pista ?? 'Aún no es correcto. Inténtalo de nuevo.';
-      return { superado: false, mensaje: pista, caso: caso.descripcion };
+      return { superado: false, motivo: 'incorrecto', caso: caso.descripcion };
     }
   }
 
-  return { superado: true, mensaje: ejercicio.exito ?? '¡Bien hecho!' };
+  return { superado: true, motivo: 'superado' };
 }
