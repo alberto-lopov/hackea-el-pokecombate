@@ -1,0 +1,40 @@
+// Estado persistente del alumno en localStorage: qué ejercicios ha superado y
+// el último código que escribió en cada uno, para que no pierda su trabajo al
+// recargar. Mantiene un espejo en memoria y reescribe el almacén en cada cambio.
+const CLAVE_ALMACEN = 'pokemon-programacion';
+
+function cargar() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_ALMACEN)) ?? { superados: {}, codigo: {} };
+  } catch {
+    return { superados: {}, codigo: {} };
+  }
+}
+
+function guardar() {
+  localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(almacen));
+}
+
+const almacen = cargar();
+
+export function codigoGuardado(idEjercicio) {
+  return almacen.codigo[idEjercicio];
+}
+
+export function guardarCodigo(idEjercicio, codigo) {
+  almacen.codigo[idEjercicio] = codigo;
+  guardar();
+}
+
+export function estaSuperado(idEjercicio) {
+  return Boolean(almacen.superados[idEjercicio]);
+}
+
+export function marcarSuperado(idEjercicio) {
+  almacen.superados[idEjercicio] = true;
+  guardar();
+}
+
+export function contarSuperados() {
+  return Object.values(almacen.superados).filter(Boolean).length;
+}
