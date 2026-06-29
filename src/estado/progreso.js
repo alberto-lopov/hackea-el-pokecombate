@@ -64,10 +64,28 @@ export function contarSuperados() {
   return Object.values(almacen.superados).filter(Boolean).length;
 }
 
+// Recuerda en qué ejercicio está el alumno (por id, no por posición, para que
+// sobreviva a un reordenado) y lo olvida al volver a la lista. Permite reabrir
+// donde se quedó si recarga la página.
+export function recordarUltimo(idEjercicio) {
+  almacen.ultimo = idEjercicio;
+  guardar();
+}
+
+export function olvidarUltimo() {
+  delete almacen.ultimo;
+  guardar();
+}
+
+export function ultimoEjercicio() {
+  return almacen.ultimo;
+}
+
 // Borra todo el progreso (superados y código guardado). Vacía el espejo en
 // memoria en vez de reasignarlo para conservar la referencia compartida.
 export function reiniciar() {
   almacen.superados = {};
   almacen.codigo = {};
+  delete almacen.ultimo;
   guardar();
 }

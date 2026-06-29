@@ -1,4 +1,6 @@
 import { LitElement, html } from 'lit';
+import { ejercicios } from '../ejercicios/indice.js';
+import * as progreso from '../estado/progreso.js';
 import './pantalla-lista.js';
 import './pantalla-ejercicio.js';
 import './barra-lateral.js';
@@ -18,17 +20,23 @@ export class AppRoot extends LitElement {
 
   constructor() {
     super();
-    this.pantalla = 'lista';
-    this.indice = 0;
+    // Reabre el último ejercicio en el que estaba el alumno si recarga la
+    // página. Si su id ya no existe (p. ej. se quitó un ejercicio), arranca
+    // en la lista.
+    const indiceGuardado = ejercicios.findIndex((e) => e.id === progreso.ultimoEjercicio());
+    this.pantalla = indiceGuardado >= 0 ? 'ejercicio' : 'lista';
+    this.indice = indiceGuardado >= 0 ? indiceGuardado : 0;
   }
 
   abrirEjercicio(indice) {
     this.indice = indice;
     this.pantalla = 'ejercicio';
+    progreso.recordarUltimo(ejercicios[indice].id);
   }
 
   irALista() {
     this.pantalla = 'lista';
+    progreso.olvidarUltimo();
   }
 
   render() {
@@ -49,7 +57,7 @@ export class AppRoot extends LitElement {
         ></barra-lateral>
         <pantalla-ejercicio
           .indice=${this.indice}
-          @navegar=${(evento) => (this.indice = evento.detail.indice)}
+          @navegar=${(evento) => this.abrirEjercicio(evento.detail.indice)}
         ></pantalla-ejercicio>
       </div>
     `;

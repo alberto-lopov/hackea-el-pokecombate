@@ -109,7 +109,7 @@ El motor es funciones puras (sin DOM), así que está cubierto por tests: `motor
 
 ## Estado y persistencia
 
-`estado/progreso.js` guarda en `localStorage` bajo la clave `pokemon-programacion`, con formato `{ superados: { [id]: true }, codigo: { [id]: codigo } }`. API: `codigoGuardado`, `guardarCodigo`, `borrarCodigo`, `estaSuperado`, `marcarSuperado`, `desmarcarSuperado`, `contarSuperados`, `reiniciar`. Mantiene un espejo en memoria y reescribe el almacén en cada cambio.
+`estado/progreso.js` guarda en `localStorage` bajo la clave `pokemon-programacion`, con formato `{ superados: { [id]: true }, codigo: { [id]: codigo }, ultimo: id }`. API: `codigoGuardado`, `guardarCodigo`, `borrarCodigo`, `estaSuperado`, `marcarSuperado`, `desmarcarSuperado`, `contarSuperados`, `recordarUltimo`, `olvidarUltimo`, `ultimoEjercicio`, `reiniciar`. Mantiene un espejo en memoria y reescribe el almacén en cada cambio. El campo `ultimo` es el id del ejercicio donde está el alumno (se olvida al volver a la lista): `app-root` lo lee en su constructor para reabrir ese ejercicio si recarga la página, y cae a la lista si el id ya no existe.
 
 Es además un **store observable**: cada mutación pasa por `guardar()`, que persiste y luego avisa a los oyentes. Un componente que dependa del progreso (lista, barra lateral, contador) se suscribe con `suscribir(oyente)` en `connectedCallback` y se da de baja con la función que devuelve en `disconnectedCallback`. Así ninguna vista cachea una copia desincronizada ni necesita saber de las demás: superar o reiniciar un ejercicio en cualquier sitio repinta todas. No leas el progreso una sola vez en el constructor esperando que se mantenga al día; suscríbete.
 
