@@ -78,11 +78,15 @@ export class PantallaEjercicio extends LitElement {
   }
 
   // Saca una instantánea de los Pokémon del mundo para alimentar las cartas.
-  // Son copias planas: reasignar el array dispara el repintado reactivo.
+  // Son copias planas: reasignar el array dispara el repintado reactivo. Los
+  // aliados se pintan antes que los rivales (y el separador VS entre medias),
+  // de forma explícita, para que el orden no dependa de cómo crearMundo haya
+  // insertado las variables.
   instantaneaCartas(mundo) {
     return Object.values(mundo.variables)
       .filter(esPokemon)
-      .map((pokemon) => ({ ...pokemon }));
+      .map((pokemon) => ({ ...pokemon }))
+      .sort((a, b) => Number(a.rival) - Number(b.rival));
   }
 
   cargarEjercicio() {

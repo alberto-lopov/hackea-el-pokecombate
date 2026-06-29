@@ -5,6 +5,18 @@ function porcentaje(valor, maximo) {
   return Math.max(0, Math.min(100, (valor / maximo) * 100));
 }
 
+// Stats que se pintan como un simple número bajo PS. PS va aparte porque
+// además lleva barra de vida y su propio formato (actual/máxima). Añadir un
+// stat numérico nuevo es agregar una entrada aquí: el render y el destello lo
+// recogen solos.
+const STATS_SIMPLES = [
+  { clave: 'ataque', etiqueta: 'Ataque' },
+  { clave: 'defensa', etiqueta: 'Defensa' },
+];
+
+// Stats que pueden destellar al cambiar: PS más los simples.
+const STATS_DESTELLABLES = ['vida', ...STATS_SIMPLES.map((stat) => stat.clave)];
+
 // Color de la barra de PS según la vida restante: verde por defecto, amarillo
 // por debajo del 50 % y rojo por debajo del 25 %.
 function claseVida(porcentajeVida) {
@@ -58,7 +70,7 @@ export class CartaPokemon extends LitElement {
   // anterior del mismo Pokémon. Reinicia la animación quitando las clases y
   // volviéndolas a poner para que se dispare aunque destellaran ya antes.
   destellar(anterior, actual) {
-    const cambiados = ['vida', 'ataque', 'defensa'].filter((stat) => anterior[stat] !== actual[stat]);
+    const cambiados = STATS_DESTELLABLES.filter((stat) => anterior[stat] !== actual[stat]);
     if (cambiados.length === 0) return;
     this.destellos = {};
     requestAnimationFrame(() => {
@@ -111,22 +123,18 @@ export class CartaPokemon extends LitElement {
               </span>
             </dd>
           </div>
-          <div class="stat">
-            <dt>Ataque</dt>
-            <dd>
-              <span class="stat-numero ${this.destellos.ataque ? 'destello' : ''}"
-                >${pokemon.ataque}</span
-              >
-            </dd>
-          </div>
-          <div class="stat">
-            <dt>Defensa</dt>
-            <dd>
-              <span class="stat-numero ${this.destellos.defensa ? 'destello' : ''}"
-                >${pokemon.defensa}</span
-              >
-            </dd>
-          </div>
+          ${STATS_SIMPLES.map(
+            (stat) => html`
+              <div class="stat">
+                <dt>${stat.etiqueta}</dt>
+                <dd>
+                  <span class="stat-numero ${this.destellos[stat.clave] ? 'destello' : ''}"
+                    >${pokemon[stat.clave]}</span
+                  >
+                </dd>
+              </div>
+            `,
+          )}
         </dl>
       </article>
     `;
