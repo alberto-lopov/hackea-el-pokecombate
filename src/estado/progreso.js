@@ -26,12 +26,24 @@ export function guardarCodigo(idEjercicio, codigo) {
   guardar();
 }
 
+// Descarta el código guardado de un ejercicio, para volver a su andamiaje
+// inicial. No toca si está superado.
+export function borrarCodigo(idEjercicio) {
+  delete almacen.codigo[idEjercicio];
+  guardar();
+}
+
 export function estaSuperado(idEjercicio) {
   return Boolean(almacen.superados[idEjercicio]);
 }
 
 export function marcarSuperado(idEjercicio) {
   almacen.superados[idEjercicio] = true;
+  guardar();
+}
+
+export function desmarcarSuperado(idEjercicio) {
+  delete almacen.superados[idEjercicio];
   guardar();
 }
 

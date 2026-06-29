@@ -509,8 +509,14 @@ pantalla-ejercicio {
   outline: none;
 }
 
-.boton-ejecutar {
+.acciones-taller {
   margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.boton-ejecutar {
   background: var(--color-acento);
   color: #1b2838;
   border: none;
@@ -523,6 +529,20 @@ pantalla-ejercicio {
 
 .boton-ejecutar:hover {
   filter: brightness(1.05);
+}
+
+.boton-secundario {
+  background: none;
+  border: 1px solid var(--color-texto);
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  color: var(--color-texto);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  background: var(--color-panel);
 }
 
 .feedback {

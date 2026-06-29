@@ -79,6 +79,19 @@ export class PantallaEjercicio extends LitElement {
     this.cartas = this.instantaneaCartas(this.crearMundoMuestra());
   }
 
+  // Descarta el código del alumno y devuelve el codebox a su andamiaje inicial.
+  // Como cargarEjercicio usa el código guardado si existe, basta con borrarlo
+  // antes para que recaiga en el codigoInicial.
+  reiniciarCodigo() {
+    const aviso =
+      '¿Volver al código inicial? Se borrará lo que hayas escrito y este ejercicio dejará de contar como superado.';
+    if (!confirm(aviso)) return;
+    progreso.borrarCodigo(this.ejercicio.id);
+    progreso.desmarcarSuperado(this.ejercicio.id);
+    this.superados = progreso.contarSuperados();
+    this.cargarEjercicio();
+  }
+
   ejecutar() {
     const ejercicio = this.ejercicio;
     const codigo = this.editor.obtenerCodigo();
@@ -152,7 +165,12 @@ export class PantallaEjercicio extends LitElement {
 
           <section class="taller">
             <editor-codigo></editor-codigo>
-            <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>Ejecutar</button>
+            <div class="acciones-taller">
+              <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>Ejecutar</button>
+              <button class="boton-secundario" type="button" @click=${this.reiniciarCodigo}>
+                ↺ Reiniciar código
+              </button>
+            </div>
             <p
               class="feedback ${resultado
                 ? resultado.superado

@@ -26,7 +26,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] Anterior / siguiente con botones y contador de superados.
 - [x] Persistencia de superados y del último código por ejercicio en `localStorage`.
 - [x] Botón para reiniciar el progreso (borra superados y código guardado) en la pantalla de lista, con confirmación.
-- [ ] Botón para reiniciar el codebox al código inicial del ejercicio (descarta lo guardado para ese ejercicio), para poder repetirlo o probar otras cosas.
+- [x] Botón para reiniciar el codebox al código inicial del ejercicio (descarta lo guardado para ese ejercicio), para poder repetirlo o probar otras cosas. Con confirmación.
 - [x] `app-root` con estado de pantalla (lista ↔ ejercicio) como única fuente de verdad de la navegación; las pantallas son componentes controlados (reciben índice, emiten eventos).
 - [x] `barra-lateral`: navegación entre niveles desde la pantalla de ejercicio, con el nivel actual resaltado.
 - [x] `pantalla-lista`: ejercicios agrupados por temas (saberes `PRYC.2.A.x`), con superados señalizados.
