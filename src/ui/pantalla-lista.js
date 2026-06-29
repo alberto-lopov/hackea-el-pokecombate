@@ -19,6 +19,20 @@ export class PantallaLista extends LitElement {
     this.superados = progreso.contarSuperados();
   }
 
+  // Lee el progreso en render() (la marca de superado) y muestra el contador:
+  // al cambiar el progreso, recalcula el contador, lo que además repinta.
+  connectedCallback() {
+    super.connectedCallback();
+    this.bajaProgreso = progreso.suscribir(() => {
+      this.superados = progreso.contarSuperados();
+    });
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.bajaProgreso?.();
+  }
+
   seleccionar(indice) {
     this.dispatchEvent(new CustomEvent('seleccionar', { detail: { indice }, bubbles: true }));
   }
@@ -28,7 +42,6 @@ export class PantallaLista extends LitElement {
       '¿Seguro que quieres reiniciar tu progreso? Se borrarán los ejercicios superados y el código que hayas guardado.';
     if (!confirm(aviso)) return;
     progreso.reiniciar();
-    this.superados = progreso.contarSuperados();
   }
 
   render() {

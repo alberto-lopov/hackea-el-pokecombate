@@ -33,6 +33,20 @@ export class PantallaEjercicio extends LitElement {
     this.superados = progreso.contarSuperados();
   }
 
+  // El contador de superados se mantiene solo: el progreso avisa al cambiar
+  // (desde aquí o desde la barra lateral) y aquí se recalcula.
+  connectedCallback() {
+    super.connectedCallback();
+    this.bajaProgreso = progreso.suscribir(() => {
+      this.superados = progreso.contarSuperados();
+    });
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.bajaProgreso?.();
+  }
+
   get ejercicio() {
     return ejercicios[this.indice];
   }
@@ -88,7 +102,6 @@ export class PantallaEjercicio extends LitElement {
     if (!confirm(aviso)) return;
     progreso.borrarCodigo(this.ejercicio.id);
     progreso.desmarcarSuperado(this.ejercicio.id);
-    this.superados = progreso.contarSuperados();
     this.cargarEjercicio();
   }
 
@@ -108,7 +121,6 @@ export class PantallaEjercicio extends LitElement {
 
     if (resultado.superado) {
       progreso.marcarSuperado(ejercicio.id);
-      this.superados = progreso.contarSuperados();
       this.animar('acierto');
     } else {
       this.animar('fallo');

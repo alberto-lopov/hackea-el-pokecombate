@@ -19,6 +19,18 @@ export class BarraLateral extends LitElement {
     this.indice = 0;
   }
 
+  // Lee el progreso directamente en render(), así que basta con repintar cuando
+  // cambie (p. ej. al superar o reiniciar un ejercicio en otra parte de la app).
+  connectedCallback() {
+    super.connectedCallback();
+    this.bajaProgreso = progreso.suscribir(() => this.requestUpdate());
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.bajaProgreso?.();
+  }
+
   seleccionar(indice) {
     this.dispatchEvent(new CustomEvent('seleccionar', { detail: { indice }, bubbles: true }));
   }

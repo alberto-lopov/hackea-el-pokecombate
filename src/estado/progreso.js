@@ -11,8 +11,21 @@ function cargar() {
   }
 }
 
+// Oyentes a los que avisar cuando el progreso cambia, para que cualquier vista
+// que dependa de él (lista, barra lateral, contador) se mantenga sincronizada
+// sin tener que cachear copias propias ni saber unas de otras.
+const oyentes = new Set();
+
+// Suscribe una función a los cambios de progreso y devuelve la baja. Pensada
+// para que un componente se apunte al montarse y se dé de baja al desmontarse.
+export function suscribir(oyente) {
+  oyentes.add(oyente);
+  return () => oyentes.delete(oyente);
+}
+
 function guardar() {
   localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(almacen));
+  for (const oyente of oyentes) oyente();
 }
 
 const almacen = cargar();
