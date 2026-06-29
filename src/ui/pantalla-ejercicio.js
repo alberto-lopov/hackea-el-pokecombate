@@ -60,15 +60,26 @@ export class PantallaEjercicio extends LitElement {
     // le pidamos poner código.
     await this.editor.updateComplete;
     this.cargarEjercicio();
+    this.enfocarTitulo();
   }
 
   updated(propiedades) {
     // Cambio de índice estando ya montada (p. ej. al elegir nivel en la barra
     // lateral). En el primer ciclo no hay valor previo y de eso se encarga
-    // firstUpdated, así que se ignora.
+    // firstUpdated, así que se ignora. No se mueve el foco aquí: en prev/next y
+    // en los saltos de la barra lateral el botón pulsado sigue montado, así que
+    // el foco no se pierde y robarlo obligaría a re-tabular para seguir.
     if (propiedades.has('indice') && propiedades.get('indice') !== undefined) {
       this.cargarEjercicio();
     }
+  }
+
+  // Lleva el foco al título al entrar en la pantalla de ejercicio (transición
+  // desde la lista o recarga directa): ahí el botón pulsado se desmonta y, sin
+  // esto, el foco caería al body. Las navegaciones dentro de la pantalla no
+  // pasan por aquí.
+  enfocarTitulo() {
+    this.querySelector('.ejercicio-titulo')?.focus();
   }
 
   // Crea un mundo de muestra del ejercicio para visualizar las cartas. Se usa
@@ -153,6 +164,11 @@ export class PantallaEjercicio extends LitElement {
 
     return html`
       <div class="ejercicio">
+        <aside class="ejercicio-descripcion" aria-label="Descripción del ejercicio">
+          <h1 class="ejercicio-titulo" tabindex="-1">${ejercicio.titulo}</h1>
+          <p class="saber">${ejercicio.concepto} · ${ejercicio.saber}</p>
+          <p>${ejercicio.enunciado}</p>
+        </aside>
         <main class="ejercicio-centro">
           <nav class="navegacion" aria-label="Navegación entre ejercicios">
             <button type="button" ?disabled=${this.indice === 0} @click=${() => this.ir(-1)}>
@@ -199,12 +215,6 @@ export class PantallaEjercicio extends LitElement {
             </p>
           </section>
         </main>
-
-        <aside class="ejercicio-descripcion" aria-label="Descripción del ejercicio">
-          <h1 class="ejercicio-titulo">${ejercicio.titulo}</h1>
-          <p class="saber">${ejercicio.concepto} · ${ejercicio.saber}</p>
-          <p>${ejercicio.enunciado}</p>
-        </aside>
       </div>
     `;
   }

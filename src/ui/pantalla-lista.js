@@ -33,6 +33,13 @@ export class PantallaLista extends LitElement {
     this.bajaProgreso?.();
   }
 
+  // Al entrar en la lista (también al volver desde un ejercicio) el foco va al
+  // título, para que el teclado y los lectores de pantalla no queden sobre un
+  // botón que se acaba de desmontar.
+  firstUpdated() {
+    this.querySelector('.cabecera h1')?.focus();
+  }
+
   seleccionar(indice) {
     this.dispatchEvent(new CustomEvent('seleccionar', { detail: { indice }, bubbles: true }));
   }
@@ -51,7 +58,7 @@ export class PantallaLista extends LitElement {
     return html`
       <main class="aplicacion">
         <header class="cabecera">
-          <h1>Hackea el combate</h1>
+          <h1 tabindex="-1">Hackea el combate</h1>
           <p class="progreso">${this.superados} de ${ejercicios.length} ${plural}</p>
         </header>
 

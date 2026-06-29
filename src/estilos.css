@@ -34,6 +34,24 @@ body {
   border: 0;
 }
 
+/* Indicador de foco claro y de alto contraste para navegación por teclado.
+   Solo en :focus-visible para no mostrarlo en clics de ratón. */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Los títulos reciben el foco por programa al cambiar de pantalla (tabindex
+   "-1"). Se les dibuja el mismo anillo para que la transición sea visible y el
+   foco no parezca perdido al entrar en un ejercicio o volver a la lista. */
+.ejercicio-titulo:focus,
+.cabecera h1:focus {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
 .aplicacion {
   max-width: 960px;
   margin: 0 auto;
@@ -94,7 +112,11 @@ pantalla-ejercicio {
   align-content: start;
 }
 
+/* Va primero en el DOM (orden de lectura y de foco: el alumno y el lector de
+   pantalla reciben antes el título y el enunciado), pero se coloca a la derecha
+   con order. En pantallas estrechas el media query la lleva arriba. */
 .ejercicio-descripcion {
+  order: 1;
   flex-shrink: 0;
   width: 320px;
   padding: 1.5rem;
