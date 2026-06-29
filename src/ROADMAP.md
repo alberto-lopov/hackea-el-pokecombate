@@ -38,6 +38,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] Andamiaje del codebox: texto inicial guiado (comentarios + huecos `____` que el alumno completa), para no exponerle conceptos que aún no ha visto. El motor reconoce los `____` sin rellenar y da un mensaje específico.
 - [x] Rediseñar el ejercicio 01 para no exigir POO antes de tiempo (la línea `pokemon.ataque =` viene prerrellenada; el alumno solo declara y asigna una variable). Mismo criterio aplicado al 02 (expresión sobre `ataqueActual`) y al 03 (condición sobre `vida`), exponiendo el dato como variable plana para no leer propiedades.
 - [x] Campo de saber por ejercicio mapeado a los saberes `PRYC.2.A.x` del currículo: ya cubierto por el campo `saber` existente (fuente: `docs/meta/indicaciones_05_propuesta/contextualizacion/curriculo_oficial_pyc_orden30mayo2023.md`).
+- [ ] **Enunciado con formato (no texto plano).** Hoy el `enunciado` se pinta como texto plano en `pantalla-ejercicio`, así que nombres de variables, fragmentos de código (`usarPocion()`, `vida < 20`) y valores numéricos se confunden con la prosa. Permitir resaltarlos: como mínimo código en monoespaciado (estilo `código`); valorar negrita para valores clave. Decidir el mecanismo (campo estructurado, marcas tipo Markdown ligero, o trozos `html` en el ejercicio) sin abrir la puerta a inyección de HTML arbitrario.
 
 ## 5. Contenido (arco didáctico)
 
@@ -54,6 +55,18 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [ ] Justificar derechos de uso de los sprites de PokéAPI (para la memoria, 5.2).
 - [ ] Feedback en tiempo real mientras se escribe.
 - [ ] Cambiar la paleta de colores.
+- [ ] **Accesibilidad (a11y)** como medida DUA central de atención a la diversidad: más factible y barata que la i18n, y **evaluable objetivamente** con Lighthouse (puntuación de accesibilidad como evidencia en la memoria). Se apoya en lo que ya hay (`aria-current` en la barra, `role="status"` en el feedback, `aria-hidden` en marcas decorativas, `alt` en los sprites) y cierra lo que falta:
+  - **Orden de tabulación lógico** y operación completa por teclado en toda la app.
+  - **Sin pérdida de foco** (focus management): al cambiar de pantalla o de ejercicio el foco va a un punto sensato; las confirmaciones (`confirm`) y futuros diálogos no dejan el foco huérfano.
+  - **HTML semánticamente correcto** para lectores de pantalla: jerarquía de encabezados, *landmarks*, nombres accesibles en los botones de solo icono (⚠️ reiniciar progreso, ↺ reiniciar código, ✔ superado), `aria` donde haga falta.
+  - **Auditoría con Lighthouse** (y repaso manual con teclado/lector) como cierre, con su captura/puntuación para la sección de evaluación de la memoria.
+- [ ] **Infraestructura de internacionalización (i18n)** — *aparcado*. El coste (refactor del modelo de ejercicio + extracción de todo el texto visible) parece alto frente al beneficio real, así que queda como **candidato a duda para el tutor** (próxima carta): plantearle si merece la pena antes de invertir. Si se retoma, sería como medida DUA de representación múltiple (atención a la diversidad), con el alcance ya decidido: montar el cableado con **español como único idioma de momento**, pero externalizando ya **todo** el texto visible para que añadir un idioma sea añadir un catálogo (sin traducir aún; sin RTL). Piezas:
+  - Store de idioma observable + función `t(clave)` que repinta al cambiar (mismo patrón que `progreso`); el idioma elegido se persiste.
+  - Externalizar el *chrome* de UI (botones, cabeceras, contador `superado/superados`…) y los mensajes de error en clave Pokémon de `motor/errores.js`.
+  - Contenido de ejercicios indexado por idioma: `titulo`, `concepto`, `enunciado`, `exito`, `pista` y los títulos de tema dejan de ser un string suelto.
+  - **Comentarios del codebox traducibles**: los comentarios de `codigoInicial` se localizan, pero el código en sí (huecos `____`, identificadores en español, líneas de propiedad prerrellenadas) es **idéntico entre idiomas**. Hay que elegir un mecanismo que no duplique ni deje derivar el código por idioma (p. ej. plantilla con los comentarios como claves, no un `codigoInicial` entero por idioma).
+  - Diseñarlo **junto con** el "Enunciado con formato" (sección 4): ambos reestructuran el mismo campo `enunciado`, así que el modelo debe soportar a la vez idioma y formato y no rehacerse dos veces.
+  - Límite honesto a documentar en la memoria: la traducción cubre las consignas, no el código (el alumno sigue leyendo `pokemon.ataque`, `usarPocion()`); justificar la medida como DUA sin venderla como localización total.
 
 ## Deuda técnica y notas de arquitectura
 
