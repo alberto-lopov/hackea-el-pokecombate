@@ -43,13 +43,13 @@ export class BarraLateral extends LitElement {
     const grupos = ejerciciosAgrupados();
 
     return html`
-      <aside class="barra-lateral">
+      <nav class="barra-lateral" aria-label="Ejercicios">
         <button type="button" class="barra-volver" @click=${this.irALista}>
           ← Todos los ejercicios
         </button>
         ${grupos.map(
           (grupo) => html`
-            <nav class="barra-tema">
+            <div class="barra-tema">
               <p class="barra-tema-titulo">${grupo.tema.titulo}</p>
               <ul class="barra-lista">
                 ${grupo.ejercicios.map(
@@ -62,22 +62,25 @@ export class BarraLateral extends LitElement {
                         )
                           ? 'superado'
                           : ''}"
-                        aria-current=${indice === this.indice ? 'true' : 'false'}
+                        aria-current=${indice === this.indice ? 'page' : 'false'}
                         @click=${() => this.seleccionar(indice)}
                       >
                         <span class="barra-marca" aria-hidden="true">
                           ${progreso.estaSuperado(ejercicio.id) ? '✔' : ''}
                         </span>
                         ${ejercicio.titulo}
+                        ${progreso.estaSuperado(ejercicio.id)
+                          ? html`<span class="sr-only"> (superado)</span>`
+                          : ''}
                       </button>
                     </li>
                   `,
                 )}
               </ul>
-            </nav>
+            </div>
           `,
         )}
-      </aside>
+      </nav>
     `;
   }
 }

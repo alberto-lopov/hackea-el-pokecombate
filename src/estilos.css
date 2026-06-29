@@ -20,6 +20,20 @@ body {
   line-height: 1.5;
 }
 
+/* Texto solo para lectores de pantalla: invisible en pantalla pero accesible
+   (p. ej. anunciar que un ejercicio está superado, cuyo ✔ es decorativo). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .aplicacion {
   max-width: 960px;
   margin: 0 auto;
@@ -87,8 +101,9 @@ pantalla-ejercicio {
   background: var(--color-panel);
 }
 
-.ejercicio-descripcion h2 {
+.ejercicio-descripcion h1 {
   margin: 0 0 0.25rem;
+  font-size: 1.5rem;
 }
 
 .barra-volver {

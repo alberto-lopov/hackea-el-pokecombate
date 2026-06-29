@@ -153,8 +153,8 @@ export class PantallaEjercicio extends LitElement {
 
     return html`
       <div class="ejercicio">
-        <div class="ejercicio-centro">
-          <nav class="navegacion">
+        <main class="ejercicio-centro">
+          <nav class="navegacion" aria-label="Navegación entre ejercicios">
             <button type="button" ?disabled=${this.indice === 0} @click=${() => this.ir(-1)}>
               ← Anterior
             </button>
@@ -198,10 +198,10 @@ export class PantallaEjercicio extends LitElement {
               ${resultado ? resultado.mensaje : ''}
             </p>
           </section>
-        </div>
+        </main>
 
-        <aside class="ejercicio-descripcion">
-          <h2>${ejercicio.titulo}</h2>
+        <aside class="ejercicio-descripcion" aria-label="Descripción del ejercicio">
+          <h1 class="ejercicio-titulo">${ejercicio.titulo}</h1>
           <p class="saber">${ejercicio.concepto} · ${ejercicio.saber}</p>
           <p>${ejercicio.enunciado}</p>
         </aside>

@@ -78,6 +78,9 @@ export class PantallaLista extends LitElement {
                           <span class="tarjeta-titulo">${ejercicio.titulo}</span>
                           <span class="tarjeta-concepto">${ejercicio.concepto}</span>
                         </span>
+                        ${progreso.estaSuperado(ejercicio.id)
+                          ? html`<span class="sr-only"> (superado)</span>`
+                          : ''}
                       </button>
                     </li>
                   `,
