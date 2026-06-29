@@ -13,9 +13,11 @@ npm install
 npm run dev      # servidor de desarrollo (http://localhost:5173/)
 npm run build    # build de producción a dist/
 npm run preview  # servir la build
+npm test         # tests del motor (Vitest, una pasada)
+npm run test:watch  # tests en modo vigilancia
 ```
 
-Dependencias: **Lit** (componentes), **CodeMirror 6** (`codemirror`, `@codemirror/lang-javascript`, `@codemirror/theme-one-dark`).
+Dependencias: **Lit** (componentes), **CodeMirror 6** (`codemirror`, `@codemirror/lang-javascript`, `@codemirror/theme-one-dark`). Para tests, **Vitest** (dev).
 
 ## Arquitectura por capas
 
@@ -102,6 +104,8 @@ El codebox arranca con `codigoInicial`: código guiado donde el alumno solo comp
 
 - `ejecutarEnMundo(mundo, codigo)`: crea `new Function(...nombres, '"use strict";\\n' + codigo)` con los nombres de `variables`+`acciones`, lo ejecuta y devuelve `{ ok }` o `{ ok: false, mensaje }`. El modo estricto evita que una asignación a algo no declarado cree un global silencioso. Es un sandbox ligero, de uso educativo (sin adversario hostil).
 - `traducirError(error)` (en `errores.js`): convierte los errores de JS más comunes a mensajes en clave Pokémon. Es una capa fina; ampliarla si aparecen errores frecuentes nuevos.
+
+El motor es funciones puras (sin DOM), así que está cubierto por tests: `motor/ejecutar.test.js` y `motor/errores.test.js` (Vitest, junto a los ficheros que prueban). Cubren la ejecución y mutación del mundo, el modo estricto, la discriminación entre casos, la detección de huecos `____` y la validación de un ejercicio real. Al tocar el motor o la traducción de errores, mantén y amplía estos tests; corre `npm test`.
 
 ## Estado y persistencia
 

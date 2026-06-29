@@ -59,7 +59,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 Puntos menores detectados en la revisión de arquitectura (ninguno bloquea; ordenados por valor). No son bugs, son cosas a contemplar cuando el proyecto crezca.
 
-- [ ] **Tests del motor.** `ejecutarEjercicio` y `traducirError` son la pieza más testeable y la que sostiene el argumento de "validación automática" de la memoria. Unos pocos tests unitarios (Vitest) cunden mucho para lo que cuestan.
+- [x] **Tests del motor.** `ejecutarEjercicio` y `traducirError` cubiertos con Vitest (`motor/*.test.js`, 15 tests): ejecución y mutación del mundo, modo estricto, discriminación entre casos, detección de huecos `____` y validación de un ejercicio real. `npm test`.
 - [ ] **Orden de las cartas atado al orden de claves.** La escena pinta `Object.values(mundo.variables).filter(esPokemon)` y el separador "VS" depende de la posición. Funciona, pero el orden de pintado queda implícito en el orden de inserción de `variables`. Si algún día importa (aliado siempre a la izquierda, p. ej.), hacerlo explícito.
 - [ ] **Lista de stats duplicada y hardcodeada.** `['vida', 'ataque', 'defensa']` aparece en `carta-pokemon` en dos sitios (`destellar` y `render`). Si el dominio gana un stat, hay que tocar ambos. Centralizar.
 - [ ] **Render de la marca ✔ duplicado** entre `pantalla-lista` y `barra-lateral` (misma lógica de clase `superado` + span). Candidato a un helper o componente compartido si crece.
