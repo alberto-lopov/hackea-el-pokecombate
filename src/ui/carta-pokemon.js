@@ -23,6 +23,7 @@ export class CartaPokemon extends LitElement {
     animacion: { type: String },
     urlSprite: { state: true },
     spriteDe: { state: true },
+    destellos: { state: true },
   };
 
   createRenderRoot() {
@@ -37,14 +38,32 @@ export class CartaPokemon extends LitElement {
     // Nombre del Pokémon al que pertenece urlSprite, para no mostrar el sprite
     // anterior mientras llega el nuevo al cambiar de ejercicio.
     this.spriteDe = null;
+    // Stats que acaban de cambiar y deben destellar (p. ej. { ataque: true }).
+    this.destellos = {};
   }
 
   updated(propiedades) {
     if (!propiedades.has('pokemon') || !this.pokemon) return;
     const anterior = propiedades.get('pokemon');
     if (!anterior || anterior.nombre !== this.pokemon.nombre) {
+      // Pokémon distinto (carga inicial o cambio de ejercicio): solo cargar el
+      // sprite, sin destellar (los cambios no los ha provocado el alumno).
       this.cargarSprite();
+      return;
     }
+    this.destellar(anterior, this.pokemon);
+  }
+
+  // Marca para destellar los stats cuyo número ha cambiado respecto al estado
+  // anterior del mismo Pokémon. Reinicia la animación quitando las clases y
+  // volviéndolas a poner para que se dispare aunque destellaran ya antes.
+  destellar(anterior, actual) {
+    const cambiados = ['vida', 'ataque', 'defensa'].filter((stat) => anterior[stat] !== actual[stat]);
+    if (cambiados.length === 0) return;
+    this.destellos = {};
+    requestAnimationFrame(() => {
+      this.destellos = Object.fromEntries(cambiados.map((stat) => [stat, true]));
+    });
   }
 
   async cargarSprite() {
@@ -64,11 +83,12 @@ export class CartaPokemon extends LitElement {
     const porcentajeVida = porcentaje(pokemon.vida, pokemon.vidaMaxima);
 
     return html`
-      <article class="carta ${this.animacion}">
+      <article class="carta ${pokemon.rival ? 'carta-rival' : ''} ${this.animacion}">
         <header class="carta-cabecera">
           <span class="carta-nombre">${pokemon.nombre}</span>
           <span class="carta-tipo">${pokemon.tipo}</span>
         </header>
+        ${pokemon.rival ? html`<p class="carta-equipo">Team Rocket</p>` : ''}
 
         <div class="carta-imagen">
           ${this.urlSprite && this.spriteDe === pokemon.nombre
@@ -80,7 +100,9 @@ export class CartaPokemon extends LitElement {
           <div class="stat stat-vida">
             <dt>PS</dt>
             <dd>
-              <span class="stat-numero">${pokemon.vida}/${pokemon.vidaMaxima}</span>
+              <span class="stat-numero ${this.destellos.vida ? 'destello' : ''}"
+                >${pokemon.vida}/${pokemon.vidaMaxima}</span
+              >
               <span class="barra">
                 <span
                   class="barra-relleno ${claseVida(porcentajeVida)}"
@@ -91,11 +113,19 @@ export class CartaPokemon extends LitElement {
           </div>
           <div class="stat">
             <dt>Ataque</dt>
-            <dd><span class="stat-numero">${pokemon.ataque}</span></dd>
+            <dd>
+              <span class="stat-numero ${this.destellos.ataque ? 'destello' : ''}"
+                >${pokemon.ataque}</span
+              >
+            </dd>
           </div>
           <div class="stat">
             <dt>Defensa</dt>
-            <dd><span class="stat-numero">${pokemon.defensa}</span></dd>
+            <dd>
+              <span class="stat-numero ${this.destellos.defensa ? 'destello' : ''}"
+                >${pokemon.defensa}</span
+              >
+            </dd>
           </div>
         </dl>
       </article>

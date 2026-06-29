@@ -18,8 +18,8 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] El código se ejecuta sobre un "mundo de muestra" (`ejecutarEnMundo` en `motor/ejecutar.js`) para que la carta muestre el estado resultante, aunque la validación no se supere.
 - [x] Sprite del Pokémon vía PokéAPI con caché en memoria (la carta carga el suyo desde el nombre).
 - [x] Animaciones CSS de acierto y fallo (ahora sobre la carta).
-- [~] Soportar varios Pokémon en escena: el render ya pinta una carta por Pokémon del mundo; falta el contenido con un rival (Team Rocket).
-- [ ] Resaltar el stat concreto que cambia (flash al variar un número), como refuerzo visual.
+- [x] Soportar varios Pokémon en escena: el render pinta una carta por Pokémon del mundo, con separador VS, y el rival (Team Rocket) se distingue con borde rojizo y etiqueta. Estrenado en el ejercicio 04.
+- [x] Resaltar el stat concreto que cambia (flash al variar un número), como refuerzo visual.
 
 ## 3. Navegación y pantallas
 
@@ -43,6 +43,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] 01 Variables: subir el ataque de Pikachu.
 - [x] 02 Variables + operadores: Danza Espada.
 - [x] 03 Condicional: la poción justa (dos casos).
+- [x] 04 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
 - [ ] Bucles.
 - [ ] Funciones.
 - [ ] Objetos / POO.

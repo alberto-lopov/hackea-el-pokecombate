@@ -3,9 +3,11 @@
 // que es justo lo que se quiere practicar con las variables.
 export function crearPokemon(
   nombre,
-  { tipo = 'Normal', vida = 100, vidaMaxima = 100, ataque = 50, defensa = 50 } = {},
+  { tipo = 'Normal', vida = 100, vidaMaxima = 100, ataque = 50, defensa = 50, rival = false } = {},
 ) {
-  return { nombre, tipo, vida, vidaMaxima, ataque, defensa };
+  // `rival` distingue a los Pokémon enemigos (Team Rocket) para pintarlos
+  // diferente en la escena de combate.
+  return { nombre, tipo, vida, vidaMaxima, ataque, defensa, rival };
 }
 
 // Reconoce si un valor del "mundo" de un ejercicio es un Pokémon, para decidir

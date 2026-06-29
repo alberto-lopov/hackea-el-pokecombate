@@ -325,9 +325,18 @@ pantalla-ejercicio {
 
 .combate {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 1.5rem;
   flex-wrap: wrap;
+}
+
+.versus {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--color-acento);
+  opacity: 0.8;
 }
 
 .carta {
@@ -337,6 +346,21 @@ pantalla-ejercicio {
   border-radius: 14px;
   padding: 0.9rem;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* La carta de un rival (Team Rocket) se distingue con borde y fondo rojizos. */
+.carta-rival {
+  border-color: var(--color-fallo);
+  background: linear-gradient(180deg, #4a2b33, #3a2229);
+}
+
+.carta-equipo {
+  margin: -0.25rem 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-fallo);
 }
 
 .carta-cabecera {
@@ -411,8 +435,31 @@ pantalla-ejercicio {
 }
 
 .stat-numero {
+  display: inline-block;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Destello del número de un stat cuando el código del alumno lo cambia, como
+   refuerzo visual de qué ha variado. Se reinicia desde JS para repetirse. */
+.stat-numero.destello {
+  animation: destello-stat 0.7s ease;
+}
+
+@keyframes destello-stat {
+  0% {
+    transform: scale(1);
+    color: var(--color-texto);
+  }
+  30% {
+    transform: scale(1.4);
+    color: var(--color-acento);
+    text-shadow: 0 0 10px rgba(255, 203, 5, 0.9);
+  }
+  100% {
+    transform: scale(1);
+    color: var(--color-texto);
+  }
 }
 
 .barra {
