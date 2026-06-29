@@ -38,3 +38,11 @@ export function marcarSuperado(idEjercicio) {
 export function contarSuperados() {
   return Object.values(almacen.superados).filter(Boolean).length;
 }
+
+// Borra todo el progreso (superados y código guardado). Vacía el espejo en
+// memoria en vez de reasignarlo para conservar la referencia compartida.
+export function reiniciar() {
+  almacen.superados = {};
+  almacen.codigo = {};
+  guardar();
+}

@@ -7,13 +7,20 @@ export default {
   saber: 'PRYC.2.A.1.1',
   titulo: 'Danza Espada',
   enunciado:
-    'Scyther usa Danza Espada y duplica su ataque. Su ataque vale ahora 50: usa una expresión para dejarlo en el doble.',
-  codigoInicial: '// Duplica el ataque de Scyther usando su valor actual\n',
+    'Scyther usa Danza Espada y duplica su ataque. Su ataque actual vale 50: escribe una expresión que calcule el doble.',
+  codigoInicial: `// Scyther usa Danza Espada para duplicar su ataque.
+// 'ataqueActual' vale 50. Sustituye ____ por una expresión
+// que multiplique ataqueActual para obtener el doble.
+const ataqueDoble = ____;
+
+// Esto ya está hecho: aplica el resultado a Scyther.
+pokemon.ataque = ataqueDoble;
+`,
   exito: '¡Increíble! Scyther ha duplicado su ataque hasta 100.',
-  pista: 'Multiplica el valor actual: pokemon.ataque = pokemon.ataque * 2',
+  pista: 'Multiplica el valor actual: ataqueActual * 2.',
   crearMundo() {
     const pokemon = crearPokemon('Scyther', { tipo: 'Bicho', vida: 100, ataque: 50 });
-    return { variables: { pokemon }, acciones: {} };
+    return { variables: { pokemon, ataqueActual: pokemon.ataque }, acciones: {} };
   },
   casos: [{ descripcion: 'Combate', comprobar: (m) => m.variables.pokemon.ataque === 100 }],
 };

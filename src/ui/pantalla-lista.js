@@ -23,6 +23,14 @@ export class PantallaLista extends LitElement {
     this.dispatchEvent(new CustomEvent('seleccionar', { detail: { indice }, bubbles: true }));
   }
 
+  reiniciar() {
+    const aviso =
+      '¿Seguro que quieres reiniciar tu progreso? Se borrarán los ejercicios superados y el código que hayas guardado.';
+    if (!confirm(aviso)) return;
+    progreso.reiniciar();
+    this.superados = progreso.contarSuperados();
+  }
+
   render() {
     const grupos = ejerciciosAgrupados();
     const plural = this.superados === 1 ? 'superado' : 'superados';
@@ -65,6 +73,12 @@ export class PantallaLista extends LitElement {
             </section>
           `,
         )}
+
+        <footer class="pie-lista">
+          <button type="button" class="boton-reiniciar" @click=${this.reiniciar}>
+            <span aria-hidden="true">⚠️</span> Reiniciar mi progreso
+          </button>
+        </footer>
       </main>
     `;
   }

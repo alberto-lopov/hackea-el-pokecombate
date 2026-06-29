@@ -7,10 +7,16 @@ export default {
   saber: 'PRYC.2.A.1.1',
   titulo: 'El ataque de Pikachu',
   enunciado:
-    'Pikachu va a entrar en combate, pero su ataque es demasiado bajo. Cambia su ataque para que valga 100.',
-  codigoInicial: '// Sube el ataque de Pikachu a 100\n',
+    'Pikachu va a entrar en combate, pero su ataque es demasiado bajo. Declara una variable con el valor 100; el código ya está preparado para usarla y subir su ataque.',
+  codigoInicial: `// Pikachu necesita más fuerza para el combate.
+// 1. Sustituye ____ por el ataque que quieres darle (100).
+const ataqueNuevo = ____;
+
+// 2. Esto ya está hecho: tu variable sube el ataque de Pikachu.
+pokemon.ataque = ataqueNuevo;
+`,
   exito: '¡Genial! El ataque de Pikachu ahora es 100. Está listo para luchar.',
-  pista: 'Asigna el valor con: pokemon.ataque = 100',
+  pista: 'En lugar de ____ escribe el número 100.',
   crearMundo() {
     const pokemon = crearPokemon('Pikachu', { tipo: 'Eléctrico', vida: 100, ataque: 30 });
     return { variables: { pokemon }, acciones: {} };

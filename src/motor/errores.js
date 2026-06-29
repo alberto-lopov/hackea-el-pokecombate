@@ -10,6 +10,12 @@ export function traducirError(error) {
   let coincidencia;
 
   if ((coincidencia = mensaje.match(/(\w+) is not defined/))) {
+    // Los ejercicios marcan con ____ los huecos que el alumno debe rellenar.
+    // Si quedan sin completar, JavaScript los toma por una variable inexistente:
+    // damos un mensaje específico en vez del genérico de variable desconocida.
+    if (/^_+$/.test(coincidencia[1])) {
+      return 'Te has dejado un hueco ____ sin rellenar. Sustitúyelo por lo que falta.';
+    }
     return `En este combate no existe nada llamado «${coincidencia[1]}». ¿Lo has escrito bien?`;
   }
   if ((coincidencia = mensaje.match(/(\w+) is not a function/))) {
