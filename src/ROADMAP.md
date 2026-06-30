@@ -54,6 +54,11 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
   - Quedan **fuera como ejercicio** (conceptuales, van en la teoría de la memoria): "tipos de lenguajes" y "estructura de un programa".
 - [x] 03 Condicional: la poción justa (dos casos).
 - [x] 04 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
+- [ ] **Ampliar `A.1.2` — condicionales (hoy esquelético: 03 y 04 son el mismo molde, un `if` que actúa o no).** El alumno sale de los condicionales sin ver las tres ideas centrales del control de flujo: decidir entre alternativas, decidir entre varias y combinar condiciones. Añadir:
+  - *`if`/`else` (dos ramas)*: "Curar o atacar", si está malherido cura, si no ataca; la decisión de dos caminos, que hoy no existe.
+  - *`else if` / cadena de condiciones*: "Ventaja de tipo", Agua > Fuego > Planta > Agua fija el multiplicador de daño; la efectividad de tipos es el caso de cadena de condiciones más natural del universo Pokémon.
+  - *Operadores lógicos (`&&`, `||`, `!`)*: "Plan de combate", atacar solo si ataque > defensa `&&` le quedan PS (o `!` está debilitado); condiciones compuestas.
+  - Quedan **fuera como ejercicio** (avanzado o redundante): `switch`, `do-while`, bucles anidados, `break`/`continue`. Las iterativas (`while` ✅, `for` planificado) y las estructuras de datos (arrays, anotado más abajo) ya están contempladas; esto cierra solo el hueco de los condicionales.
 - [ ] Bucles. **Prerrequisito ya resuelto**: el código del alumno se ejecuta en un **Web Worker con timeout** (`motor/worker.js` + `motor/ejecutor-worker.js`), así que un `while (true) {}` ya no congela la pestaña (el hilo principal mata el worker a los 2 s y muestra un mensaje de timeout). Queda escribir el ejercicio de bucles en sí.
 - [ ] Funciones.
 - [ ] Objetos / POO. **Alcance acotado a `A.2.1` parcial**: solo clases, objetos y constructor (el alumno define y construye su Pokémon). La encapsulación y ocultación (resto de `A.2.1`) y la herencia, interfaces y polimorfismo (`A.2.2`) quedan como **trabajo futuro** justificado en la memoria, fuera del alcance actual de la plataforma. **Idea de ejercicio**: que el alumno defina su propio Pokémon (stats y foto) y lo meta en combate. Dos decisiones de diseño a resolver al escribirlo (el Web Worker y la persistencia ya lo soportan, no lo bloquean):
