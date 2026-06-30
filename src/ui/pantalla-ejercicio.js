@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { ejercicios } from '../ejercicios/indice.js';
+import { ejercicios, saberDeTema } from '../ejercicios/indice.js';
 import { instantaneaCartas } from '../motor/ejecutar.js';
 import { ejecutarEnWorker } from '../motor/ejecutor-worker.js';
 import * as progreso from '../estado/progreso.js';
@@ -199,7 +199,7 @@ export class PantallaEjercicio extends LitElement {
       <div class="ejercicio">
         <aside class="ejercicio-descripcion" aria-label=${t('interfaz.ejercicio.ariaDescripcion')}>
           <h1 class="ejercicio-titulo" tabindex="-1">${textos.titulo}</h1>
-          <p class="saber">${textos.concepto} · ${ejercicio.saber}</p>
+          <p class="saber">${textos.concepto} · ${saberDeTema(ejercicio.tema)}</p>
           <p>${formatearTexto(textos.enunciado)}</p>
         </aside>
         <main class="ejercicio-centro">

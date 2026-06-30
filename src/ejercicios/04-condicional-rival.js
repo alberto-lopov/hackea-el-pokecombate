@@ -8,7 +8,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // El texto vive en el catálogo i18n por id.
 export default {
   id: '04-condicional-rival',
-  saber: 'PRYC.2.A.1.2',
+  tema: 'condicionales',
   codigoInicial: `// Te enfrentas al pokemonEnemigo: un Meowth de Team Rocket.
 // Ya hemos sacado de cada Pokémon el dato que necesitas:
 const { ataque } = pokemon;

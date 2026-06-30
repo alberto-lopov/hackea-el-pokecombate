@@ -7,7 +7,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // El texto vive en el catálogo i18n por id.
 export default {
   id: '03-condicional-pocion',
-  saber: 'PRYC.2.A.1.2',
+  tema: 'condicionales',
   codigoInicial: `// Cura a Charmander solo si está malherido.
 // Ya hemos sacado su vida actual del Pokémon:
 const { vida } = pokemon;

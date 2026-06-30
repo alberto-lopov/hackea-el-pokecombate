@@ -11,7 +11,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // descarta el código que golpea de más. El texto vive en el catálogo i18n por id.
 export default {
   id: '05-bucle-while',
-  saber: 'PRYC.2.A.1.2',
+  tema: 'bucles',
   codigoInicial: `// Pikachu no se rinde: golpea al Meowth de Team Rocket con
 // golpear() una y otra vez hasta tumbarlo.
 // Completa la condición del while: que se repita mientras la

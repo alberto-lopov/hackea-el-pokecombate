@@ -4,7 +4,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // (titulo, concepto, enunciado, exito, pista) vive en el catálogo i18n por id.
 export default {
   id: '01-variables-ataque',
-  saber: 'PRYC.2.A.1.1',
+  tema: 'variables',
   codigoInicial: `// Pikachu necesita más fuerza para el combate.
 // 1. Sustituye ____ por el ataque que quieres darle (100).
 const ataqueNuevo = ____;

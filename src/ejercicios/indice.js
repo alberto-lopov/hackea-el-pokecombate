@@ -9,16 +9,29 @@ import { tituloTema } from '../i18n/index.js';
 // progresión de dificultad y la navegación anterior/siguiente.
 export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05];
 
-// Temas de la pantalla de lista, en orden curricular. Cada uno agrupa los
-// ejercicios cuyo campo `saber` coincide con el código del saber básico del
-// Bloque A del currículo (Orden de 30 de mayo de 2023). El título de cada tema
-// vive en el catálogo i18n por su código de saber.
+// Temas de la pantalla de lista, en orden didáctico. Cada tema agrupa los
+// ejercicios cuyo campo `tema` coincide, y se mapea a un saber básico del Bloque
+// A del currículo (Orden de 30 de mayo de 2023). Un mismo saber puede dividirse
+// en varios temas (p. ej. A.1.2 → condicionales, bucles y estructuras de datos)
+// para que cada concepto sea una sección propia en la lista y la barra lateral,
+// aunque compartan código de saber. El título de cada tema vive en el catálogo
+// i18n por su identificador; el saber se muestra junto a él.
 export const temas = [
-  { saber: 'PRYC.2.A.1.1' },
-  { saber: 'PRYC.2.A.1.2' },
-  { saber: 'PRYC.2.A.1.3' },
-  { saber: 'PRYC.2.A.2.1' },
+  { tema: 'variables', saber: 'PRYC.2.A.1.1' },
+  { tema: 'condicionales', saber: 'PRYC.2.A.1.2' },
+  { tema: 'bucles', saber: 'PRYC.2.A.1.2' },
+  { tema: 'estructuras-datos', saber: 'PRYC.2.A.1.2' },
+  { tema: 'funciones', saber: 'PRYC.2.A.1.3' },
+  { tema: 'objetos', saber: 'PRYC.2.A.2.1' },
 ];
+
+// Correspondencia tema → saber del currículo, para mostrar el código de saber
+// junto al ejercicio. La tabla `temas` es la única fuente de esta relación: el
+// ejercicio solo declara su `tema`, no repite el saber.
+const saberPorTema = Object.fromEntries(temas.map((t) => [t.tema, t.saber]));
+export function saberDeTema(tema) {
+  return saberPorTema[tema];
+}
 
 // Agrupa los ejercicios por tema conservando su índice global (el que usa la
 // navegación) y resolviendo el título del tema en el idioma activo. Omite los
@@ -26,10 +39,10 @@ export const temas = [
 export function ejerciciosAgrupados() {
   return temas
     .map((tema) => ({
-      tema: { ...tema, titulo: tituloTema(tema.saber) },
+      tema: { ...tema, titulo: tituloTema(tema.tema) },
       ejercicios: ejercicios
         .map((ejercicio, indice) => ({ ejercicio, indice }))
-        .filter((item) => item.ejercicio.saber === tema.saber),
+        .filter((item) => item.ejercicio.tema === tema.tema),
     }))
     .filter((grupo) => grupo.ejercicios.length > 0);
 }

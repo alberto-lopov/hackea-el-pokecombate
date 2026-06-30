@@ -34,11 +34,12 @@ export function t(clave, params) {
   return interpolar(valor, params);
 }
 
-// Título de un tema por su código de saber. Va aparte de t() porque los códigos
-// (PRYC.2.A.1.1) contienen puntos y romperían la ruta por puntos.
-export function tituloTema(saber) {
+// Título de un tema por su identificador (ver indice.js). Va aparte de t() para
+// mantener el mismo patrón que textoEjercicio() y no acoplar el slug a la ruta
+// por puntos.
+export function tituloTema(tema) {
   const temas = catalogo(idiomaActual()).temas ?? catalogo(IDIOMA_POR_DEFECTO).temas;
-  return temas?.[saber] ?? saber;
+  return temas?.[tema] ?? tema;
 }
 
 // Bundle de texto de un ejercicio (titulo, concepto, enunciado, exito, pista)

@@ -22,12 +22,12 @@ describe('t', () => {
 });
 
 describe('tituloTema', () => {
-  it('resuelve el título de un tema por su código de saber (con puntos)', () => {
-    expect(tituloTema('PRYC.2.A.1.2')).toBe('Estructuras de control');
+  it('resuelve el título de un tema por su identificador', () => {
+    expect(tituloTema('condicionales')).toBe('Condicionales');
   });
 
-  it('devuelve el propio código si el tema no está en el catálogo', () => {
-    expect(tituloTema('PRYC.9.Z.9.9')).toBe('PRYC.9.Z.9.9');
+  it('devuelve el propio identificador si el tema no está en el catálogo', () => {
+    expect(tituloTema('tema-inexistente')).toBe('tema-inexistente');
   });
 });
 

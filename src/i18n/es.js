@@ -3,7 +3,7 @@
 // misma forma y registrarlo en index.js. Las secciones son:
 //   interfaz  → chrome de las vistas (botones, cabeceras, avisos, aria-labels).
 //   errores   → mensajes del motor en clave Pokémon (ver motor/errores.js).
-//   temas     → títulos de los temas por su código de saber del currículo.
+//   temas     → títulos de los temas didácticos por su identificador (ver indice.js).
 //   ejercicios→ texto de cada ejercicio por id (titulo, concepto, enunciado…).
 // Los códigos de saber (PRYC.2.A.x) y los identificadores del código no se
 // traducen: son contenido técnico, no consigna.
@@ -52,10 +52,12 @@ export default {
     generico: 'Algo ha fallado en el combate: {mensaje}',
   },
   temas: {
-    'PRYC.2.A.1.1': 'Variables, tipos y operadores',
-    'PRYC.2.A.1.2': 'Estructuras de control',
-    'PRYC.2.A.1.3': 'Funciones',
-    'PRYC.2.A.2.1': 'Orientación a objetos',
+    variables: 'Variables, tipos y operadores',
+    condicionales: 'Condicionales',
+    bucles: 'Bucles',
+    'estructuras-datos': 'Estructuras de datos',
+    funciones: 'Funciones',
+    objetos: 'Orientación a objetos',
   },
   ejercicios: {
     '01-variables-ataque': {

@@ -4,7 +4,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // El texto vive en el catálogo i18n por id.
 export default {
   id: '02-variables-danza-espada',
-  saber: 'PRYC.2.A.1.1',
+  tema: 'variables',
   codigoInicial: `// Scyther usa Danza Espada para duplicar su ataque.
 // Ya hemos sacado su ataque actual (50) del Pokémon:
 const { ataque } = pokemon;

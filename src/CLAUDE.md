@@ -71,7 +71,7 @@ Cada fichero `ejercicios/NN-*.js` exporta por defecto un objeto **solo con la me
 ```js
 export default {
   id: '04-condicional-rival',     // único; coincide con el nombre del fichero. Clave de persistencia y de texto i18n.
-  saber: 'PRYC.2.A.1.2',          // saber del currículo; agrupa el ejercicio en un tema (ver indice.js).
+  tema: 'condicionales',          // tema didáctico; agrupa el ejercicio y se mapea a un saber del currículo (ver indice.js).
   codigoInicial: `…`,             // andamiaje del codebox, en español (ver convenciones abajo).
   paramsMuestra: { … },           // opcional: params para el mundo que se muestra al cargar.
   crearMundo(params) {            // construye el "mundo" del ejercicio.
@@ -110,7 +110,7 @@ El codebox arranca con `codigoInicial`: código guiado donde el alumno solo comp
 1. Crear `ejercicios/NN-descripcion.js` con la mecánica (sin texto), siguiendo el contrato y las convenciones de andamiaje.
 2. Añadir su texto a `i18n/es.js` en `ejercicios['NN-descripcion']` (`concepto`, `titulo`, `enunciado` con backticks para el código, `exito`, `pista`).
 3. Importarlo en `ejercicios/indice.js` y añadirlo al array `ejercicios` (su posición define el orden de dificultad y la navegación).
-4. Si estrena un `saber` que aún no está en `temas` (en `indice.js`), añadir el tema y su título en `i18n/es.js → temas`.
+4. Si estrena un `tema` que aún no está en la tabla `temas` (en `indice.js`), añadir ahí su entrada `{ tema, saber }` (la tabla mapea cada tema a un saber del currículo) y su título en `i18n/es.js → temas`. Un mismo saber puede tener varios temas (p. ej. A.1.2 → condicionales, bucles, estructuras de datos): cada tema es una sección propia en la lista y la barra lateral.
 5. `npm run build` para validar. Probar en `npm run dev` (con "Reiniciar mi progreso" se descarta el código guardado y se ve el andamiaje nuevo).
 
 ## Motor y errores
@@ -137,8 +137,8 @@ Es además un **store observable**: cada mutación pasa por `guardar()`, que per
 **Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). De momento solo hay español; no hay selector todavía.
 
 - **`estado/idioma.js`**: store observable del idioma activo (mismo patrón que `progreso.js`), persistido en `localStorage` (`pokemon-idioma`), seguro sin almacenamiento (Node/tests caen a `'es'`). API: `idiomaActual`, `cambiarIdioma`, `suscribir`. Hoy `IDIOMAS = ['es']`.
-- **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `temas` (título por código de saber) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
-- **`i18n/index.js`**: `t(clave, params)` baja por ruta de puntos (`'interfaz.lista.titulo'`) e interpola `{marcadores}`; si la clave no existe devuelve la propia clave (el fallo se ve en pantalla). `tituloTema(saber)` va aparte porque los códigos llevan puntos. `textoEjercicio(id)` devuelve el bundle de texto del ejercicio.
+- **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
+- **`i18n/index.js`**: `t(clave, params)` baja por ruta de puntos (`'interfaz.lista.titulo'`) e interpola `{marcadores}`; si la clave no existe devuelve la propia clave (el fallo se ve en pantalla). `tituloTema(tema)` resuelve el título de un tema por su identificador. `textoEjercicio(id)` devuelve el bundle de texto del ejercicio.
 - **Regla**: ningún literal visible nuevo se escribe en una vista; va al catálogo y se lee con `t()` / `textoEjercicio()`. No se traducen los códigos de saber (`PRYC.2.A.x`) ni los identificadores del código.
 - **Límite deliberado (codebox)**: el `codigoInicial` (código y sus comentarios) **se queda en español** en el fichero de ejercicio, no se externaliza. El alumno programa con identificadores en español por diseño; la traducción cubre las consignas, no el código. Documentar así la medida en la memoria, sin venderla como localización total.
 - **Enunciado con formato**: el `enunciado` admite marcado ligero con comillas invertidas (`` `vida < 20` `` → `<code>`), que `ui/formato-texto.js` convierte en nodos Lit seguros (texto escapado, sin `unsafeHTML`). Al redactar enunciados, envuelve en backticks los nombres, llamadas y valores de código.
