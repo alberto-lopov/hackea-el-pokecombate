@@ -48,7 +48,9 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] 04 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
 - [ ] Bucles. **Prerrequisito ya resuelto**: el código del alumno se ejecuta en un **Web Worker con timeout** (`motor/worker.js` + `motor/ejecutor-worker.js`), así que un `while (true) {}` ya no congela la pestaña (el hilo principal mata el worker a los 2 s y muestra un mensaje de timeout). Queda escribir el ejercicio de bucles en sí.
 - [ ] Funciones.
-- [ ] Objetos / POO.
+- [ ] Objetos / POO. **Idea de ejercicio**: que el alumno defina su propio Pokémon (stats y foto) y lo meta en combate. Dos decisiones de diseño a resolver al escribirlo (el Web Worker y la persistencia ya lo soportan, no lo bloquean):
+  - *Devolver el objeto creado al mundo*: un `const miPokemon = {…}` del alumno vive en su ámbito y no llega a `mundo.variables` (reasignar un parámetro inyectado no se propaga). Darle una acción tipo `entrarEnCombate(miPokemon)` que lo registre en el mundo, para que se pinte como carta y `comprobar` lo lea. Quizá `instantaneaCartas` tenga que mirar dentro de ese hueco.
+  - *La foto*: hoy `carta-pokemon` carga el sprite por nombre desde PokéAPI, así que un nombre inventado no tiene imagen. Añadir un campo opcional `sprite` al Pokémon (la carta lo prefiere; si no, lookup por nombre) **alimentado desde una galería curada de sprites reales**, no de URLs arbitrarias: evita fotos rotas y el problema de derechos de imagen (ligado a 5.2).
 
 ## Transversal
 
