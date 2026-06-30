@@ -55,7 +55,6 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 ## Transversal
 
 - [ ] Justificar derechos de uso de los sprites de PokéAPI (para la memoria, 5.2).
-- [ ] Feedback en tiempo real mientras se escribe.
 - [ ] Cambiar la paleta de colores.
 - [~] **Accesibilidad (a11y)** como medida DUA central de atención a la diversidad: más factible y barata que la i18n, y **evaluable objetivamente** con Lighthouse (puntuación de accesibilidad como evidencia en la memoria). Se apoya en lo que ya había (`aria-current` en la barra, `role="status"` en el feedback, `aria-hidden` en marcas decorativas, `alt` en los sprites).
   - [x] **Foco visible** por teclado (`:focus-visible` de alto contraste) y **sin pérdida de foco** en las transiciones de pantalla: al entrar en un ejercicio o volver a la lista, el foco va al título (`tabindex="-1"`, con anillo de foco visible para que la transición se note), no al `body`. En prev/next y saltos de la barra el botón sigue montado, así que no se toca el foco.
