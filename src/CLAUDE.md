@@ -24,7 +24,9 @@ Dependencias: **Lit** (componentes), **CodeMirror 6** (`codemirror`, `@codemirro
 ```
 src/
 ├── dominio/    pokemon.js          modelo puro (crearPokemon, esPokemon). No depende de nadie.
-├── motor/      ejecutar.js         ejecuta el código del alumno en un "mundo" (new Function).
+├── motor/      ejecutar.js         ejecuta el código del alumno en un "mundo" (new Function); saca la instantánea de cartas.
+│               worker.js           Web Worker: ejecuta el código en un hilo aparte (lo que un bucle infinito no puede colgar).
+│               ejecutor-worker.js  cliente del worker en el hilo principal: lanza el trabajo y aborta por timeout.
 │               errores.js          traduce errores de JS a mensajes en clave Pokémon.
 │               sprites.js          sprites desde PokéAPI con caché en memoria.
 ├── ejercicios/ NN-*.js             un ejercicio por fichero (solo mecánica; el texto va en i18n).
@@ -116,6 +118,11 @@ El codebox arranca con `codigoInicial`: código guiado donde el alumno solo comp
 - `ejecutarEnMundo(mundo, codigo)`: crea `new Function(...nombres, '"use strict";\\n' + codigo)` con los nombres de `variables`+`acciones`, lo ejecuta y devuelve `{ ok }` o `{ ok: false, mensaje }`. El modo estricto evita que una asignación a algo no declarado cree un global silencioso. Es un sandbox ligero, de uso educativo (sin adversario hostil).
 - `ejecutarEjercicio(ejercicio, codigo)`: ejecuta contra cada caso y devuelve un **resultado estructurado por su `motivo`**, sin texto de contenido: `{ superado: true, motivo: 'superado' }`, `{ superado: false, motivo: 'incorrecto', caso }` o `{ superado: false, motivo: 'error', mensaje, caso }`. El motor no conoce los enunciados ni los mensajes de éxito/pista; quien llama (ver `mensajeResultado` en `pantalla-ejercicio.js`) compone el mensaje a partir del motivo, sacando `exito`/`pista` del catálogo i18n y usando genéricos de reserva.
 - `traducirError(error)` (en `errores.js`): decide la **clave** del error (`errores.*`) y devuelve el texto con `t()`. Es una capa fina; ampliarla si aparecen errores frecuentes nuevos (la clave aquí, el texto en `i18n/es.js`).
+- `instantaneaCartas(mundo)` (en `ejecutar.js`): saca las copias planas de los Pokémon del mundo que se pintan como cartas (filtra por `esPokemon`, ordena aliados antes que rivales). Es pura y serializable; la usan tanto la vista (cartas iniciales) como el worker (cartas tras ejecutar).
+
+**Ejecución en Web Worker (importante).** La vista **no** llama a `ejecutarEjercicio` directamente: el código del alumno corre en un Web Worker (`motor/worker.js`) a través del cliente `ejecutarEnWorker(id, codigo)` (`motor/ejecutor-worker.js`), que es **asíncrono**. El motivo es que un bucle infinito (`while (true) {}`) congelaría la pestaña; al correr en un hilo aparte, el hilo principal lo aborta con `worker.terminate()` si supera el timeout (2 s) y devuelve `motivo: 'timeout'`. Tras un timeout el worker queda inservible y se recrea perezosamente en la siguiente ejecución.
+
+La ejecución **entera** vive en el worker (validación de casos + mundo de muestra para las cartas), no solo el `new Function`. Es obligado: `postMessage` usa *structured clone*, que **no serializa funciones**, así que `crearMundo`, las `acciones` y `comprobar` (funciones de los módulos de ejercicio) no cruzan el límite del worker. El worker importa `ejercicios/indice.js` e intercambia solo datos planos: recibe `{ id, codigo }` y devuelve `{ resultado, cartas }`. Las funciones del motor (`ejecutarEjercicio`, `ejecutarEnMundo`, `instantaneaCartas`) **no cambian de firma**: el worker es transporte que las invoca, y así siguen siendo puras y testeables en Node. Limitación conocida (deuda en `ROADMAP.md`): el worker no tiene `localStorage`, así que su i18n cae a `'es'`; los errores se traducen ahí en español. Inocuo mientras solo exista español.
 
 El motor es funciones puras (sin DOM), así que está cubierto por tests: `motor/ejecutar.test.js` y `motor/errores.test.js` (Vitest, junto a los ficheros que prueban). Cubren la ejecución y mutación del mundo, el modo estricto, la discriminación entre casos por `motivo`, la detección de huecos `____` y la validación de un ejercicio real. Al tocar el motor o la traducción de errores, mantén y amplía estos tests; corre `npm test`.
 

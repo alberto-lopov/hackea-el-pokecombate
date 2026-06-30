@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit';
 import { ejercicios } from '../ejercicios/indice.js';
-import { ejecutarEjercicio, ejecutarEnMundo } from '../motor/ejecutar.js';
-import { esPokemon } from '../dominio/pokemon.js';
+import { instantaneaCartas } from '../motor/ejecutar.js';
+import { ejecutarEnWorker } from '../motor/ejecutor-worker.js';
 import * as progreso from '../estado/progreso.js';
 import { t, textoEjercicio } from '../i18n/index.js';
 import { formatearTexto } from './formato-texto.js';
@@ -20,6 +20,7 @@ export class PantallaEjercicio extends LitElement {
     resultado: { state: true },
     animacion: { state: true },
     superados: { state: true },
+    ejecutando: { state: true },
   };
 
   createRenderRoot() {
@@ -33,6 +34,12 @@ export class PantallaEjercicio extends LitElement {
     this.resultado = null;
     this.animacion = '';
     this.superados = progreso.contarSuperados();
+    this.ejecutando = false;
+    // Marca de generación de la vista: la incrementa todo lo que recarga el
+    // ejercicio mostrado (carga, navegación, reinicio). Sirve para descartar el
+    // resultado de una ejecución asíncrona si la pantalla cambió mientras el
+    // worker trabajaba (ver ejecutar()). No es estado reactivo.
+    this.generacion = 0;
   }
 
   // El contador de superados se mantiene solo: el progreso avisa al cambiar
@@ -90,24 +97,13 @@ export class PantallaEjercicio extends LitElement {
     return this.ejercicio.crearMundo(this.ejercicio.paramsMuestra ?? {});
   }
 
-  // Saca una instantánea de los Pokémon del mundo para alimentar las cartas.
-  // Son copias planas: reasignar el array dispara el repintado reactivo. Los
-  // aliados se pintan antes que los rivales (y el separador VS entre medias),
-  // de forma explícita, para que el orden no dependa de cómo crearMundo haya
-  // insertado las variables.
-  instantaneaCartas(mundo) {
-    return Object.values(mundo.variables)
-      .filter(esPokemon)
-      .map((pokemon) => ({ ...pokemon }))
-      .sort((a, b) => Number(a.rival) - Number(b.rival));
-  }
-
   cargarEjercicio() {
+    this.generacion += 1;
     const ejercicio = this.ejercicio;
     this.resultado = null;
     this.animacion = '';
     this.editor.ponerCodigo(progreso.codigoGuardado(ejercicio.id) ?? ejercicio.codigoInicial);
-    this.cartas = this.instantaneaCartas(this.crearMundoMuestra());
+    this.cartas = instantaneaCartas(this.crearMundoMuestra());
   }
 
   // Descarta el código del alumno y devuelve el codebox a su andamiaje inicial.
@@ -131,25 +127,44 @@ export class PantallaEjercicio extends LitElement {
     if (resultado.motivo === 'incorrecto') {
       return textos.pista ?? t('interfaz.ejercicio.pistaGenerica');
     }
+    if (resultado.motivo === 'timeout') {
+      return t('errores.timeout');
+    }
     return resultado.mensaje;
   }
 
-  ejecutar() {
+  // Ejecuta el código en el Web Worker (hilo aparte con timeout): así un bucle
+  // infinito no congela la pestaña. Es asíncrono; mientras el worker trabaja se
+  // deshabilita el botón para no encolar trabajos en un worker ocupado. El
+  // worker devuelve el resultado de la validación y las cartas del mundo de
+  // muestra ya ejecutado (null en timeout, porque el código nunca terminó).
+  async ejecutar() {
+    if (this.ejecutando) return;
     const ejercicio = this.ejercicio;
     const codigo = this.editor.obtenerCodigo();
     progreso.guardarCodigo(ejercicio.id, codigo);
 
-    const resultado = ejecutarEjercicio(ejercicio, codigo);
+    this.ejecutando = true;
+    const generacion = this.generacion;
+    let respuesta;
+    try {
+      respuesta = await ejecutarEnWorker(ejercicio.id, codigo);
+    } finally {
+      this.ejecutando = false;
+    }
+
+    // Si el alumno navegó a otro ejercicio o reinició el código mientras el
+    // worker trabajaba, la vista ya no es la que lanzó esta ejecución: descarta
+    // el resultado en vez de pintar el feedback y las cartas del ejercicio
+    // equivocado (el worker resuelve bien; lo que cambió es la pantalla).
+    if (this.generacion !== generacion) return;
+
+    const { resultado, cartas } = respuesta;
     this.resultado = {
       superado: resultado.superado,
       mensaje: this.mensajeResultado(resultado, ejercicio),
     };
-
-    // Ejecuta el código sobre un mundo de muestra recién creado para que las
-    // cartas reflejen el resultado, aunque la validación no se haya superado.
-    const mundo = this.crearMundoMuestra();
-    ejecutarEnMundo(mundo, codigo);
-    this.cartas = this.instantaneaCartas(mundo);
+    if (cartas) this.cartas = cartas;
 
     if (resultado.superado) {
       progreso.marcarSuperado(ejercicio.id);
@@ -223,8 +238,15 @@ export class PantallaEjercicio extends LitElement {
           <section class="taller">
             <editor-codigo></editor-codigo>
             <div class="acciones-taller">
-              <button class="boton-ejecutar" type="button" @click=${this.ejecutar}>
-                ${t('interfaz.ejercicio.ejecutar')}
+              <button
+                class="boton-ejecutar"
+                type="button"
+                ?disabled=${this.ejecutando}
+                @click=${this.ejecutar}
+              >
+                ${this.ejecutando
+                  ? t('interfaz.ejercicio.ejecutando')
+                  : t('interfaz.ejercicio.ejecutar')}
               </button>
               <button class="boton-secundario" type="button" @click=${this.reiniciarCodigo}>
                 ${t('interfaz.ejercicio.reiniciarCodigo')}

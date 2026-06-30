@@ -28,6 +28,7 @@ export default {
       siguiente: 'Siguiente →',
       contador: 'Ejercicio {actual} de {total} · {superados} {plural}',
       ejecutar: 'Ejecutar',
+      ejecutando: 'Ejecutando…',
       reiniciarCodigo: '↺ Reiniciar código',
       confirmReinicioCodigo:
         '¿Volver al código inicial? Se borrará lo que hayas escrito y este ejercicio dejará de contar como superado.',
@@ -45,6 +46,9 @@ export default {
     noDefinido: 'En este combate no existe nada llamado «{nombre}». ¿Lo has escrito bien?',
     noFuncion: '«{nombre}» no es una acción que puedas usar en este combate.',
     propiedad: 'Has intentado tocar algo que no existe en el Pokémon. Revisa el nombre de la propiedad.',
+    timeout:
+      'Tu código tarda demasiado en ejecutarse. ¿Quizás hay un bucle que no termina nunca?',
+    interno: 'Algo ha ido mal por dentro. Vuelve a intentarlo.',
     generico: 'Algo ha fallado en el combate: {mensaje}',
   },
   temas: {

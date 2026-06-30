@@ -46,7 +46,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] 02 Variables + operadores: Danza Espada.
 - [x] 03 Condicional: la poción justa (dos casos).
 - [x] 04 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
-- [ ] Bucles. **Prerrequisito**: hoy el código del alumno corre con `new Function` en el hilo principal, así que un `while (true) {}` congela la pestaña sin recuperación. Antes de introducir bucles, ejecutar el código en un **Web Worker** con timeout (o, como mínimo, una salvaguarda que aborte la ejecución). Condiciona el diseño de `motor/ejecutar.js`.
+- [ ] Bucles. **Prerrequisito ya resuelto**: el código del alumno se ejecuta en un **Web Worker con timeout** (`motor/worker.js` + `motor/ejecutor-worker.js`), así que un `while (true) {}` ya no congela la pestaña (el hilo principal mata el worker a los 2 s y muestra un mensaje de timeout). Queda escribir el ejercicio de bucles en sí.
 - [ ] Funciones.
 - [ ] Objetos / POO.
 
@@ -75,4 +75,5 @@ Puntos menores detectados en la revisión de arquitectura (ninguno bloquea; orde
 - [x] **Orden de las cartas atado al orden de claves.** `instantaneaCartas` ordena los aliados antes que los rivales (`sort` por `rival`), así el orden de pintado (y el separador "VS") es explícito y no depende del orden de inserción de `variables`.
 - [x] **Lista de stats duplicada y hardcodeada.** Los stats simples viven en `STATS_SIMPLES` en `carta-pokemon`; PS sigue aparte (lleva barra). `render` los mapea y `destellar` usa `STATS_DESTELLABLES`. Añadir un stat numérico es una sola entrada.
 - [x] **Persistir el ejercicio actual**: `progreso` guarda el id del último ejercicio abierto (`ultimo`) y `app-root` lo reabre al recargar; se olvida al volver a la lista. Si el id ya no existe, arranca en la lista.
+- [ ] **i18n de los errores en el Web Worker.** El worker (`motor/worker.js`) traduce los errores con su propio estado de idioma, y como no tiene `localStorage` cae a `'es'`. Hoy es inocuo (solo existe `'es'`), pero con un segundo idioma real los mensajes de error saldrían en español aunque la UI esté en otro idioma. Solución: que el worker devuelva la clave del error (`{ clave, params }`) y la vista la resuelva con `t()` en el hilo principal. Atado a la duda abierta del segundo idioma.
 - **Marca ✔ duplicada (descartado)**: el render de la marca de superado se repite en `pantalla-lista` y `barra-lateral`, pero lo único común es el carácter y `estaSuperado(id)`; el marcado y las clases (`tarjeta-marca`/`barra-marca`) difieren por contexto. Extraer un helper no compensa y acoplaría dos estilos hoy independientes. Se deja a propósito.

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ejecutarEnMundo, ejecutarEjercicio } from './ejecutar.js';
+import { ejecutarEnMundo, ejecutarEjercicio, instantaneaCartas } from './ejecutar.js';
 import ejercicio03 from '../ejercicios/03-condicional-pocion.js';
 
 // Mundo mínimo con un Pokémon y una acción que lo muta, para probar la
@@ -106,5 +106,38 @@ describe('ejecutarEjercicio', () => {
   it('el andamiaje del ejercicio 03 (con hueco sin rellenar) no se da por superado', () => {
     const resultado = ejecutarEjercicio(ejercicio03, ejercicio03.codigoInicial);
     expect(resultado.superado).toBe(false);
+  });
+});
+
+describe('instantaneaCartas', () => {
+  it('solo saca como cartas los Pokémon del mundo (ignora otras variables)', () => {
+    const mundo = {
+      variables: {
+        pokemon: { nombre: 'Pikachu', ataque: 50 },
+        vida: 100,
+        umbral: 20,
+      },
+    };
+    const cartas = instantaneaCartas(mundo);
+    expect(cartas).toHaveLength(1);
+    expect(cartas[0].nombre).toBe('Pikachu');
+  });
+
+  it('devuelve copias planas, no las referencias del mundo (serializables)', () => {
+    const pokemon = { nombre: 'Pikachu', ataque: 50 };
+    const cartas = instantaneaCartas({ variables: { pokemon } });
+    expect(cartas[0]).not.toBe(pokemon);
+    expect(cartas[0]).toEqual(pokemon);
+  });
+
+  it('ordena los aliados antes que los rivales', () => {
+    const mundo = {
+      variables: {
+        pokemonEnemigo: { nombre: 'Meowth', ataque: 45, rival: true },
+        pokemon: { nombre: 'Pikachu', ataque: 50, rival: false },
+      },
+    };
+    const cartas = instantaneaCartas(mundo);
+    expect(cartas.map((c) => c.nombre)).toEqual(['Pikachu', 'Meowth']);
   });
 });

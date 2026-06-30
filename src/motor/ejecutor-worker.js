@@ -1,0 +1,80 @@
+// Cliente del Web Worker (lado del hilo principal): lanza el código del alumno
+// al worker (ver worker.js) y le pone un límite de tiempo. Si el worker no
+// responde a tiempo (p. ej. un bucle infinito que nunca devuelve el control), lo
+// mata con terminate() (única forma de abortar un bucle: el worker no puede
+// auto-responder mientras gira) y reporta un resultado de timeout. La vista
+// (pantalla-ejercicio.js) consume esto de forma asíncrona.
+//
+// Correctitud frente a concurrencia: este cliente asume un único trabajo en
+// vuelo a la vez (single-flight), garantizado por quien llama (la vista
+// deshabilita el botón con `ejecutando`). El worker es compartido, así que dos
+// ejecuciones simultáneas se pisarían (el timeout de una mataría a la otra). Si
+// algún día hace falta concurrencia, habría que encolar o rechazar aquí.
+import { t } from '../i18n/index.js';
+
+// Tope de ejecución. Holgado para cualquier ejercicio legítimo (operaciones
+// triviales) y corto para que un bucle infinito se note enseguida.
+const TIMEOUT_POR_DEFECTO = 2000;
+
+// Worker único y perezoso. Se recrea tras un timeout (terminate() lo deja
+// inservible). Un id incremental de trabajo permite descartar respuestas de
+// ejecuciones anteriores ya superadas.
+let worker = null;
+let siguienteJob = 0;
+
+function obtenerWorker() {
+  if (!worker) {
+    worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  }
+  return worker;
+}
+
+// Ejecuta el código del ejercicio `id` en el worker y resuelve con
+// { resultado, cartas }. En timeout, `resultado.motivo` es 'timeout' y `cartas`
+// es null (el código nunca terminó, así que las cartas se dejan como estaban).
+export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } = {}) {
+  const w = obtenerWorker();
+  const jobId = ++siguienteJob;
+
+  return new Promise((resolver) => {
+    function limpiar() {
+      clearTimeout(temporizador);
+      w.removeEventListener('message', alRecibir);
+      w.removeEventListener('error', alFallar);
+    }
+
+    function alRecibir(evento) {
+      // Ignora respuestas de trabajos anteriores (no debería haberlas, pero más
+      // vale descartar las obsoletas que pintar un resultado que no se pidió).
+      if (evento.data.jobId !== jobId) return;
+      limpiar();
+      resolver({ resultado: evento.data.resultado, cartas: evento.data.cartas });
+    }
+
+    function alFallar(evento) {
+      // El worker captura los errores del código del alumno en ejecutar.js, así
+      // que esto solo salta ante un fallo inesperado del propio worker. Se
+      // registra el detalle crudo en consola (para depurar) pero al alumno se le
+      // da un mensaje genérico traducido, nunca la jerga en inglés.
+      limpiar();
+      console.error('Fallo inesperado del worker:', evento.message);
+      resolver({
+        resultado: { superado: false, motivo: 'error', mensaje: t('errores.interno') },
+        cartas: null,
+      });
+    }
+
+    const temporizador = setTimeout(() => {
+      // Mata el worker bloqueado y anula el singleton: la próxima llamada crea
+      // uno nuevo.
+      w.terminate();
+      worker = null;
+      limpiar();
+      resolver({ resultado: { superado: false, motivo: 'timeout' }, cartas: null });
+    }, timeout);
+
+    w.addEventListener('message', alRecibir);
+    w.addEventListener('error', alFallar);
+    w.postMessage({ jobId, id, codigo });
+  });
+}

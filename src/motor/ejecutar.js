@@ -1,4 +1,5 @@
 import { traducirError } from './errores.js';
+import { esPokemon } from '../dominio/pokemon.js';
 
 // Ejecuta el código del alumno dentro de un mundo concreto, inyectando sus
 // variables y acciones como parámetros nombrados (sandbox ligero con
@@ -41,4 +42,16 @@ export function ejecutarEjercicio(ejercicio, codigo) {
   }
 
   return { superado: true, motivo: 'superado' };
+}
+
+// Saca una instantánea de los Pokémon de un mundo para alimentar las cartas de
+// la escena de combate. Son copias planas (serializables: cruzan el límite de un
+// Web Worker sin problema, y reasignar el array dispara el repintado reactivo en
+// la vista). Los aliados se pintan antes que los rivales, de forma explícita,
+// para que el orden no dependa de cómo crearMundo haya insertado las variables.
+export function instantaneaCartas(mundo) {
+  return Object.values(mundo.variables)
+    .filter(esPokemon)
+    .map((pokemon) => ({ ...pokemon }))
+    .sort((a, b) => Number(a.rival) - Number(b.rival));
 }
