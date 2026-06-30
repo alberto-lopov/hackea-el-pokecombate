@@ -1,4 +1,4 @@
-# Roadmap del PoC
+# Roadmap de la plataforma
 
 Seguimiento ligero de lo construido y lo pendiente en la plataforma de ejercicios. Marca: `[x]` hecho · `[~]` en curso · `[ ]` pendiente.
 

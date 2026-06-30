@@ -5,7 +5,7 @@ import ejercicio04 from './04-condicional-rival.js';
 import ejercicio05 from './05-bucle-while.js';
 import { tituloTema } from '../i18n/index.js';
 
-// Lista ordenada de los ejercicios del prototipo. El orden define la
+// Lista ordenada de los ejercicios de la plataforma. El orden define la
 // progresión de dificultad y la navegación anterior/siguiente.
 export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05];
 
