@@ -90,5 +90,13 @@ export default {
       exito: '¡Toma! Has dejado fuera de combate al Meowth del Team Rocket.',
       pista: 'La condición es: ataque > defensa.',
     },
+    '05-bucle-while': {
+      concepto: 'Bucles',
+      titulo: 'Sin tregua',
+      enunciado:
+        'El Meowth del Team Rocket (`pokemonEnemigo`) aguanta varios golpes. Pikachu debe golpear con `golpear()` una y otra vez hasta tumbarlo. Completa la condición del `while`: que el bucle se repita mientras la vida del rival sea mayor que `0`.',
+      exito: '¡Sin tregua! Pikachu ha seguido golpeando hasta tumbar al Meowth.',
+      pista: 'La condición es: pokemonEnemigo.vida > 0. El bucle se repite mientras al rival le quede vida, y cada golpe se la baja.',
+    },
   },
 };
