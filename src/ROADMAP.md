@@ -46,6 +46,12 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 - [x] 01 Variables: subir el ataque de Pikachu.
 - [x] 02 Variables + operadores: Danza Espada.
+- [ ] **Ampliar `A.1.1` (hoy esquelético: 01 y 02 solo tocan número + asignar/multiplicar).** El saber pide tipos básicos de datos (número, **texto, booleano**), la distinción **constante/variable** y operadores **en plural**; con lo actual el alumno termina creyendo que una variable es "una caja con un número que se declara con `const`". Añadir, antes de los condicionales (renumera 03+ y sus `id`, que son claves de persistencia):
+  - *Tipo texto (string)*: "El apodo", asignar texto entre comillas y concatenar el grito de combate (`apodo + " usa " + movimiento`); introduce el tipo texto y el `+` como unión de cadenas, no solo como suma.
+  - *Tipo booleano*: una bandera `true`/`false` que marque un **estado alterado** del Pokémon (envenenado, quemado); además prepara el terreno para los condicionales del saber siguiente, que hoy aparecen de la nada.
+  - *Constante vs variable (`let`)*: "Subir de nivel", `let nivel = 5; nivel += 1;`; es el ejercicio que da sentido a la distinción del saber (una `const` no se reasigna).
+  - *Más operadores aritméticos*: suma/resta/división (p. ej. daño = `ataque - defensa`), para no quedarse en la única multiplicación del 02. Menos prioritario (se solapa con el combate posterior).
+  - Quedan **fuera como ejercicio** (conceptuales, van en la teoría de la memoria): "tipos de lenguajes" y "estructura de un programa".
 - [x] 03 Condicional: la poción justa (dos casos).
 - [x] 04 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
 - [ ] Bucles. **Prerrequisito ya resuelto**: el código del alumno se ejecuta en un **Web Worker con timeout** (`motor/worker.js` + `motor/ejecutor-worker.js`), así que un `while (true) {}` ya no congela la pestaña (el hilo principal mata el worker a los 2 s y muestra un mensaje de timeout). Queda escribir el ejercicio de bucles en sí.
