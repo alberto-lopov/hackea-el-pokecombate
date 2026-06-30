@@ -20,6 +20,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] Animaciones CSS de acierto y fallo (ahora sobre la carta).
 - [x] Soportar varios Pokémon en escena: el render pinta una carta por Pokémon del mundo, con separador VS, y el rival (Team Rocket) se distingue con borde rojizo y etiqueta. Estrenado en el ejercicio 04.
 - [x] Resaltar el stat concreto que cambia (flash al variar un número), como refuerzo visual.
+- [ ] **Estado "debilitado" (fuera de combate) cuando la vida llega a 0.** Estado derivado en `carta-pokemon` (`pokemon.vida <= 0`) que alterna una clase en la carta (`.carta.debilitada`); estilos en `estilos.css` (Light DOM, por clase). Diseño sugerido: velo semitransparente oscuro sobre la carta + sprite en escala de grises (`filter: grayscale`) + etiqueta "Debilitado". A11y (DUA): no comunicar el estado solo por color/opacidad; añadir texto `.sr-only` "(debilitado)" como ya se hace con el ✔ de superado, y cuidar el contraste. Sirve igual para aliados y rivales (mismo componente). Útil sobre todo en el bucle `while` (el rival cae a 0) y en combates con varios Pokémon. Terminología "debilitado", no "muerto" (canon Pokémon y registro adecuado al alumnado).
 
 ## 3. Navegación y pantallas
 
