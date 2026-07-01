@@ -100,6 +100,14 @@ export default {
       exito: '¡Increíble! Scyther ha duplicado su ataque hasta 100.',
       pista: 'Multiplica el valor actual: ataque * 2.',
     },
+    '06-variables-dano': {
+      concepto: 'Operadores aritméticos',
+      titulo: 'El daño del golpe',
+      enunciado:
+        'Pikachu ataca a un Meowth del Team Rocket (`pokemonEnemigo`). El daño de su golpe es su `ataque` menos la `defensa` del rival: cuanta más defensa, menos daño. Más allá de multiplicar, tienes también `+`, `-` y `/` para calcular. Escribe la expresión del daño; el código ya se lo resta a la vida del rival.',
+      exito: '¡Golpe certero! Has calculado el daño restando la defensa al ataque.',
+      pista: 'Resta la defensa al ataque: `ataque - defensa`.',
+    },
     '07-condicional-pocion': {
       concepto: 'Condicionales',
       titulo: 'La poción justa',
