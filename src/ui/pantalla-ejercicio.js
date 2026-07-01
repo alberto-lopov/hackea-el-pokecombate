@@ -260,7 +260,7 @@ export class PantallaEjercicio extends LitElement {
                 : ''}"
               role="status"
             >
-              ${resultado ? resultado.mensaje : ''}
+              ${resultado ? formatearTexto(resultado.mensaje) : ''}
             </p>
           </section>
         </main>
