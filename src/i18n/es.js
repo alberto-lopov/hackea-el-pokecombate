@@ -68,6 +68,14 @@ export default {
       exito: '¡Genial! El ataque de Pikachu ahora es 100. Está listo para luchar.',
       pista: 'En lugar de ____ escribe el número 100.',
     },
+    '02-variables-apodo': {
+      concepto: 'Tipos de datos: texto',
+      titulo: 'El apodo',
+      enunciado:
+        'Antes del combate, dale un apodo a Pikachu. Un apodo es un texto: se escribe entre comillas. Guárdalo en `apodo` y luego únelo con su movimiento para formar su grito de combate. Con `+` los textos se encadenan uno tras otro, no se suman.',
+      exito: '¡Ese es su grito de guerra! Has unido varios textos con `+`.',
+      pista: 'Un texto va entre comillas: `"Rayo"`. Para el grito, encadena con `+`: `apodo + " usa " + movimiento`.',
+    },
     '05-variables-danza-espada': {
       concepto: 'Operadores y expresiones',
       titulo: 'Danza Espada',
