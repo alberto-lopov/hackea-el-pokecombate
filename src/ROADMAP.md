@@ -45,16 +45,15 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 ## 5. Contenido (arco didáctico)
 
 - [x] 01 Variables: subir el ataque de Pikachu.
-- [x] 02 Variables + operadores: Danza Espada.
-- [ ] **Ampliar `A.1.1` (hoy esquelético: 01 y 02 solo tocan número + asignar/multiplicar).** El saber pide tipos básicos de datos (número, **texto, booleano**), la distinción **constante/variable** y operadores **en plural**; con lo actual el alumno termina creyendo que una variable es "una caja con un número que se declara con `const`". Añadir, antes de los condicionales (renumera 03+ y sus `id`, que son claves de persistencia):
-  - *Tipo texto (string)*: "El apodo", asignar texto entre comillas y concatenar el grito de combate (`apodo + " usa " + movimiento`); introduce el tipo texto y el `+` como unión de cadenas, no solo como suma.
-  - *Tipo booleano*: una bandera `true`/`false` que marque un **estado alterado** del Pokémon (envenenado, quemado); además prepara el terreno para los condicionales del saber siguiente, que hoy aparecen de la nada.
-  - *Constante vs variable (`let`)*: "Subir de nivel", `let nivel = 5; nivel += 1;`; es el ejercicio que da sentido a la distinción del saber (una `const` no se reasigna).
-  - *Más operadores aritméticos*: suma/resta/división (p. ej. daño = `ataque - defensa`), para no quedarse en la única multiplicación del 02. Menos prioritario (se solapa con el combate posterior).
-  - Quedan **fuera como ejercicio** (conceptuales, van en la teoría de la memoria): "tipos de lenguajes" y "estructura de un programa".
-- [x] 03 Condicional: la poción justa (dos casos).
-- [x] 04 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
-- [ ] **Ampliar `A.1.2` — condicionales (hoy esquelético: 03 y 04 son el mismo molde, un `if` que actúa o no).** El alumno sale de los condicionales sin ver las tres ideas centrales del control de flujo: decidir entre alternativas, decidir entre varias y combinar condiciones. Añadir:
+- [x] 02 Tipo texto: El apodo (asignar texto entre comillas y unirlo con `+`).
+- [x] 03 Tipo booleano: estado alterado (bandera `envenenado`; ese sí/no es el que decidirá si aplicar el antídoto, así prepara los condicionales).
+- [x] 04 Constante vs variable: Subir de nivel (`let` + reasignación; una `const` no se reasigna).
+- [x] 05 Operadores y expresiones: Danza Espada (multiplicación).
+- [x] 06 Operadores aritméticos: el daño del golpe (resta `ataque - defensa`; estrena al rival antes de los condicionales).
+- [x] **`A.1.1` ampliado.** Cubre ya los tipos básicos de datos (número, texto, booleano), la distinción constante/variable y operadores más allá de la multiplicación. Quedan **fuera como ejercicio** (conceptuales, van en la teoría de la memoria): "tipos de lenguajes" y "estructura de un programa".
+- [x] 07 Condicional: la poción justa (dos casos).
+- [x] 08 Condicional con rival: plantar cara a Team Rocket (comparación, dos casos).
+- [ ] **Ampliar `A.1.2` — condicionales (hoy esquelético: 07 y 08 son el mismo molde, un `if` que actúa o no).** El alumno sale de los condicionales sin ver las tres ideas centrales del control de flujo: decidir entre alternativas, decidir entre varias y combinar condiciones. Añadir:
   - *`if`/`else` (dos ramas)*: "Curar o atacar", si está malherido cura, si no ataca; la decisión de dos caminos, que hoy no existe.
   - *`else if` / cadena de condiciones*: "Ventaja de tipo", Agua > Fuego > Planta > Agua fija el multiplicador de daño; la efectividad de tipos es el caso de cadena de condiciones más natural del universo Pokémon.
   - *Operadores lógicos (`&&`, `||`, `!`)*: "Plan de combate", atacar solo si ataque > defensa `&&` le quedan PS (o `!` está debilitado); condiciones compuestas.
