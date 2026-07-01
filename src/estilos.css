@@ -418,9 +418,33 @@ pantalla-ejercicio {
   margin-bottom: 0.5rem;
 }
 
+.carta-titular {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
 .carta-nombre {
   font-weight: 700;
   font-size: 1.1rem;
+}
+
+/* Especie (nombre real) bajo el mote cuando el Pokémon tiene apodo. */
+.carta-especie {
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+/* Grito de guerra: globo de diálogo bajo el sprite cuando el código lo forma. */
+.carta-grito {
+  margin: 0 0 0.6rem;
+  padding: 0.4rem 0.55rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--color-acento);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-style: italic;
 }
 
 .carta-tipo {

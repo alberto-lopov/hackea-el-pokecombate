@@ -72,8 +72,8 @@ export default {
       concepto: 'Tipos de datos: texto',
       titulo: 'El apodo',
       enunciado:
-        'Antes del combate, dale un apodo a Pikachu. Un apodo es un texto: se escribe entre comillas. Guárdalo en `apodo` y luego únelo con su movimiento para formar su grito de combate. Con `+` los textos se encadenan uno tras otro, no se suman.',
-      exito: '¡Ese es su grito de guerra! Has unido varios textos con `+`.',
+        'Antes del combate, dale un apodo a Pikachu. Un apodo es un texto: se escribe entre comillas. Escríbelo en `apodo` (aparecerá como su nombre en la carta) y luego únelo con su movimiento para formar su grito de guerra (saldrá en un globo bajo el sprite). Con `+` los textos se encadenan uno tras otro, no se suman.',
+      exito: '¡Ese es su grito de guerra! Pikachu luce su apodo y lo has formado uniendo textos con `+`.',
       pista: 'Un texto va entre comillas: `"Rayo"`. Para el grito, encadena con `+`: `apodo + " usa " + movimiento`.',
     },
     '03-variables-estado': {

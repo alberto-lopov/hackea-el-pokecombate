@@ -97,7 +97,10 @@ export class CartaPokemon extends LitElement {
     return html`
       <article class="carta ${pokemon.rival ? 'carta-rival' : ''} ${this.animacion}">
         <header class="carta-cabecera">
-          <span class="carta-nombre">${pokemon.nombre}</span>
+          <span class="carta-titular">
+            <span class="carta-nombre">${pokemon.mote ?? pokemon.nombre}</span>
+            ${pokemon.mote ? html`<span class="carta-especie">${pokemon.nombre}</span>` : ''}
+          </span>
           <span class="carta-tipo">${pokemon.tipo}</span>
         </header>
         ${pokemon.rival ? html`<p class="carta-equipo">Team Rocket</p>` : ''}
@@ -107,6 +110,9 @@ export class CartaPokemon extends LitElement {
             ? html`<img src=${this.urlSprite} alt=${pokemon.nombre} />`
             : html`<div class="carta-imagen-vacia"></div>`}
         </div>
+        ${pokemon.grito
+          ? html`<p class="carta-grito"><span aria-hidden="true">💬</span> ${pokemon.grito}</p>`
+          : ''}
 
         <dl class="carta-stats">
           <div class="stat stat-vida">

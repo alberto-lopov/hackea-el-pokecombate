@@ -1,9 +1,11 @@
 import { crearPokemon } from '../dominio/pokemon.js';
 
 // Ejercicio de tipos de datos: el texto (string). El alumno asigna un texto
-// entre comillas y lo une con otro usando `+` (concatenación, no suma). La
-// comprobación acepta cualquier apodo no vacío pero exige que la unión con el
-// movimiento sea correcta, así el `+` de cadenas se practica de verdad.
+// entre comillas (el mote, que aparece como nombre en la carta) y lo une con
+// otro usando `+` para formar el grito (que aparece en un globo bajo el sprite),
+// así el `+` de cadenas se practica de verdad (concatenación, no suma). Ambos
+// resultados son visibles en la UI. La comprobación acepta cualquier apodo no
+// vacío pero exige que la unión con el movimiento sea correcta.
 // El texto (titulo, concepto, enunciado, exito, pista) vive en el catálogo i18n.
 const FINAL_GRITO = ' usa Impactrueno';
 
@@ -17,11 +19,12 @@ const apodo = ____;
 // 2. Su movimiento estrella ya está aquí:
 const movimiento = "Impactrueno";
 
-// 3. Une las partes para formar su grito de combate.
+// 3. Une las partes para formar su grito de guerra.
 //    Sustituye ____ por: apodo + " usa " + movimiento
 const grito = ____;
 
-// Esto ya está hecho: Pikachu anuncia su grito.
+// Esto ya está hecho: Pikachu adopta el apodo y lanza su grito.
+pokemon.mote = apodo;
 pokemon.grito = grito;
 `,
   crearMundo() {
@@ -30,10 +33,12 @@ pokemon.grito = grito;
   },
   casos: [
     {
-      descripcion: 'Grito de combate',
+      descripcion: 'Apodo y grito de guerra',
       comprobar: (m) => {
-        const { grito } = m.variables.pokemon;
+        const { mote, grito } = m.variables.pokemon;
         return (
+          typeof mote === 'string' &&
+          mote.length > 0 &&
           typeof grito === 'string' &&
           grito.endsWith(FINAL_GRITO) &&
           grito.length > FINAL_GRITO.length
