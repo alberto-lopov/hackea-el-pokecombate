@@ -33,7 +33,7 @@ describe('tituloTema', () => {
 
 describe('textoEjercicio', () => {
   it('devuelve el bundle de texto de un ejercicio por id', () => {
-    const textos = textoEjercicio('03-condicional-pocion');
+    const textos = textoEjercicio('07-condicional-pocion');
     expect(textos.titulo).toBe('La poción justa');
     expect(textos.concepto).toBe('Condicionales');
     expect(textos.enunciado).toMatch(/Charmander/);

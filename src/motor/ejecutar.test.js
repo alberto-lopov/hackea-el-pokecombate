@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { ejecutarEnMundo, ejecutarEjercicio, instantaneaCartas } from './ejecutar.js';
-import ejercicio03 from '../ejercicios/03-condicional-pocion.js';
-import ejercicio05 from '../ejercicios/05-bucle-while.js';
+import ejercicio07 from '../ejercicios/07-condicional-pocion.js';
+import ejercicio09 from '../ejercicios/09-bucle-while.js';
 
 // Mundo mínimo con un Pokémon y una acción que lo muta, para probar la
 // ejecución sin depender de un ejercicio concreto.
@@ -98,26 +98,26 @@ describe('ejecutarEjercicio', () => {
     expect(resultado.mensaje).toMatch(/hueco/);
   });
 
-  it('valida un ejercicio real (03) con su solución correcta', () => {
+  it('valida un ejercicio real (07) con su solución correcta', () => {
     const codigo = 'const { vida } = pokemon;\nif (vida < 20) {\n  usarPocion();\n}';
-    const resultado = ejecutarEjercicio(ejercicio03, codigo);
+    const resultado = ejecutarEjercicio(ejercicio07, codigo);
     expect(resultado.superado).toBe(true);
   });
 
-  it('el andamiaje del ejercicio 03 (con hueco sin rellenar) no se da por superado', () => {
-    const resultado = ejecutarEjercicio(ejercicio03, ejercicio03.codigoInicial);
+  it('el andamiaje del ejercicio 07 (con hueco sin rellenar) no se da por superado', () => {
+    const resultado = ejecutarEjercicio(ejercicio07, ejercicio07.codigoInicial);
     expect(resultado.superado).toBe(false);
   });
 });
 
-// Ejercicio de bucle while (05). No se prueba aquí el bucle infinito: estos
+// Ejercicio de bucle while (09). No se prueba aquí el bucle infinito: estos
 // tests ejecutan el motor de forma síncrona (sin el Web Worker), así que un
 // while(true) colgaría Vitest. La protección por timeout se verifica a mano en
 // el navegador, donde el código corre en el worker.
-describe('ejecutarEjercicio · bucle while (05)', () => {
+describe('ejecutarEjercicio · bucle while (09)', () => {
   it('se supera golpeando con un while hasta tumbar al rival', () => {
     const codigo = 'while (pokemonEnemigo.vida > 0) {\n  golpear();\n}';
-    const resultado = ejecutarEjercicio(ejercicio05, codigo);
+    const resultado = ejecutarEjercicio(ejercicio09, codigo);
     expect(resultado.superado).toBe(true);
   });
 
@@ -125,13 +125,13 @@ describe('ejecutarEjercicio · bucle while (05)', () => {
     // Cinco golpes tumban al Meowth de 100, pero se pasan con el de 60: sin
     // bucle no sirve la misma cantidad para todos los casos.
     const codigo = 'golpear();\ngolpear();\ngolpear();\ngolpear();\ngolpear();';
-    const resultado = ejecutarEjercicio(ejercicio05, codigo);
+    const resultado = ejecutarEjercicio(ejercicio09, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
   });
 
   it('el andamiaje (con hueco sin rellenar) no se da por superado', () => {
-    const resultado = ejecutarEjercicio(ejercicio05, ejercicio05.codigoInicial);
+    const resultado = ejecutarEjercicio(ejercicio09, ejercicio09.codigoInicial);
     expect(resultado.superado).toBe(false);
   });
 });

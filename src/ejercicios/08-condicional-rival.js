@@ -7,7 +7,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // para que el alumno vea de dónde salen los datos y solo escriba la comparación.
 // El texto vive en el catálogo i18n por id.
 export default {
-  id: '04-condicional-rival',
+  id: '08-condicional-rival',
   tema: 'condicionales',
   codigoInicial: `// Te enfrentas al pokemonEnemigo: un Meowth de Team Rocket.
 // Ya hemos sacado de cada Pokémon el dato que necesitas:

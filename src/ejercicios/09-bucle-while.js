@@ -10,7 +10,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // propósito: pasarse de golpes la deja en negativo y el caso falla, lo que
 // descarta el código que golpea de más. El texto vive en el catálogo i18n por id.
 export default {
-  id: '05-bucle-while',
+  id: '09-bucle-while',
   tema: 'bucles',
   codigoInicial: `// Pikachu no se rinde: golpea al Meowth de Team Rocket con
 // golpear() una y otra vez hasta tumbarlo.

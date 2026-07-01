@@ -89,7 +89,7 @@ export default {
 
 Cómo se ejecuta (ver `motor/ejecutar.js`): por cada caso se crea un mundo nuevo con `crearMundo(caso.params)`, se ejecuta el código del alumno con `new Function` en modo estricto inyectando `variables` y `acciones` como parámetros nombrados, y se llama a `caso.comprobar(mundo)` sobre el mundo ya mutado. Falla al primer caso que no pase. Las cartas que se pintan son los valores de `variables` que `esPokemon()` reconoce como Pokémon (tienen `nombre` y `ataque`); el resto de variables no se dibujan.
 
-**Discriminación con varios casos**: si la tarea es un condicional, añade un caso donde la condición sea falsa y otro donde sea verdadera, con `comprobar` distintos. Así un código sin condición (que actúe siempre) falla uno de los casos. Ejemplo en `03-condicional-pocion.js` y `04-condicional-rival.js`.
+**Discriminación con varios casos**: si la tarea es un condicional, añade un caso donde la condición sea falsa y otro donde sea verdadera, con `comprobar` distintos. Así un código sin condición (que actúe siempre) falla uno de los casos. Ejemplo en `07-condicional-pocion.js` y `08-condicional-rival.js`.
 
 ## Convenciones de andamiaje (importante)
 

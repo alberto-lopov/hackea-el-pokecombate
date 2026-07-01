@@ -68,7 +68,7 @@ export default {
       exito: '¡Genial! El ataque de Pikachu ahora es 100. Está listo para luchar.',
       pista: 'En lugar de ____ escribe el número 100.',
     },
-    '02-variables-danza-espada': {
+    '05-variables-danza-espada': {
       concepto: 'Operadores y expresiones',
       titulo: 'Danza Espada',
       enunciado:
@@ -76,7 +76,7 @@ export default {
       exito: '¡Increíble! Scyther ha duplicado su ataque hasta 100.',
       pista: 'Multiplica el valor actual: ataque * 2.',
     },
-    '03-condicional-pocion': {
+    '07-condicional-pocion': {
       concepto: 'Condicionales',
       titulo: 'La poción justa',
       enunciado:
@@ -84,7 +84,7 @@ export default {
       exito: '¡Bien pensado! Charmander solo gasta la poción cuando de verdad la necesita.',
       pista: 'La condición es: vida < 20.',
     },
-    '04-condicional-rival': {
+    '08-condicional-rival': {
       concepto: 'Condicionales',
       titulo: 'Plantar cara a Team Rocket',
       enunciado:
@@ -92,7 +92,7 @@ export default {
       exito: '¡Toma! Has dejado fuera de combate al Meowth del Team Rocket.',
       pista: 'La condición es: ataque > defensa.',
     },
-    '05-bucle-while': {
+    '09-bucle-while': {
       concepto: 'Bucles',
       titulo: 'Sin tregua',
       enunciado:

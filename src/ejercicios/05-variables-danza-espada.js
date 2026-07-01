@@ -3,7 +3,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // Ejercicio de operadores y expresiones: calcular un valor a partir del actual.
 // El texto vive en el catálogo i18n por id.
 export default {
-  id: '02-variables-danza-espada',
+  id: '05-variables-danza-espada',
   tema: 'variables',
   codigoInicial: `// Scyther usa Danza Espada para duplicar su ataque.
 // Ya hemos sacado su ataque actual (50) del Pokémon:

@@ -1,13 +1,13 @@
 import ejercicio01 from './01-variables-ataque.js';
-import ejercicio02 from './02-variables-danza-espada.js';
-import ejercicio03 from './03-condicional-pocion.js';
-import ejercicio04 from './04-condicional-rival.js';
-import ejercicio05 from './05-bucle-while.js';
+import ejercicio05 from './05-variables-danza-espada.js';
+import ejercicio07 from './07-condicional-pocion.js';
+import ejercicio08 from './08-condicional-rival.js';
+import ejercicio09 from './09-bucle-while.js';
 import { tituloTema } from '../i18n/index.js';
 
 // Lista ordenada de los ejercicios de la plataforma. El orden define la
 // progresión de dificultad y la navegación anterior/siguiente.
-export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05];
+export const ejercicios = [ejercicio01, ejercicio05, ejercicio07, ejercicio08, ejercicio09];
 
 // Temas de la pantalla de lista, en orden didáctico. Cada tema agrupa los
 // ejercicios cuyo campo `tema` coincide, y se mapea a un saber básico del Bloque

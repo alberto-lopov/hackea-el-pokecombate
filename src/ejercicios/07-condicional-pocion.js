@@ -6,7 +6,7 @@ import { crearPokemon } from '../dominio/pokemon.js';
 // (que cure siempre) falla el segundo caso.
 // El texto vive en el catálogo i18n por id.
 export default {
-  id: '03-condicional-pocion',
+  id: '07-condicional-pocion',
   tema: 'condicionales',
   codigoInicial: `// Cura a Charmander solo si está malherido.
 // Ya hemos sacado su vida actual del Pokémon:
