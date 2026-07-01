@@ -76,6 +76,14 @@ export default {
       exito: '¡Ese es su grito de guerra! Has unido varios textos con `+`.',
       pista: 'Un texto va entre comillas: `"Rayo"`. Para el grito, encadena con `+`: `apodo + " usa " + movimiento`.',
     },
+    '03-variables-estado': {
+      concepto: 'Tipos de datos: booleano',
+      titulo: 'Estado alterado',
+      enunciado:
+        'Un ataque venenoso alcanza a Bulbasaur y queda envenenado. Para curarlo tendrás que saber si debes usar el antídoto o no, y eso es un sí o un no: justo lo que guarda un valor booleano, que solo puede ser `true` (verdadero) o `false` (falso). Marca su estado `envenenado` con el booleano que corresponde; ese dato decidirá más adelante si hay que aplicar el antídoto.',
+      exito: '¡Anotado! Bulbasaur está envenenado. Con ese sí/no guardado, el juego ya puede decidir si usar el antídoto.',
+      pista: 'Está envenenado, así que el valor es `true`.',
+    },
     '05-variables-danza-espada': {
       concepto: 'Operadores y expresiones',
       titulo: 'Danza Espada',
