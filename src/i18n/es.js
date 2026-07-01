@@ -84,6 +84,14 @@ export default {
       exito: '¡Anotado! Bulbasaur está envenenado. Con ese sí/no guardado, el juego ya puede decidir si usar el antídoto.',
       pista: 'Está envenenado, así que el valor es `true`.',
     },
+    '04-variables-subir-nivel': {
+      concepto: 'Constantes y variables',
+      titulo: 'Subir de nivel',
+      enunciado:
+        'Pikachu gana experiencia y sube de nivel. Su nivel empieza en `5` y va a cambiar, por eso se declara con `let` y no con `const`: una constante no se puede reasignar, pero una variable `let` sí. Súbele un nivel reasignando `nivel` para que valga `6`.',
+      exito: '¡Pikachu sube al nivel 6! Con `let` puedes reasignar la variable; con `const` no.',
+      pista: 'Reasigna la variable sumándole uno: `nivel = nivel + 1`.',
+    },
     '05-variables-danza-espada': {
       concepto: 'Operadores y expresiones',
       titulo: 'Danza Espada',
