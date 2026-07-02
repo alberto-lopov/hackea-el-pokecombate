@@ -22,14 +22,51 @@ describe('traducirError', () => {
     expect(mensaje).not.toMatch(/hueco/);
   });
 
+  it('reconoce identificadores con tildes o eñes (el alumnado programa en español)', () => {
+    const mensaje = traducirError(new ReferenceError('daño is not defined'));
+    expect(mensaje).toContain('daño');
+    expect(mensaje).not.toMatch(/hueco/);
+  });
+
+  it('entiende el mensaje de variable inexistente de Safari', () => {
+    const mensaje = traducirError(new ReferenceError("Can't find variable: ataqueNuevo"));
+    expect(mensaje).toContain('ataqueNuevo');
+  });
+
+  it('detecta el hueco ____ también con el mensaje de Safari', () => {
+    const mensaje = traducirError(new ReferenceError("Can't find variable: ____"));
+    expect(mensaje).toMatch(/hueco/);
+  });
+
   it('avisa cuando se usa como acción algo que no lo es', () => {
     const mensaje = traducirError(new TypeError('golpear is not a function'));
     expect(mensaje).toContain('golpear');
   });
 
+  it('entiende el mensaje de "no es una función" de Safari (con detalle extra)', () => {
+    const mensaje = traducirError(
+      new TypeError("golpeár is not a function. (In 'golpeár()', 'golpeár' is undefined)"),
+    );
+    expect(mensaje).toContain('golpeár');
+  });
+
   it('avisa al leer una propiedad de algo que no existe', () => {
     const mensaje = traducirError(
       new TypeError("Cannot read properties of undefined (reading 'vida')"),
+    );
+    expect(mensaje).toMatch(/propiedad/);
+  });
+
+  it('entiende el mensaje de propiedad de Firefox', () => {
+    const mensaje = traducirError(
+      new TypeError('can\'t access property "vida", pokemon is undefined'),
+    );
+    expect(mensaje).toMatch(/propiedad/);
+  });
+
+  it('entiende el mensaje de propiedad de Safari', () => {
+    const mensaje = traducirError(
+      new TypeError("undefined is not an object (evaluating 'pokemon.vida')"),
     );
     expect(mensaje).toMatch(/propiedad/);
   });
