@@ -36,7 +36,9 @@ function claseVida(porcentajeVida) {
 // Carta de un Pokémon: nombre, tipo, sprite y stats (vida, ataque, defensa) con
 // barras. Los stats son reactivos: al pasarle un nuevo objeto pokemon, la carta
 // se repinta y las barras reflejan los cambios que ha producido el código del
-// alumno. Carga su propio sprite a partir del nombre del Pokémon.
+// alumno. Carga su propio sprite a partir del nombre del Pokémon. El sprite es
+// decorativo para el lector de pantalla (alt vacío): el nombre ya es el texto
+// visible de la carta y un alt con el nombre lo anunciaría dos veces.
 export class CartaPokemon extends LitElement {
   static properties = {
     pokemon: { attribute: false },
@@ -127,7 +129,7 @@ export class CartaPokemon extends LitElement {
 
         <div class="carta-imagen">
           ${this.urlSprite && this.spriteDe === pokemon.nombre
-            ? html`<img src=${this.urlSprite} alt=${pokemon.nombre} />`
+            ? html`<img src=${this.urlSprite} alt="" />`
             : html`<div class="carta-imagen-vacia"></div>`}
         </div>
         ${pokemon.grito
