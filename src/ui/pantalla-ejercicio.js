@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { ejercicios, saberDeTema } from '../ejercicios/indice.js';
+import { ejercicios, idsEjercicios, saberDeTema } from '../ejercicios/indice.js';
 import { instantaneaCartas } from '../motor/ejecutar.js';
 import { ejecutarEnWorker } from '../motor/ejecutor-worker.js';
 import * as progreso from '../estado/progreso.js';
@@ -38,7 +38,7 @@ export class PantallaEjercicio extends LitElement {
     this.cartas = [];
     this.resultado = null;
     this.animacion = '';
-    this.superados = progreso.contarSuperados();
+    this.superados = progreso.contarSuperados(idsEjercicios);
     this.ejecutando = false;
     // Marca de generación de la vista: la incrementa todo lo que recarga el
     // ejercicio mostrado (carga, navegación, reinicio). Sirve para descartar el
@@ -57,7 +57,7 @@ export class PantallaEjercicio extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.bajaProgreso = progreso.suscribir(() => {
-      this.superados = progreso.contarSuperados();
+      this.superados = progreso.contarSuperados(idsEjercicios);
     });
     // Los textos (enunciado, botones, feedback) se resuelven en render():
     // repintar también al cambiar de idioma.

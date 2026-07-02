@@ -13,6 +13,10 @@ import { tituloTema } from '../i18n/index.js';
 // progresión de dificultad y la navegación anterior/siguiente.
 export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05, ejercicio06, ejercicio07, ejercicio08, ejercicio09];
 
+// Ids de los ejercicios existentes, para las consultas de progreso que deben
+// ignorar ids retirados (ver estado/progreso.js → contarSuperados).
+export const idsEjercicios = ejercicios.map((ejercicio) => ejercicio.id);
+
 // Temas de la pantalla de lista, en orden didáctico. Cada tema agrupa los
 // ejercicios cuyo campo `tema` coincide, y se mapea a un saber básico del Bloque
 // A del currículo (Orden de 30 de mayo de 2023). Un mismo saber puede dividirse

@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { ejercicios, ejerciciosAgrupados } from '../ejercicios/indice.js';
+import { ejercicios, ejerciciosAgrupados, idsEjercicios } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
 import * as idioma from '../estado/idioma.js';
 import { t, textoEjercicio } from '../i18n/index.js';
@@ -18,7 +18,7 @@ export class PantallaLista extends LitElement {
 
   constructor() {
     super();
-    this.superados = progreso.contarSuperados();
+    this.superados = progreso.contarSuperados(idsEjercicios);
   }
 
   // Lee el progreso en render() (la marca de superado) y muestra el contador:
@@ -26,7 +26,7 @@ export class PantallaLista extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.bajaProgreso = progreso.suscribir(() => {
-      this.superados = progreso.contarSuperados();
+      this.superados = progreso.contarSuperados(idsEjercicios);
     });
     // Los textos se resuelven en render(), así que basta con repintar cuando
     // cambie el idioma.

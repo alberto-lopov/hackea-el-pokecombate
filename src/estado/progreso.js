@@ -88,8 +88,11 @@ export function solucionGuardada(idEjercicio) {
   return almacen.soluciones[idEjercicio];
 }
 
-export function contarSuperados() {
-  return Object.values(almacen.superados).filter(Boolean).length;
+// Cuenta los superados de entre los ids dados (los ejercicios que existen
+// ahora): el almacén puede arrastrar marcas de ejercicios retirados en
+// versiones anteriores, y no deben inflar el contador ("10 de 9 superados").
+export function contarSuperados(idsExistentes) {
+  return idsExistentes.filter((id) => almacen.superados[id]).length;
 }
 
 // Recuerda en qué ejercicio está el alumno (por id, no por posición, para que
