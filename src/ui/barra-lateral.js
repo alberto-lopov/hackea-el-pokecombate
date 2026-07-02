@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { ejerciciosAgrupados } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
+import * as idioma from '../estado/idioma.js';
 import { t, textoEjercicio } from '../i18n/index.js';
 
 // Barra lateral de la pantalla de ejercicio: lista todos los niveles agrupados
@@ -25,11 +26,14 @@ export class BarraLateral extends LitElement {
   connectedCallback() {
     super.connectedCallback();
     this.bajaProgreso = progreso.suscribir(() => this.requestUpdate());
+    // Los textos se resuelven en render(): repintar también al cambiar de idioma.
+    this.bajaIdioma = idioma.suscribir(() => this.requestUpdate());
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.bajaProgreso?.();
+    this.bajaIdioma?.();
   }
 
   seleccionar(indice) {

@@ -1,6 +1,7 @@
 import { LitElement, html } from 'lit';
 import { ejercicios, ejerciciosAgrupados } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
+import * as idioma from '../estado/idioma.js';
 import { t, textoEjercicio } from '../i18n/index.js';
 
 // Pantalla de inicio: los ejercicios agrupados por tema (saberes del currículo),
@@ -27,11 +28,15 @@ export class PantallaLista extends LitElement {
     this.bajaProgreso = progreso.suscribir(() => {
       this.superados = progreso.contarSuperados();
     });
+    // Los textos se resuelven en render(), así que basta con repintar cuando
+    // cambie el idioma.
+    this.bajaIdioma = idioma.suscribir(() => this.requestUpdate());
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.bajaProgreso?.();
+    this.bajaIdioma?.();
   }
 
   // Al entrar en la lista (también al volver desde un ejercicio) el foco va al

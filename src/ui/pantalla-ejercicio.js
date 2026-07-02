@@ -3,6 +3,7 @@ import { ejercicios, saberDeTema } from '../ejercicios/indice.js';
 import { instantaneaCartas } from '../motor/ejecutar.js';
 import { ejecutarEnWorker } from '../motor/ejecutor-worker.js';
 import * as progreso from '../estado/progreso.js';
+import * as idioma from '../estado/idioma.js';
 import { t, textoEjercicio } from '../i18n/index.js';
 import { formatearTexto } from './formato-texto.js';
 import './editor-codigo.js';
@@ -58,6 +59,9 @@ export class PantallaEjercicio extends LitElement {
     this.bajaProgreso = progreso.suscribir(() => {
       this.superados = progreso.contarSuperados();
     });
+    // Los textos (enunciado, botones, feedback) se resuelven en render():
+    // repintar también al cambiar de idioma.
+    this.bajaIdioma = idioma.suscribir(() => this.requestUpdate());
     // Si el alumno recarga o cierra la pestaña con un guardado pendiente, se
     // vuelca antes de que la página desaparezca (localStorage es síncrono).
     this.alOcultarPagina = () => this.guardarPendiente();
@@ -71,6 +75,7 @@ export class PantallaEjercicio extends LitElement {
     this.guardarPendiente();
     window.removeEventListener('pagehide', this.alOcultarPagina);
     this.bajaProgreso?.();
+    this.bajaIdioma?.();
   }
 
   get ejercicio() {
