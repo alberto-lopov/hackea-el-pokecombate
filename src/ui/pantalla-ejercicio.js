@@ -13,6 +13,10 @@ import './carta-pokemon.js';
 // reflejan el estado del "mundo de muestra" tras ejecutar el código del alumno.
 // El índice es controlado por <app-root>: la pantalla lo recibe como propiedad
 // y emite `navegar` para pedir su cambio; la barra lateral hace lo propio.
+
+// Retardo del guardado del código mientras el alumno escribe: lo justo para no
+// reescribir el almacén (y avisar a los oyentes del progreso) a cada tecla.
+const RETARDO_GUARDADO = 400;
 export class PantallaEjercicio extends LitElement {
   static properties = {
     indice: {},
@@ -40,6 +44,11 @@ export class PantallaEjercicio extends LitElement {
     // resultado de una ejecución asíncrona si la pantalla cambió mientras el
     // worker trabajaba (ver ejecutar()). No es estado reactivo.
     this.generacion = 0;
+    // Guardado diferido del código: id del ejercicio que está en el editor
+    // (idCargado, que puede ir por detrás de this.indice durante un cambio) y
+    // temporizador del guardado pendiente. Tampoco es estado reactivo.
+    this.idCargado = null;
+    this.temporizadorGuardado = null;
   }
 
   // El contador de superados se mantiene solo: el progreso avisa al cambiar
@@ -49,10 +58,18 @@ export class PantallaEjercicio extends LitElement {
     this.bajaProgreso = progreso.suscribir(() => {
       this.superados = progreso.contarSuperados();
     });
+    // Si el alumno recarga o cierra la pestaña con un guardado pendiente, se
+    // vuelca antes de que la página desaparezca (localStorage es síncrono).
+    this.alOcultarPagina = () => this.guardarPendiente();
+    window.addEventListener('pagehide', this.alOcultarPagina);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    // Al desmontar la pantalla (volver a la lista) el editor sigue colgando de
+    // este elemento, así que aún se puede volcar el guardado pendiente.
+    this.guardarPendiente();
+    window.removeEventListener('pagehide', this.alOcultarPagina);
     this.bajaProgreso?.();
   }
 
@@ -98,12 +115,44 @@ export class PantallaEjercicio extends LitElement {
   }
 
   cargarEjercicio() {
+    // Antes de machacar el editor con otro ejercicio, vuelca el guardado
+    // pendiente del anterior para que lo escrito no se pierda.
+    this.guardarPendiente();
     this.generacion += 1;
     const ejercicio = this.ejercicio;
     this.resultado = null;
     this.animacion = '';
     this.editor.ponerCodigo(progreso.codigoGuardado(ejercicio.id) ?? ejercicio.codigoInicial);
+    this.idCargado = ejercicio.id;
     this.cartas = instantaneaCartas(this.crearMundoMuestra());
+  }
+
+  // El alumno ha editado el código: programa su guardado con un pequeño
+  // retardo. Así el código sobrevive a navegar a otro ejercicio o recargar sin
+  // haber pulsado Ejecutar (antes solo se guardaba al ejecutar).
+  programarGuardado() {
+    // Sin ejercicio cargado aún no hay a quién atribuir el código (no debería
+    // ocurrir: el alumno no puede editar antes de la primera carga).
+    if (this.idCargado === null) return;
+    clearTimeout(this.temporizadorGuardado);
+    this.temporizadorGuardado = setTimeout(() => {
+      this.temporizadorGuardado = null;
+      progreso.guardarCodigo(this.idCargado, this.editor.obtenerCodigo());
+    }, RETARDO_GUARDADO);
+  }
+
+  // Vuelca ya el guardado pendiente, si lo hay. Se llama en los puntos donde el
+  // retardo perdería lo escrito: cambio de ejercicio, desmontaje de la pantalla
+  // y ocultación de la página.
+  guardarPendiente() {
+    if (this.temporizadorGuardado === null) return;
+    this.cancelarGuardado();
+    progreso.guardarCodigo(this.idCargado, this.editor.obtenerCodigo());
+  }
+
+  cancelarGuardado() {
+    clearTimeout(this.temporizadorGuardado);
+    this.temporizadorGuardado = null;
   }
 
   // Descarta el código del alumno y devuelve el codebox a su andamiaje inicial.
@@ -111,6 +160,9 @@ export class PantallaEjercicio extends LitElement {
   // antes para que recaiga en el codigoInicial.
   reiniciarCodigo() {
     if (!confirm(t('interfaz.ejercicio.confirmReinicioCodigo'))) return;
+    // Cancela (no vuelca) el guardado pendiente: el alumno acaba de pedir
+    // descartar lo escrito, y el volcado lo resucitaría tras el borrado.
+    this.cancelarGuardado();
     progreso.borrarCodigo(this.ejercicio.id);
     progreso.desmarcarSuperado(this.ejercicio.id);
     this.cargarEjercicio();
@@ -142,6 +194,8 @@ export class PantallaEjercicio extends LitElement {
     if (this.ejecutando) return;
     const ejercicio = this.ejercicio;
     const codigo = this.editor.obtenerCodigo();
+    // Ejecutar guarda en el acto, así que el guardado diferido sobra.
+    this.cancelarGuardado();
     progreso.guardarCodigo(ejercicio.id, codigo);
 
     this.ejecutando = true;
@@ -236,7 +290,7 @@ export class PantallaEjercicio extends LitElement {
           </section>
 
           <section class="taller">
-            <editor-codigo></editor-codigo>
+            <editor-codigo @codigo-cambiado=${this.programarGuardado}></editor-codigo>
             <div class="acciones-taller">
               <button
                 class="boton-ejecutar"

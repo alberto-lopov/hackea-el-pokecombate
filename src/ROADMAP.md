@@ -27,7 +27,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 ## 3. Navegación y pantallas
 
 - [x] Anterior / siguiente con botones y contador de superados.
-- [x] Persistencia de superados y del último código por ejercicio en `localStorage`.
+- [x] Persistencia de superados y del último código por ejercicio en `localStorage`. El código se guarda mientras el alumno escribe (con un pequeño retardo y volcado al navegar, desmontar u ocultar la página), no solo al pulsar Ejecutar.
 - [x] Botón para reiniciar el progreso (borra superados y código guardado) en la pantalla de lista, con confirmación.
 - [x] Botón para reiniciar el codebox al código inicial del ejercicio (descarta lo guardado para ese ejercicio), para poder repetirlo o probar otras cosas. Con confirmación.
 - [x] `app-root` con estado de pantalla (lista ↔ ejercicio) como única fuente de verdad de la navegación; las pantallas son componentes controlados (reciben índice, emiten eventos).

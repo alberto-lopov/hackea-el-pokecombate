@@ -16,7 +16,20 @@ export class EditorCodigo extends LitElement {
   firstUpdated() {
     this.vista = new EditorView({
       doc: '',
-      extensions: [basicSetup, javascript(), oneDark],
+      extensions: [
+        basicSetup,
+        javascript(),
+        oneDark,
+        // Avisa hacia arriba cuando el alumno edita, para que quien aloja el
+        // editor pueda persistir el código sin acoplar este componente al
+        // almacén. Los cambios programáticos (ponerCodigo) no cuentan: solo
+        // las ediciones del usuario.
+        EditorView.updateListener.of((actualizacion) => {
+          if (actualizacion.docChanged && !this.cambioProgramatico) {
+            this.dispatchEvent(new CustomEvent('codigo-cambiado', { bubbles: true }));
+          }
+        }),
+      ],
       parent: this.querySelector('.editor'),
     });
   }
@@ -30,9 +43,13 @@ export class EditorCodigo extends LitElement {
   }
 
   ponerCodigo(codigo) {
+    // dispatch es síncrono, así que la bandera silencia el updateListener solo
+    // durante esta sustitución.
+    this.cambioProgramatico = true;
     this.vista.dispatch({
       changes: { from: 0, to: this.vista.state.doc.length, insert: codigo },
     });
+    this.cambioProgramatico = false;
   }
 }
 
