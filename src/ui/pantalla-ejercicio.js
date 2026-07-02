@@ -8,6 +8,7 @@ import { t, textoEjercicio } from '../i18n/index.js';
 import { formatearTexto } from './formato-texto.js';
 import './editor-codigo.js';
 import './carta-pokemon.js';
+import './carta-entrenador.js';
 
 // Pantalla de un ejercicio: enunciado, cartas de los Pokémon, editor de código,
 // botón de ejecutar, feedback y navegación anterior/siguiente. Las cartas
@@ -22,6 +23,8 @@ export class PantallaEjercicio extends LitElement {
   static properties = {
     indice: {},
     cartas: { state: true },
+    registro: { state: true },
+    conEntrenador: { state: true },
     resultado: { state: true },
     animacion: { state: true },
     superados: { state: true },
@@ -36,6 +39,8 @@ export class PantallaEjercicio extends LitElement {
     super();
     this.indice = 0;
     this.cartas = [];
+    this.registro = [];
+    this.conEntrenador = false;
     this.resultado = null;
     this.animacion = '';
     this.superados = progreso.contarSuperados(idsEjercicios);
@@ -131,7 +136,12 @@ export class PantallaEjercicio extends LitElement {
     this.animacion = '';
     this.editor.ponerCodigo(progreso.codigoGuardado(ejercicio.id) ?? ejercicio.codigoInicial);
     this.idCargado = ejercicio.id;
-    this.cartas = instantaneaCartas(this.crearMundoMuestra());
+    const mundo = this.crearMundoMuestra();
+    this.cartas = instantaneaCartas(mundo);
+    // La carta del entrenador solo sale en los ejercicios con canal de
+    // registro. Narra la última ejecución; al (re)cargar aún no hay ninguna.
+    this.conEntrenador = Boolean(mundo.registro);
+    this.registro = [];
   }
 
   // El alumno ha editado el código: programa su guardado con un pequeño
@@ -220,12 +230,15 @@ export class PantallaEjercicio extends LitElement {
     // equivocado (el worker resuelve bien; lo que cambió es la pantalla).
     if (this.generacion !== generacion) return;
 
-    const { resultado, cartas } = respuesta;
+    const { resultado, cartas, registro } = respuesta;
     this.resultado = {
       superado: resultado.superado,
       mensaje: this.mensajeResultado(resultado, ejercicio),
     };
     if (cartas) this.cartas = cartas;
+    // En timeout el registro llega null y se conserva el anterior, como las
+    // cartas (el código nunca terminó; la escena se queda como estaba).
+    if (registro) this.registro = registro;
 
     if (resultado.superado) {
       // Además de la marca se guarda el código ganador, que sobrevive a que el
@@ -288,6 +301,9 @@ export class PantallaEjercicio extends LitElement {
           </nav>
 
           <section class="combate">
+            ${this.conEntrenador
+              ? html`<carta-entrenador .eventos=${this.registro}></carta-entrenador>`
+              : ''}
             ${this.cartas.map(
               (pokemon, posicion) => html`
                 ${posicion > 0

@@ -447,6 +447,32 @@ pantalla-ejercicio {
   font-style: italic;
 }
 
+/* Carta del entrenador: el alumno en escena, a la izquierda de su Pokémon.
+   Bajo el sprite (Red), el registro que narra las acciones ejecutadas. */
+.carta-entrenador .carta-imagen img {
+  /* El sprite del entrenador es pixel art pequeño: escalarlo nítido. */
+  image-rendering: pixelated;
+}
+
+.entrenador-registro {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  /* Un bucle largo genera muchas entradas: la lista hace scroll, no la carta. */
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+/* Aviso antes de la primera ejecución, en lugar del registro. */
+.entrenador-vacio {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
 .carta-tipo {
   font-size: 0.7rem;
   text-transform: uppercase;

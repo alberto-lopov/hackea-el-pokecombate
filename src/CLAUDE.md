@@ -40,6 +40,7 @@ src/
 │               pantalla-ejercicio.js  escena de combate + editor + feedback.
 │               barra-lateral.js    navegación entre niveles.
 │               carta-pokemon.js    carta con stats reactivos y destello.
+│               carta-entrenador.js el alumno en escena: sprite (Red) + registro de combate.
 │               editor-codigo.js    aloja CodeMirror de forma estable.
 │               formato-texto.js    marcado ligero (backticks → código) para los enunciados.
 └── main.js     registra <app-root>.
@@ -59,7 +60,7 @@ La escena de combate (las cartas) es la **representación visual del estado que 
 
 - **Mismo nombre a los dos lados.** Una etiqueta de la carta que nombra un dato del código usa la misma palabra que el identificador: `pokemon.ataque` → "Ataque", `pokemon.defensa` → "Defensa". No se renombra por estética ni se traduce con la i18n (el código va en español y sus etiquetas lo siguen; ver el límite deliberado en la sección de i18n). Por esta regla la barra de vida se etiqueta "Vida" y no "PS" (el término del canon Pokémon): la propiedad es `vida` y los enunciados dicen `vida < 20`.
 - **Nada cambia en la carta sin causa en el código.** Los destellos y animaciones responden a cambios producidos por la ejecución del código del alumno (o a la carga de otro ejercicio), nunca a estado inventado por la vista.
-- **La narrativa es libre y traducible.** Lo que no nombra datos del código ("Team Rocket", el grito, los mensajes de éxito/pista) es ambientación: vive en el catálogo i18n y puede localizarse sin romper la correspondencia.
+- **La narrativa es libre y traducible.** Lo que no nombra datos del código ("Team Rocket", el grito, los mensajes de éxito/pista, el registro de combate de la carta del entrenador) es ambientación: vive en el catálogo i18n y puede localizarse sin romper la correspondencia. Aun así, la narrativa también obedece a la regla anterior: la carta del entrenador solo cuenta acciones que el código del alumno ejecutó de verdad.
 
 ## Accesibilidad (mantener al añadir UI)
 
@@ -83,10 +84,17 @@ export default {
   codigoInicial: `…`,             // andamiaje del codebox, en español (ver convenciones abajo).
   paramsMuestra: { … },           // opcional: params para el mundo que se muestra al cargar.
   crearMundo(params) {            // construye el "mundo" del ejercicio.
+    const registro = [];          // opcional: registro de combate (ver abajo).
     const pokemon = crearPokemon('Pikachu', { … });
     return {
       variables: { pokemon, … },  // se inyectan por nombre en el código del alumno.
-      acciones: { golpear: () => { … } },  // funciones disponibles para el alumno.
+      acciones: {                 // funciones disponibles para el alumno.
+        golpear: () => {
+          …
+          registro.push({ clave: 'registro.golpe', params: { atacante: pokemon.nombre, … } });
+        },
+      },
+      registro,                   // opcional: la carta del entrenador lo narra.
     };
   },
   casos: [                        // uno o más; con varios casos se fuerza una condición.
@@ -98,6 +106,8 @@ export default {
 Cómo se ejecuta (ver `motor/ejecutar.js`): por cada caso se crea un mundo nuevo con `crearMundo(caso.params)`, se ejecuta el código del alumno con `new Function` en modo estricto inyectando `variables` y `acciones` como parámetros nombrados, y se llama a `caso.comprobar(mundo)` sobre el mundo ya mutado. Falla al primer caso que no pase. Las cartas que se pintan son los valores de `variables` que `esPokemon()` reconoce como Pokémon (tienen `nombre` y `ataque`); el resto de variables no se dibujan.
 
 **Discriminación con varios casos**: si la tarea es un condicional, añade un caso donde la condición sea falsa y otro donde sea verdadera, con `comprobar` distintos. Así un código sin condición (que actúe siempre) falla uno de los casos. Ejemplo en `07-condicional-pocion.js` y `08-condicional-rival.js`.
+
+**Registro de combate (opcional)**: si el ejercicio tiene acciones que merecen narración (usar una poción, golpear…), `crearMundo` crea un array `registro`, lo devuelve en el mundo y cada acción empuja un evento **`{ clave, params }`** al ejecutarse: la clave apunta al catálogo i18n (sección `registro`) y los params son **primitivos que pone el propio ejercicio** (nombres, daño), nunca prosa ni valores construidos por el alumno. La carta del entrenador (`ui/carta-entrenador.js`) resuelve cada clave con `t()` y muestra el log de la última ejecución; así la mecánica y el texto siguen separados (mismo patrón que los errores) y el registro cruza el worker como datos planos. La pantalla la monta **solo en los ejercicios con registro**, a la **izquierda** de la escena (el alumno como personaje: sprite de Red y el log debajo; antes de la primera ejecución, un aviso). Un bucle deja una entrada por iteración, lo que hace visible cuántas veces se repitió. Ejemplos en `07`, `08` y `09`.
 
 ## Convenciones de andamiaje (importante)
 
@@ -127,10 +137,11 @@ El codebox arranca con `codigoInicial`: código guiado donde el alumno solo comp
 - `ejecutarEjercicio(ejercicio, codigo)`: ejecuta contra cada caso y devuelve un **resultado estructurado por su `motivo`**, sin texto de contenido: `{ superado: true, motivo: 'superado' }`, `{ superado: false, motivo: 'incorrecto', caso }` o `{ superado: false, motivo: 'error', mensaje, caso }`. El motor no conoce los enunciados ni los mensajes de éxito/pista; quien llama (ver `mensajeResultado` en `pantalla-ejercicio.js`) compone el mensaje a partir del motivo, sacando `exito`/`pista` del catálogo i18n y usando genéricos de reserva.
 - `traducirError(error)` (en `errores.js`): decide la **clave** del error (`errores.*`) y devuelve el texto con `t()`. Es una capa fina; ampliarla si aparecen errores frecuentes nuevos (la clave aquí, el texto en `i18n/es.js`).
 - `instantaneaCartas(mundo)` (en `ejecutar.js`): saca las copias planas de los Pokémon del mundo que se pintan como cartas (filtra por `esPokemon`, ordena aliados antes que rivales). Cada copia se normaliza con `normalizarPokemon` (un Pokémon a medio hacer, como los que define el alumno en POO, se completa con los defaults de `crearPokemon`) y se reduce a sus datos primitivos: los métodos que el alumno asigne a su objeto no viajan (una función rompería el `postMessage` del worker con `DataCloneError`). Es pura y serializable; la usan tanto la vista (cartas iniciales) como el worker (cartas tras ejecutar).
+- `instantaneaRegistro(mundo)` (en `ejecutar.js`): copia serializable de `mundo.registro`, los eventos `{ clave, params }` que las acciones empujaron mientras el código del alumno las llamaba (ver el registro de combate en el contrato del ejercicio). Lista vacía si el mundo no tiene registro.
 
 **Ejecución en Web Worker (importante).** La vista **no** llama a `ejecutarEjercicio` directamente: el código del alumno corre en un Web Worker (`motor/worker.js`) a través del cliente `ejecutarEnWorker(id, codigo)` (`motor/ejecutor-worker.js`), que es **asíncrono**. El motivo es que un bucle infinito (`while (true) {}`) congelaría la pestaña; al correr en un hilo aparte, el hilo principal lo aborta con `worker.terminate()` si supera el timeout (2 s) y devuelve `motivo: 'timeout'`. Tras un timeout el worker queda inservible y se recrea perezosamente en la siguiente ejecución.
 
-La ejecución **entera** vive en el worker (validación de casos + mundo de muestra para las cartas), no solo el `new Function`. Es obligado: `postMessage` usa *structured clone*, que **no serializa funciones**, así que `crearMundo`, las `acciones` y `comprobar` (funciones de los módulos de ejercicio) no cruzan el límite del worker. El worker importa `ejercicios/indice.js` e intercambia solo datos planos: recibe `{ id, codigo }` y devuelve `{ resultado, cartas }`. Las funciones del motor (`ejecutarEjercicio`, `ejecutarEnMundo`, `instantaneaCartas`) **no cambian de firma**: el worker es transporte que las invoca, y así siguen siendo puras y testeables en Node. Limitación conocida (deuda en `ROADMAP.md`): el worker no tiene `localStorage`, así que su i18n cae a `'es'`; los errores se traducen ahí en español. Inocuo mientras solo exista español.
+La ejecución **entera** vive en el worker (validación de casos + mundo de muestra para las cartas), no solo el `new Function`. Es obligado: `postMessage` usa *structured clone*, que **no serializa funciones**, así que `crearMundo`, las `acciones` y `comprobar` (funciones de los módulos de ejercicio) no cruzan el límite del worker. El worker importa `ejercicios/indice.js` e intercambia solo datos planos: recibe `{ id, codigo }` y devuelve `{ resultado, cartas, registro }` (en timeout, `cartas` y `registro` llegan `null` y la vista conserva los anteriores). Las funciones del motor (`ejecutarEjercicio`, `ejecutarEnMundo`, `instantaneaCartas`) **no cambian de firma**: el worker es transporte que las invoca, y así siguen siendo puras y testeables en Node. Limitación conocida (deuda en `ROADMAP.md`): el worker no tiene `localStorage`, así que su i18n cae a `'es'`; los errores se traducen ahí en español. Inocuo mientras solo exista español.
 
 El motor es funciones puras (sin DOM), así que está cubierto por tests: `motor/ejecutar.test.js` y `motor/errores.test.js` (Vitest, junto a los ficheros que prueban). Cubren la ejecución y mutación del mundo, el modo estricto, la discriminación entre casos por `motivo`, la detección de huecos `____` y la validación de un ejercicio real. Al tocar el motor o la traducción de errores, mantén y amplía estos tests; corre `npm test`.
 
@@ -145,7 +156,7 @@ Es además un **store observable**: cada mutación pasa por `guardar()`, que per
 **Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). De momento solo hay español; no hay selector todavía.
 
 - **`estado/idioma.js`**: store observable del idioma activo (mismo patrón que `progreso.js`), persistido en `localStorage` (`pokemon-idioma`), seguro sin almacenamiento (Node/tests caen a `'es'`). API: `idiomaActual`, `cambiarIdioma`, `suscribir`. Hoy `IDIOMAS = ['es']`.
-- **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
+- **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `registro` (entradas del registro de combate), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
 - **`i18n/index.js`**: `t(clave, params)` baja por ruta de puntos (`'interfaz.lista.titulo'`) e interpola `{marcadores}`; si la clave no existe devuelve la propia clave (el fallo se ve en pantalla). `tituloTema(tema)` resuelve el título de un tema por su identificador. `textoEjercicio(id)` devuelve el bundle de texto del ejercicio.
 - **Regla**: ningún literal visible nuevo se escribe en una vista; va al catálogo y se lee con `t()` / `textoEjercicio()`. No se traducen los códigos de saber (`PRYC.2.A.x`) ni los identificadores del código.
 - **Límite deliberado (codebox y stats de la carta)**: el `codigoInicial` (código y sus comentarios) **se queda en español** en el fichero de ejercicio, no se externaliza. El alumno programa con identificadores en español por diseño; la traducción cubre las consignas, no el código. Por la misma razón, las **etiquetas de stats de la carta** (Vida, Ataque, Defensa) van fijas en español fuera del catálogo: nombran los mismos datos que el alumno maneja en el código (`pokemon.ataque`, `vida < 20`), y traducirlas rompería la correspondencia carta ↔ código. Documentar así la medida en la memoria, sin venderla como localización total.

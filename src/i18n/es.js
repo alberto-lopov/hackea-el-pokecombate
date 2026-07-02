@@ -45,6 +45,10 @@ export default {
     carta: {
       equipo: 'Team Rocket',
     },
+    entrenador: {
+      titulo: 'Entrenador',
+      vacio: 'Ejecuta tu código: tus acciones se registrarán aquí.',
+    },
   },
   // Entradas del registro de combate (carta del entrenador). Las acciones de
   // los ejercicios empujan eventos { clave, params } a mundo.registro, sin

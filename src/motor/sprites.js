@@ -3,6 +3,11 @@
 // sigue funcionando sin imagen (el ejercicio no depende del sprite).
 const cache = new Map();
 
+// Sprite del entrenador (Red) para la carta del entrenador. Es una URL fija de
+// Pokémon Showdown porque PokéAPI no sirve sprites de entrenadores. Si la
+// imagen no carga, la carta muestra el hueco vacío, como con los Pokémon.
+export const SPRITE_ENTRENADOR = 'https://play.pokemonshowdown.com/sprites/trainers/red.png';
+
 export async function obtenerSprite(nombre) {
   const clave = nombre.toLowerCase();
   if (cache.has(clave)) return cache.get(clave);
