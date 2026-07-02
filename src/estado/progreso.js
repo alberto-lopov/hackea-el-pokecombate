@@ -35,7 +35,13 @@ export function suscribir(oyente) {
 }
 
 function guardar() {
-  localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(almacen));
+  try {
+    localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(almacen));
+  } catch {
+    // Sin almacenamiento (cuota llena, navegación privada…) el progreso vive
+    // solo en memoria durante la sesión: la app sigue funcionando y avisando a
+    // los oyentes, únicamente se pierde la persistencia entre recargas.
+  }
   for (const oyente of oyentes) oyente();
 }
 
