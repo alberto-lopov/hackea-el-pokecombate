@@ -13,7 +13,7 @@ describe('t', () => {
   });
 
   it('deja el marcador sin tocar si falta el param', () => {
-    expect(t('errores.generico')).toBe('Algo ha fallado en el combate: {mensaje}');
+    expect(t('errores.generico')).toContain('{mensaje}');
   });
 
   it('devuelve la propia clave cuando no existe, para que el fallo se vea', () => {

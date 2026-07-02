@@ -55,7 +55,10 @@ export default {
     timeout:
       'Tu código tarda demasiado en ejecutarse. ¿Quizás hay un bucle que no termina nunca?',
     interno: 'Algo ha ido mal por dentro. Vuelve a intentarlo.',
-    generico: 'Algo ha fallado en el combate: {mensaje}',
+    // El genérico incluye el mensaje crudo del navegador (en inglés) citado
+    // como detalle técnico: ocultarlo dejaría al alumno sin nada que enseñar
+    // al profesor cuando falla algo que el traductor no reconoce.
+    generico: 'Algo inesperado ha fallado en el combate. Mensaje técnico: «{mensaje}»',
   },
   temas: {
     variables: 'Variables, tipos y operadores',

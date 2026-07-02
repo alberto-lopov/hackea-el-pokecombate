@@ -71,8 +71,9 @@ describe('traducirError', () => {
     expect(mensaje).toMatch(/propiedad/);
   });
 
-  it('deja un mensaje genérico, con el detalle, para errores no reconocidos', () => {
+  it('deja un mensaje genérico, con el detalle citado como técnico, para errores no reconocidos', () => {
     const mensaje = traducirError(new Error('algo raro'));
-    expect(mensaje).toContain('algo raro');
+    expect(mensaje).toContain('«algo raro»');
+    expect(mensaje).toMatch(/Mensaje técnico/);
   });
 });
