@@ -1,13 +1,24 @@
-// Estado persistente del alumno en localStorage: qué ejercicios ha superado y
-// el último código que escribió en cada uno, para que no pierda su trabajo al
-// recargar. Mantiene un espejo en memoria y reescribe el almacén en cada cambio.
+// Estado persistente del alumno en localStorage: qué ejercicios ha superado
+// (y con qué código los superó), y el último código que escribió en cada uno,
+// para que no pierda su trabajo al recargar. `codigo` es el borrador vivo del
+// editor; `soluciones` guarda el código con el que se superó cada ejercicio,
+// que sobrevive aunque el alumno siga trasteando después (pensado para poder
+// exportar los resultados al profesor). Mantiene un espejo en memoria y
+// reescribe el almacén en cada cambio.
 const CLAVE_ALMACEN = 'pokemon-programacion';
 
+// Los defaults van primero: un almacén guardado con una versión anterior (sin
+// alguna sección) queda normalizado al cargarlo.
 function cargar() {
   try {
-    return JSON.parse(localStorage.getItem(CLAVE_ALMACEN)) ?? { superados: {}, codigo: {} };
+    return {
+      superados: {},
+      codigo: {},
+      soluciones: {},
+      ...JSON.parse(localStorage.getItem(CLAVE_ALMACEN)),
+    };
   } catch {
-    return { superados: {}, codigo: {} };
+    return { superados: {}, codigo: {}, soluciones: {} };
   }
 }
 
@@ -50,14 +61,25 @@ export function estaSuperado(idEjercicio) {
   return Boolean(almacen.superados[idEjercicio]);
 }
 
-export function marcarSuperado(idEjercicio) {
+// Marca el ejercicio como superado y conserva el código con el que se logró.
+// Si se vuelve a superar con otro código, la solución guardada se actualiza a
+// la última. Invariante: hay solución guardada si y solo si está superado.
+export function marcarSuperado(idEjercicio, codigo) {
   almacen.superados[idEjercicio] = true;
+  if (codigo !== undefined) almacen.soluciones[idEjercicio] = codigo;
   guardar();
 }
 
 export function desmarcarSuperado(idEjercicio) {
   delete almacen.superados[idEjercicio];
+  delete almacen.soluciones[idEjercicio];
   guardar();
+}
+
+// Código con el que el alumno superó el ejercicio (undefined si no lo ha
+// superado). Es la base de la futura exportación de resultados al profesor.
+export function solucionGuardada(idEjercicio) {
+  return almacen.soluciones[idEjercicio];
 }
 
 export function contarSuperados() {
@@ -86,6 +108,7 @@ export function ultimoEjercicio() {
 export function reiniciar() {
   almacen.superados = {};
   almacen.codigo = {};
+  almacen.soluciones = {};
   delete almacen.ultimo;
   guardar();
 }

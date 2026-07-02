@@ -221,7 +221,9 @@ export class PantallaEjercicio extends LitElement {
     if (cartas) this.cartas = cartas;
 
     if (resultado.superado) {
-      progreso.marcarSuperado(ejercicio.id);
+      // Además de la marca se guarda el código ganador, que sobrevive a que el
+      // alumno siga trasteando después (es lo que se exportará al profesor).
+      progreso.marcarSuperado(ejercicio.id, codigo);
       this.animar('acierto');
     } else {
       this.animar('fallo');

@@ -28,6 +28,8 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 - [x] Anterior / siguiente con botones y contador de superados.
 - [x] Persistencia de superados y del último código por ejercicio en `localStorage`. El código se guarda mientras el alumno escribe (con un pequeño retardo y volcado al navegar, desmontar u ocultar la página), no solo al pulsar Ejecutar.
+- [x] Guardar también el código con el que se **superó** cada ejercicio (`soluciones`, aparte del borrador vivo): la solución sobrevive aunque el alumno siga trasteando después, y se borra al desmarcar o reiniciar.
+- [ ] **Exportar los resultados al profesor.** Volcar el progreso (ejercicios superados + su solución guardada, ya persistida en `soluciones`) a un formato entregable desde la propia app, sin backend: descarga de fichero o texto para copiar/pegar. Decisiones pendientes: formato (JSON para corregir con herramienta vs. texto/Markdown legible directamente), identificación del alumno (campo de nombre al exportar) y si conviene alguna marca de integridad ligera. Ligado a la evaluación de la propuesta (cap. 5/6 de la memoria).
 - [x] Botón para reiniciar el progreso (borra superados y código guardado) en la pantalla de lista, con confirmación.
 - [x] Botón para reiniciar el codebox al código inicial del ejercicio (descarta lo guardado para ese ejercicio), para poder repetirlo o probar otras cosas. Con confirmación.
 - [x] `app-root` con estado de pantalla (lista ↔ ejercicio) como única fuente de verdad de la navegación; las pantallas son componentes controlados (reciben índice, emiten eventos).
