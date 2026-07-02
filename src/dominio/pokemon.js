@@ -15,3 +15,12 @@ export function crearPokemon(
 export function esPokemon(valor) {
   return Boolean(valor) && typeof valor === 'object' && 'nombre' in valor && 'ataque' in valor;
 }
+
+// Completa un Pokémon "a medio hacer" con los valores por defecto de
+// crearPokemon, conservando los campos que ya traiga (incluidos los extra,
+// como mote o grito). Pensado para los objetos que defina el propio alumno en
+// los ejercicios de POO, que pueden venir sin vida, tipo o defensa: así las
+// cartas siempre reciben un Pokémon completo que pintar.
+export function normalizarPokemon(datos) {
+  return { ...crearPokemon(datos.nombre, datos), ...datos };
+}

@@ -2,6 +2,8 @@ import { LitElement, html } from 'lit';
 import { obtenerSprite } from '../motor/sprites.js';
 
 function porcentaje(valor, maximo) {
+  // Un máximo no positivo daría NaN en el ancho de la barra (width: NaN%).
+  if (!(maximo > 0)) return 0;
   return Math.max(0, Math.min(100, (valor / maximo) * 100));
 }
 

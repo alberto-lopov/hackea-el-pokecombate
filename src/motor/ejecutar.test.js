@@ -154,7 +154,22 @@ describe('instantaneaCartas', () => {
     const pokemon = { nombre: 'Pikachu', ataque: 50 };
     const cartas = instantaneaCartas({ variables: { pokemon } });
     expect(cartas[0]).not.toBe(pokemon);
-    expect(cartas[0]).toEqual(pokemon);
+    expect(cartas[0]).toMatchObject({ nombre: 'Pikachu', ataque: 50 });
+  });
+
+  it('descarta los métodos que el alumno asigne a su Pokémon (deben poder cruzar el worker)', () => {
+    const pokemon = { nombre: 'Eevee', ataque: 55, atacar: () => {} };
+    const cartas = instantaneaCartas({ variables: { pokemon } });
+    expect(cartas[0].atacar).toBeUndefined();
+    expect(cartas[0].nombre).toBe('Eevee');
+    // La garantía que importa: la instantánea sobrevive al structured clone
+    // que usa postMessage (una función lo rompería con DataCloneError).
+    expect(() => structuredClone(cartas)).not.toThrow();
+  });
+
+  it('completa con los valores por defecto un Pokémon a medio hacer (POO)', () => {
+    const cartas = instantaneaCartas({ variables: { pokemon: { nombre: 'Eevee', ataque: 55 } } });
+    expect(cartas[0]).toMatchObject({ vida: 100, vidaMaxima: 100, tipo: 'Normal' });
   });
 
   it('ordena los aliados antes que los rivales', () => {

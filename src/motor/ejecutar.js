@@ -1,5 +1,5 @@
 import { traducirError } from './errores.js';
-import { esPokemon } from '../dominio/pokemon.js';
+import { esPokemon, normalizarPokemon } from '../dominio/pokemon.js';
 
 // Ejecuta el código del alumno dentro de un mundo concreto, inyectando sus
 // variables y acciones como parámetros nombrados (sandbox ligero con
@@ -44,14 +44,30 @@ export function ejecutarEjercicio(ejercicio, codigo) {
   return { superado: true, motivo: 'superado' };
 }
 
+// Se queda solo con los datos primitivos (texto, número, booleano) de un
+// Pokémon: es lo único que las cartas pintan y lo único que se garantiza
+// serializable a través del Web Worker. Un Pokémon definido por el alumno (POO)
+// puede traer métodos asignados en su constructor, y una función haría reventar
+// el postMessage con DataCloneError.
+function datosPrimitivos(pokemon) {
+  return Object.fromEntries(
+    Object.entries(pokemon).filter(
+      ([, valor]) => valor === null || ['string', 'number', 'boolean'].includes(typeof valor),
+    ),
+  );
+}
+
 // Saca una instantánea de los Pokémon de un mundo para alimentar las cartas de
-// la escena de combate. Son copias planas (serializables: cruzan el límite de un
-// Web Worker sin problema, y reasignar el array dispara el repintado reactivo en
-// la vista). Los aliados se pintan antes que los rivales, de forma explícita,
-// para que el orden no dependa de cómo crearMundo haya insertado las variables.
+// la escena de combate. Son copias planas y serializables (cruzan el límite de
+// un Web Worker sin problema, y reasignar el array dispara el repintado
+// reactivo en la vista): cada Pokémon se normaliza (uno a medio hacer, como los
+// que definirá el alumno en POO, se completa con los defaults de crearPokemon)
+// y se reduce a sus datos primitivos. Los aliados se pintan antes que los
+// rivales, de forma explícita, para que el orden no dependa de cómo crearMundo
+// haya insertado las variables.
 export function instantaneaCartas(mundo) {
   return Object.values(mundo.variables)
     .filter(esPokemon)
-    .map((pokemon) => ({ ...pokemon }))
+    .map((pokemon) => datosPrimitivos(normalizarPokemon(pokemon)))
     .sort((a, b) => Number(a.rival) - Number(b.rival));
 }
