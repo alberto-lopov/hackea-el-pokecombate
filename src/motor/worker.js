@@ -7,9 +7,14 @@
 // ejercicio (crearMundo, acciones, comprobar) no cruzan el límite del worker:
 // postMessage usa structured clone, que no serializa funciones. Por eso el
 // worker importa los módulos de ejercicio y solo intercambia datos planos:
-// recibe { id, codigo } y devuelve { resultado, cartas }.
+// recibe { id, codigo } y devuelve { resultado, cartas, registro }.
 import { ejercicios } from '../ejercicios/indice.js';
-import { ejecutarEjercicio, ejecutarEnMundo, instantaneaCartas } from './ejecutar.js';
+import {
+  ejecutarEjercicio,
+  ejecutarEnMundo,
+  instantaneaCartas,
+  instantaneaRegistro,
+} from './ejecutar.js';
 
 self.onmessage = (evento) => {
   const { jobId, id, codigo } = evento.data;
@@ -20,9 +25,12 @@ self.onmessage = (evento) => {
 
   // Ejecuta el código sobre un mundo de muestra recién creado para que las
   // cartas reflejen el estado resultante, aunque la validación no se supere.
+  // Del mismo mundo sale el registro de combate (las acciones que el código
+  // del alumno llamó de verdad), que la carta del entrenador narra.
   const mundo = ejercicio.crearMundo(ejercicio.paramsMuestra ?? {});
   ejecutarEnMundo(mundo, codigo);
   const cartas = instantaneaCartas(mundo);
+  const registro = instantaneaRegistro(mundo);
 
-  self.postMessage({ jobId, resultado, cartas });
+  self.postMessage({ jobId, resultado, cartas, registro });
 };

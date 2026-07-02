@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { ejecutarEnMundo, ejecutarEjercicio, instantaneaCartas } from './ejecutar.js';
+import {
+  ejecutarEnMundo,
+  ejecutarEjercicio,
+  instantaneaCartas,
+  instantaneaRegistro,
+} from './ejecutar.js';
 import ejercicio07 from '../ejercicios/07-condicional-pocion.js';
 import ejercicio09 from '../ejercicios/09-bucle-while.js';
 
@@ -181,5 +186,44 @@ describe('instantaneaCartas', () => {
     };
     const cartas = instantaneaCartas(mundo);
     expect(cartas.map((c) => c.nombre)).toEqual(['Pikachu', 'Meowth']);
+  });
+});
+
+describe('instantaneaRegistro', () => {
+  it('devuelve la lista vacía en un mundo sin registro', () => {
+    expect(instantaneaRegistro({ variables: {} })).toEqual([]);
+  });
+
+  it('las acciones de un ejercicio real (07) narran lo que el código llamó', () => {
+    const mundo = ejercicio07.crearMundo({ vida: 15 });
+    ejecutarEnMundo(mundo, 'const { vida } = pokemon; if (vida < 20) { usarPocion(); }');
+    expect(instantaneaRegistro(mundo)).toEqual([
+      { clave: 'registro.pocion', params: { nombre: 'Charmander' } },
+    ]);
+  });
+
+  it('si la acción no llega a llamarse, el registro queda vacío', () => {
+    const mundo = ejercicio07.crearMundo({ vida: 90 });
+    ejecutarEnMundo(mundo, 'const { vida } = pokemon; if (vida < 20) { usarPocion(); }');
+    expect(instantaneaRegistro(mundo)).toEqual([]);
+  });
+
+  it('un bucle deja una entrada por iteración (el registro hace visible el bucle)', () => {
+    const mundo = ejercicio09.crearMundo({ vida: 100 });
+    ejecutarEnMundo(mundo, 'while (pokemonEnemigo.vida > 0) { golpear(); }');
+    const registro = instantaneaRegistro(mundo);
+    expect(registro).toHaveLength(5);
+    expect(registro[0]).toEqual({
+      clave: 'registro.golpe',
+      params: { atacante: 'Pikachu', defensor: 'Meowth', dano: 20 },
+    });
+  });
+
+  it('devuelve copias serializables, no las referencias del mundo', () => {
+    const mundo = ejercicio09.crearMundo({ vida: 60 });
+    ejecutarEnMundo(mundo, 'golpear();');
+    const registro = instantaneaRegistro(mundo);
+    expect(registro[0]).not.toBe(mundo.registro[0]);
+    expect(() => structuredClone(registro)).not.toThrow();
   });
 });

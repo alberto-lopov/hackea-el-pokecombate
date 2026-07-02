@@ -21,6 +21,7 @@ if (____) {
 `,
   paramsMuestra: { ataque: 55 },
   crearMundo(params) {
+    const registro = [];
     const pokemon = crearPokemon('Pikachu', {
       tipo: 'Eléctrico',
       vida: 100,
@@ -37,8 +38,13 @@ if (____) {
       acciones: {
         golpear: () => {
           pokemonEnemigo.vida = 0;
+          registro.push({
+            clave: 'registro.golpeDebilita',
+            params: { atacante: pokemon.nombre, defensor: pokemonEnemigo.nombre },
+          });
         },
       },
+      registro,
     };
   },
   casos: [

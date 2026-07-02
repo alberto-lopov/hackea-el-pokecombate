@@ -19,6 +19,7 @@ if (____) {
 `,
   paramsMuestra: { vida: 15 },
   crearMundo(params) {
+    const registro = [];
     const pokemon = crearPokemon('Charmander', {
       tipo: 'Fuego',
       vida: params.vida,
@@ -30,8 +31,10 @@ if (____) {
       acciones: {
         usarPocion: () => {
           pokemon.vida = pokemon.vidaMaxima;
+          registro.push({ clave: 'registro.pocion', params: { nombre: pokemon.nombre } });
         },
       },
+      registro,
     };
   },
   casos: [

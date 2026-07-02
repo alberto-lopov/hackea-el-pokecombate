@@ -71,3 +71,14 @@ export function instantaneaCartas(mundo) {
     .map((pokemon) => datosPrimitivos(normalizarPokemon(pokemon)))
     .sort((a, b) => Number(a.rival) - Number(b.rival));
 }
+
+// Saca una copia serializable del registro de combate de un mundo: los eventos
+// { clave, params } que las acciones del ejercicio fueron empujando a
+// mundo.registro mientras el código del alumno las llamaba. Como con las
+// cartas, son solo datos (la clave apunta al catálogo i18n y los params son
+// primitivos que pone el propio ejercicio, nunca prosa ni valores del alumno):
+// cruzan el worker sin problema y la vista compone el texto con t(). Un mundo
+// sin registro (ejercicios sin acciones narradas) da la lista vacía.
+export function instantaneaRegistro(mundo) {
+  return (mundo.registro ?? []).map((evento) => ({ clave: evento.clave, params: { ...evento.params } }));
+}

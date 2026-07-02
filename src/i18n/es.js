@@ -3,6 +3,7 @@
 // misma forma y registrarlo en index.js. Las secciones son:
 //   interfaz  → chrome de las vistas (botones, cabeceras, avisos, aria-labels).
 //   errores   → mensajes del motor en clave Pokémon (ver motor/errores.js).
+//   registro  → entradas del registro de combate (carta del entrenador).
 //   temas     → títulos de los temas didácticos por su identificador (ver indice.js).
 //   ejercicios→ texto de cada ejercicio por id (titulo, concepto, enunciado…).
 // Los códigos de saber (PRYC.2.A.x) y los identificadores del código no se
@@ -44,6 +45,15 @@ export default {
     carta: {
       equipo: 'Team Rocket',
     },
+  },
+  // Entradas del registro de combate (carta del entrenador). Las acciones de
+  // los ejercicios empujan eventos { clave, params } a mundo.registro, sin
+  // prosa (la mecánica y el texto van separados, como en los errores), y la
+  // vista resuelve aquí cada clave con t().
+  registro: {
+    pocion: 'Has usado una Poción: {nombre} recupera toda su vida.',
+    golpe: '{atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
+    golpeDebilita: '{atacante} golpea a {defensor} y lo debilita.',
   },
   errores: {
     sintaxis:

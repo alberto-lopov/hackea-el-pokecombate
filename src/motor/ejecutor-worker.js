@@ -30,8 +30,9 @@ function obtenerWorker() {
 }
 
 // Ejecuta el código del ejercicio `id` en el worker y resuelve con
-// { resultado, cartas }. En timeout, `resultado.motivo` es 'timeout' y `cartas`
-// es null (el código nunca terminó, así que las cartas se dejan como estaban).
+// { resultado, cartas, registro }. En timeout, `resultado.motivo` es 'timeout'
+// y `cartas`/`registro` son null (el código nunca terminó, así que la escena se
+// deja como estaba).
 export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } = {}) {
   const w = obtenerWorker();
   const jobId = ++siguienteJob;
@@ -48,7 +49,11 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
       // vale descartar las obsoletas que pintar un resultado que no se pidió).
       if (evento.data.jobId !== jobId) return;
       limpiar();
-      resolver({ resultado: evento.data.resultado, cartas: evento.data.cartas });
+      resolver({
+        resultado: evento.data.resultado,
+        cartas: evento.data.cartas,
+        registro: evento.data.registro,
+      });
     }
 
     function alFallar(evento) {
@@ -61,6 +66,7 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
       resolver({
         resultado: { superado: false, motivo: 'error', mensaje: t('errores.interno') },
         cartas: null,
+        registro: null,
       });
     }
 
@@ -70,7 +76,7 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
       w.terminate();
       worker = null;
       limpiar();
-      resolver({ resultado: { superado: false, motivo: 'timeout' }, cartas: null });
+      resolver({ resultado: { superado: false, motivo: 'timeout' }, cartas: null, registro: null });
     }, timeout);
 
     w.addEventListener('message', alRecibir);

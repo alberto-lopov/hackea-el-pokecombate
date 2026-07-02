@@ -22,6 +22,7 @@ while (____) {
 `,
   paramsMuestra: { vida: 100 },
   crearMundo(params) {
+    const registro = [];
     const pokemon = crearPokemon('Pikachu', {
       tipo: 'Eléctrico',
       vida: 100,
@@ -35,10 +36,21 @@ while (____) {
     return {
       variables: { pokemon, pokemonEnemigo },
       acciones: {
+        // Cada golpe deja su entrada en el registro: en la carta del entrenador
+        // el bucle se ve como una lista numerada de golpes, una por iteración.
         golpear: () => {
           pokemonEnemigo.vida -= pokemon.ataque;
+          registro.push({
+            clave: 'registro.golpe',
+            params: {
+              atacante: pokemon.nombre,
+              defensor: pokemonEnemigo.nombre,
+              dano: pokemon.ataque,
+            },
+          });
         },
       },
+      registro,
     };
   },
   casos: [
