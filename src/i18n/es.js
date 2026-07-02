@@ -38,6 +38,12 @@ export default {
       ariaDescripcion: 'Descripción del ejercicio',
       ariaNavegacion: 'Navegación entre ejercicios',
     },
+    // Solo la narrativa de la carta se traduce. Las etiquetas de stats (Vida,
+    // Ataque, Defensa) NO están aquí a propósito: nombran los datos que el
+    // alumno maneja en el código, que no se traduce (ver carta-pokemon.js).
+    carta: {
+      equipo: 'Team Rocket',
+    },
   },
   errores: {
     sintaxis:

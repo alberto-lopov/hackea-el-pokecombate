@@ -14,7 +14,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 
 ## 2. Visualización de combate (cartas)
 
-- [x] Componente `carta-pokemon`: sprite + nombre + tipo + stats (PS, ataque, defensa) con barras. Los stats son **reactivos**: reflejan los cambios que produce el código del alumno.
+- [x] Componente `carta-pokemon`: sprite + nombre + tipo + stats (vida, ataque, defensa) con barras. Los stats son **reactivos**: reflejan los cambios que produce el código del alumno.
 - [x] El código se ejecuta sobre un "mundo de muestra" (`ejecutarEnMundo` en `motor/ejecutar.js`) para que la carta muestre el estado resultante, aunque la validación no se supere.
 - [x] Sprite del Pokémon vía PokéAPI con caché en memoria (la carta carga el suyo desde el nombre).
 - [x] Animaciones CSS de acierto y fallo (ahora sobre la carta).
@@ -59,7 +59,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [ ] **Ampliar `A.1.2` — condicionales (hoy esquelético: 07 y 08 son el mismo molde, un `if` que actúa o no).** El alumno sale de los condicionales sin ver las tres ideas centrales del control de flujo: decidir entre alternativas, decidir entre varias y combinar condiciones. Añadir:
   - *`if`/`else` (dos ramas)*: "Curar o atacar", si está malherido cura, si no ataca; la decisión de dos caminos, que hoy no existe.
   - *`else if` / cadena de condiciones*: "Ventaja de tipo", Agua > Fuego > Planta > Agua fija el multiplicador de daño; la efectividad de tipos es el caso de cadena de condiciones más natural del universo Pokémon.
-  - *Operadores lógicos (`&&`, `||`, `!`)*: "Plan de combate", atacar solo si ataque > defensa `&&` le quedan PS (o `!` está debilitado); condiciones compuestas.
+  - *Operadores lógicos (`&&`, `||`, `!`)*: "Plan de combate", atacar solo si ataque > defensa `&&` le queda vida (o `!` está debilitado); condiciones compuestas.
   - Quedan **fuera como ejercicio** (avanzado o redundante): `switch`, `do-while`, bucles anidados, `break`/`continue`. Las iterativas (`while` ✅, `for` planificado) y las estructuras de datos (arrays, anotado más abajo) ya están contempladas; esto cierra solo el hueco de los condicionales.
 - [~] Bucles. El **`while`** está hecho (09 Sin tregua: golpear al rival hasta tumbarlo). El código del alumno corre en un **Web Worker con timeout** (`motor/worker.js` + `motor/ejecutor-worker.js`), así que un `while (true) {}` ya no congela la pestaña (el hilo principal mata el worker a los 2 s y muestra un mensaje de timeout). **Pendiente**: el `for` (complemento natural del `while`: doble patada, triple inmersión, huesomerang).
 - [ ] Funciones.
@@ -79,9 +79,10 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
   - [ ] **Auditoría con Lighthouse** y repaso manual con teclado/lector como cierre, con su captura/puntuación para la sección de evaluación de la memoria. Posible mejora pendiente: anunciar el cambio de ejercicio en prev/next con una región `aria-live` (hoy no se mueve el foco a propósito).
 - [~] **Infraestructura de internacionalización (i18n)** como medida DUA de representación múltiple. **Cableado hecho** con **español como único idioma**: todo el texto visible está externalizado, así que añadir un idioma es añadir un catálogo (sin traducir aún; sin RTL). Lo construido:
   - [x] Store de idioma observable y persistido (`estado/idioma.js`, mismo patrón que `progreso`) + resolutor `t(clave, params)`, `tituloTema(saber)` y `textoEjercicio(id)` (`i18n/index.js`).
-  - [x] *Chrome* de UI (botones, cabeceras, contador, avisos, aria-labels) y mensajes de error de `motor/errores.js` externalizados al catálogo (`i18n/es.js`); el motor devuelve `motivo` y la vista compone el mensaje.
+  - [x] *Chrome* de UI (botones, cabeceras, contador, avisos, aria-labels), la etiqueta de equipo rival de la carta (Team Rocket) y mensajes de error de `motor/errores.js` externalizados al catálogo (`i18n/es.js`); el motor devuelve `motivo` y la vista compone el mensaje.
   - [x] Contenido de ejercicios indexado por id e idioma (`titulo`, `concepto`, `enunciado`, `exito`, `pista`) y títulos de tema por código de saber.
-  - **Límite deliberado**: el codebox (`codigoInicial`, código y comentarios) **se queda en español**, no se externaliza. La traducción cubre las consignas, no el código (el alumno sigue leyendo `pokemon.ataque`, `usarPocion()`). Documentar así la medida en la memoria, sin venderla como localización total.
+  - **Límite deliberado**: el codebox (`codigoInicial`, código y comentarios) **se queda en español**, no se externaliza. La traducción cubre las consignas, no el código (el alumno sigue leyendo `pokemon.ataque`, `usarPocion()`). Por la misma razón, las **etiquetas de stats de la carta** (Vida, Ataque, Defensa) tampoco se traducen: nombran los datos que el alumno toca en el código, y traducirlas rompería la correspondencia carta ↔ código. Documentar así la medida en la memoria, sin venderla como localización total.
+  - [x] Las vistas se repintan al cambiar el idioma: todos los componentes con texto visible (lista, barra, pantalla de ejercicio, carta) están suscritos al store de idioma (mismo patrón observable que el progreso).
   - [ ] Pendiente: traducir de verdad (añadir un segundo catálogo) y un selector de idioma. **Candidato a duda para el tutor**: confirmar si merece la pena un segundo idioma real antes de invertir en la traducción del contenido.
 
 ## Deuda técnica y notas de arquitectura
@@ -90,7 +91,7 @@ Puntos menores detectados en la revisión de arquitectura (ninguno bloquea; orde
 
 - [x] **Tests del motor.** `ejecutarEjercicio` y `traducirError` cubiertos con Vitest (`motor/*.test.js`, 15 tests): ejecución y mutación del mundo, modo estricto, discriminación entre casos, detección de huecos `____` y validación de un ejercicio real. `npm test`.
 - [x] **Orden de las cartas atado al orden de claves.** `instantaneaCartas` ordena los aliados antes que los rivales (`sort` por `rival`), así el orden de pintado (y el separador "VS") es explícito y no depende del orden de inserción de `variables`.
-- [x] **Lista de stats duplicada y hardcodeada.** Los stats simples viven en `STATS_SIMPLES` en `carta-pokemon`; PS sigue aparte (lleva barra). `render` los mapea y `destellar` usa `STATS_DESTELLABLES`. Añadir un stat numérico es una sola entrada.
+- [x] **Lista de stats duplicada y hardcodeada.** Los stats simples viven en `STATS_SIMPLES` en `carta-pokemon` (clave + etiqueta; la etiqueta va fija en español a propósito porque nombra el dato que el alumno ve en el código, ver el límite deliberado de i18n); la vida sigue aparte (lleva barra). `render` los mapea y `destellar` usa `STATS_DESTELLABLES`. Añadir un stat numérico es una sola entrada.
 - [x] **Persistir el ejercicio actual**: `progreso` guarda el id del último ejercicio abierto (`ultimo`) y `app-root` lo reabre al recargar; se olvida al volver a la lista. Si el id ya no existe, arranca en la lista.
 - [ ] **i18n de los errores en el Web Worker.** El worker (`motor/worker.js`) traduce los errores con su propio estado de idioma, y como no tiene `localStorage` cae a `'es'`. Hoy es inocuo (solo existe `'es'`), pero con un segundo idioma real los mensajes de error saldrían en español aunque la UI esté en otro idioma. Solución: que el worker devuelva la clave del error (`{ clave, params }`) y la vista la resuelva con `t()` en el hilo principal. Atado a la duda abierta del segundo idioma.
 - **Marca ✔ duplicada (descartado)**: el render de la marca de superado se repite en `pantalla-lista` y `barra-lateral`, pero lo único común es el carácter y `estaSuperado(id)`; el marcado y las clases (`tarjeta-marca`/`barra-marca`) difieren por contexto. Extraer un helper no compensa y acoplaría dos estilos hoy independientes. Se deja a propósito.

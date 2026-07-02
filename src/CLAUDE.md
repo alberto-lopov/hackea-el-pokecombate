@@ -53,6 +53,14 @@ src/
 - **Componentes controlados**: `app-root` es la **única fuente de verdad** de la navegación (`pantalla`: `'lista'` | `'ejercicio'`, e `indice`). Las pantallas reciben el estado como propiedad y **emiten eventos** para pedir cambios (`seleccionar`, `navegar`, `ir-a-lista`); no mutan el estado global por su cuenta. Al añadir interacción, seguir este patrón (props hacia abajo, eventos hacia arriba).
 - **CodeMirror estable**: el `EditorView` se crea una vez en `firstUpdated()` de `editor-codigo.js` sobre un contenedor fijo. Lit no debe recrear ni re-renderizar ese nodo. No mover `<editor-codigo>` de sitio en las plantillas ni envolverlo en condicionales que lo destruyan.
 
+## Correspondencia código ↔ escena (principio de diseño)
+
+La escena de combate (las cartas) es la **representación visual del estado que el alumno manipula desde el código**: cada dato que pinta una carta es una propiedad que el código del ejercicio lee o muta, y ver el efecto de ejecutar el propio código (stats reactivos, destello del stat que cambia) es el mecanismo central de feedback de la plataforma. Para que esa correlación se entienda a primera vista, cualquier UI nueva respeta estas reglas:
+
+- **Mismo nombre a los dos lados.** Una etiqueta de la carta que nombra un dato del código usa la misma palabra que el identificador: `pokemon.ataque` → "Ataque", `pokemon.defensa` → "Defensa". No se renombra por estética ni se traduce con la i18n (el código va en español y sus etiquetas lo siguen; ver el límite deliberado en la sección de i18n). Por esta regla la barra de vida se etiqueta "Vida" y no "PS" (el término del canon Pokémon): la propiedad es `vida` y los enunciados dicen `vida < 20`.
+- **Nada cambia en la carta sin causa en el código.** Los destellos y animaciones responden a cambios producidos por la ejecución del código del alumno (o a la carga de otro ejercicio), nunca a estado inventado por la vista.
+- **La narrativa es libre y traducible.** Lo que no nombra datos del código ("Team Rocket", el grito, los mensajes de éxito/pista) es ambientación: vive en el catálogo i18n y puede localizarse sin romper la correspondencia.
+
 ## Accesibilidad (mantener al añadir UI)
 
 La accesibilidad es una medida de atención a la diversidad (DUA) de la propuesta, así que cualquier UI nueva debe conservar estas reglas, no solo las pantallas actuales:
@@ -140,7 +148,7 @@ Es además un **store observable**: cada mutación pasa por `guardar()`, que per
 - **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
 - **`i18n/index.js`**: `t(clave, params)` baja por ruta de puntos (`'interfaz.lista.titulo'`) e interpola `{marcadores}`; si la clave no existe devuelve la propia clave (el fallo se ve en pantalla). `tituloTema(tema)` resuelve el título de un tema por su identificador. `textoEjercicio(id)` devuelve el bundle de texto del ejercicio.
 - **Regla**: ningún literal visible nuevo se escribe en una vista; va al catálogo y se lee con `t()` / `textoEjercicio()`. No se traducen los códigos de saber (`PRYC.2.A.x`) ni los identificadores del código.
-- **Límite deliberado (codebox)**: el `codigoInicial` (código y sus comentarios) **se queda en español** en el fichero de ejercicio, no se externaliza. El alumno programa con identificadores en español por diseño; la traducción cubre las consignas, no el código. Documentar así la medida en la memoria, sin venderla como localización total.
+- **Límite deliberado (codebox y stats de la carta)**: el `codigoInicial` (código y sus comentarios) **se queda en español** en el fichero de ejercicio, no se externaliza. El alumno programa con identificadores en español por diseño; la traducción cubre las consignas, no el código. Por la misma razón, las **etiquetas de stats de la carta** (Vida, Ataque, Defensa) van fijas en español fuera del catálogo: nombran los mismos datos que el alumno maneja en el código (`pokemon.ataque`, `vida < 20`), y traducirlas rompería la correspondencia carta ↔ código. Documentar así la medida en la memoria, sin venderla como localización total.
 - **Enunciado con formato**: el `enunciado` admite marcado ligero con comillas invertidas (`` `vida < 20` `` → `<code>`), que `ui/formato-texto.js` convierte en nodos Lit seguros (texto escapado, sin `unsafeHTML`). Al redactar enunciados, envuelve en backticks los nombres, llamadas y valores de código.
 
 ## Commits

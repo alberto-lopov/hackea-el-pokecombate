@@ -1,5 +1,7 @@
 import { LitElement, html } from 'lit';
 import { obtenerSprite } from '../motor/sprites.js';
+import * as idioma from '../estado/idioma.js';
+import { t } from '../i18n/index.js';
 
 function porcentaje(valor, maximo) {
   // Un máximo no positivo daría NaN en el ancho de la barra (width: NaN%).
@@ -7,19 +9,23 @@ function porcentaje(valor, maximo) {
   return Math.max(0, Math.min(100, (valor / maximo) * 100));
 }
 
-// Stats que se pintan como un simple número bajo PS. PS va aparte porque
-// además lleva barra de vida y su propio formato (actual/máxima). Añadir un
-// stat numérico nuevo es agregar una entrada aquí: el render y el destello lo
-// recogen solos.
+// Stats que se pintan como un simple número bajo la vida. La vida va aparte
+// porque además lleva barra y su propio formato (actual/máxima). Las
+// etiquetas van fijas en español a propósito, FUERA del catálogo i18n: nombran
+// los mismos datos que el alumno maneja en el código (pokemon.ataque,
+// pokemon.defensa, vida), y el código no se traduce (mismo límite deliberado
+// que el codebox); traducirlas rompería la correspondencia carta ↔ código.
+// Añadir un stat numérico nuevo es agregar una entrada aquí: el render y el
+// destello lo recogen solos.
 const STATS_SIMPLES = [
   { clave: 'ataque', etiqueta: 'Ataque' },
   { clave: 'defensa', etiqueta: 'Defensa' },
 ];
 
-// Stats que pueden destellar al cambiar: PS más los simples.
+// Stats que pueden destellar al cambiar: la vida más los simples.
 const STATS_DESTELLABLES = ['vida', ...STATS_SIMPLES.map((stat) => stat.clave)];
 
-// Color de la barra de PS según la vida restante: verde por defecto, amarillo
+// Color de la barra de vida según la vida restante: verde por defecto, amarillo
 // por debajo del 50 % y rojo por debajo del 25 %.
 function claseVida(porcentajeVida) {
   if (porcentajeVida < 25) return 'barra-vida-baja';
@@ -27,7 +33,7 @@ function claseVida(porcentajeVida) {
   return 'barra-vida-alta';
 }
 
-// Carta de un Pokémon: nombre, tipo, sprite y stats (PS, ataque, defensa) con
+// Carta de un Pokémon: nombre, tipo, sprite y stats (vida, ataque, defensa) con
 // barras. Los stats son reactivos: al pasarle un nuevo objeto pokemon, la carta
 // se repinta y las barras reflejan los cambios que ha producido el código del
 // alumno. Carga su propio sprite a partir del nombre del Pokémon.
@@ -54,6 +60,18 @@ export class CartaPokemon extends LitElement {
     this.spriteDe = null;
     // Stats que acaban de cambiar y deben destellar (p. ej. { ataque: true }).
     this.destellos = {};
+  }
+
+  // Los textos de la carta (etiquetas de stats, Team Rocket) se resuelven en
+  // render(): repintar al cambiar el idioma, como el resto de vistas con texto.
+  connectedCallback() {
+    super.connectedCallback();
+    this.bajaIdioma = idioma.suscribir(() => this.requestUpdate());
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.bajaIdioma?.();
   }
 
   updated(propiedades) {
@@ -105,7 +123,7 @@ export class CartaPokemon extends LitElement {
           </span>
           <span class="carta-tipo">${pokemon.tipo}</span>
         </header>
-        ${pokemon.rival ? html`<p class="carta-equipo">Team Rocket</p>` : ''}
+        ${pokemon.rival ? html`<p class="carta-equipo">${t('interfaz.carta.equipo')}</p>` : ''}
 
         <div class="carta-imagen">
           ${this.urlSprite && this.spriteDe === pokemon.nombre
@@ -118,7 +136,7 @@ export class CartaPokemon extends LitElement {
 
         <dl class="carta-stats">
           <div class="stat stat-vida">
-            <dt>PS</dt>
+            <dt>Vida</dt>
             <dd>
               <span class="stat-numero ${this.destellos.vida ? 'destello' : ''}"
                 >${pokemon.vida}/${pokemon.vidaMaxima}</span
