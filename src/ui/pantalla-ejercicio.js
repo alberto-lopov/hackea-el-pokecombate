@@ -99,7 +99,9 @@ export class PantallaEjercicio extends LitElement {
     // lateral). En el primer ciclo no hay valor previo y de eso se encarga
     // firstUpdated, así que se ignora. No se mueve el foco aquí: en prev/next y
     // en los saltos de la barra lateral el botón pulsado sigue montado, así que
-    // el foco no se pierde y robarlo obligaría a re-tabular para seguir.
+    // el foco no se pierde y robarlo obligaría a re-tabular para seguir. El
+    // lector de pantalla se entera igualmente del cambio porque el título es
+    // una región aria-live (el h1 persiste entre renders y solo cambia su texto).
     if (propiedades.has('indice') && propiedades.get('indice') !== undefined) {
       this.cargarEjercicio();
     }
@@ -259,7 +261,7 @@ export class PantallaEjercicio extends LitElement {
     return html`
       <div class="ejercicio">
         <aside class="ejercicio-descripcion" aria-label=${t('interfaz.ejercicio.ariaDescripcion')}>
-          <h1 class="ejercicio-titulo" tabindex="-1">${textos.titulo}</h1>
+          <h1 class="ejercicio-titulo" tabindex="-1" aria-live="polite">${textos.titulo}</h1>
           <p class="saber">${textos.concepto} · ${saberDeTema(ejercicio.tema)}</p>
           <p>${formatearTexto(textos.enunciado)}</p>
         </aside>
