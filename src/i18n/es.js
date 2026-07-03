@@ -164,5 +164,13 @@ export default {
       exito: '¡Ahí está tu Pokémon, con su carta y su foto! Un objeto guarda juntos todos los datos de una misma cosa.',
       pista: 'Los textos van entre comillas: `mote: "Chispa"`, `nombre: "Eevee"` (una especie de la lista). El ataque es un número: `ataque: 55`.',
     },
+    '11-clase-pokemon': {
+      concepto: 'Clases y constructores',
+      titulo: 'La fábrica de Pokémon',
+      enunciado:
+        'Una clase es el molde para fabricar objetos: su `constructor` recibe los datos y los guarda en el objeto con `this`. Completa el constructor para que guarde también el `tipo` y el `ataque`, y fabrica con `new` dos Pokémon de especies distintas de la lista (`Eevee`, `Squirtle`, `Charmander`, `Bulbasaur`, `Gengar`, `Dratini`, `Snorlax`, `Jigglypuff`). Los dos entrarán en combate.',
+      exito: '¡Dos Pokémon salidos del mismo molde! Cada `new` construye un objeto distinto con sus propios datos.',
+      pista: 'En el constructor: `this.tipo = tipo;` y `this.ataque = ataque;`. Después fabrica: `new Pokemon("Chispa", "Eevee", "Normal", 55)`.',
+    },
   },
 };

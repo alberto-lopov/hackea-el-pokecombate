@@ -8,6 +8,7 @@ import {
 import ejercicio07 from '../ejercicios/07-condicional-pocion.js';
 import ejercicio09 from '../ejercicios/09-bucle-while.js';
 import ejercicio10 from '../ejercicios/10-objeto-pokemon.js';
+import ejercicio11 from '../ejercicios/11-clase-pokemon.js';
 
 // Mundo mínimo con un Pokémon y una acción que lo muta, para probar la
 // ejecución sin depender de un ejercicio concreto.
@@ -190,6 +191,49 @@ entrarEnCombate(miPokemon);`;
       vidaMaxima: 100,
     });
     expect(() => structuredClone(cartas)).not.toThrow();
+  });
+});
+
+// Ejercicio de clase con constructor (11): dos Pokémon fabricados con new
+// desde el mismo molde, de especies distintas.
+describe('ejecutarEjercicio · clase y constructor (11)', () => {
+  const solucion11 = `class Pokemon {
+  constructor(mote, nombre, tipo, ataque) {
+    this.mote = mote;
+    this.nombre = nombre;
+    this.tipo = tipo;
+    this.ataque = ataque;
+  }
+}
+const primero = new Pokemon("Chispa", "Eevee", "Normal", 55);
+const segundo = new Pokemon("Burbuja", "Squirtle", "Agua", 48);
+entrarEnCombate(primero);
+entrarEnCombate(segundo);`;
+
+  it('se supera fabricando dos Pokémon de especies distintas con la clase', () => {
+    const resultado = ejecutarEjercicio(ejercicio11, solucion11);
+    expect(resultado.superado).toBe(true);
+  });
+
+  it('dos Pokémon de la misma especie no lo superan (el molde da objetos distintos)', () => {
+    const codigo = solucion11.replace('"Burbuja", "Squirtle", "Agua"', '"Chispa 2", "Eevee", "Normal"');
+    const resultado = ejecutarEjercicio(ejercicio11, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
+    const resultado = ejecutarEjercicio(ejercicio11, ejercicio11.codigoInicial);
+    expect(resultado.superado).toBe(false);
+  });
+
+  it('cada elección deja su entrada en el registro con el mote del alumno', () => {
+    const mundo = ejercicio11.crearMundo({});
+    ejecutarEnMundo(mundo, solucion11);
+    expect(instantaneaRegistro(mundo)).toEqual([
+      { clave: 'registro.eleccion', params: { nombre: 'Chispa' } },
+      { clave: 'registro.eleccion', params: { nombre: 'Burbuja' } },
+    ]);
   });
 });
 
