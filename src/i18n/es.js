@@ -58,6 +58,7 @@ export default {
     pocion: 'Has usado una Poción: {nombre} recupera toda su vida.',
     golpe: '{atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
     golpeDebilita: '{atacante} golpea a {defensor} y lo debilita.',
+    eleccion: '¡{nombre}, yo te elijo!',
   },
   errores: {
     sintaxis:
@@ -154,6 +155,14 @@ export default {
         'El Meowth del Team Rocket (`pokemonEnemigo`) aguanta varios golpes. Pikachu debe golpear con `golpear()` una y otra vez hasta tumbarlo. Completa la condición del `while`: que el bucle se repita mientras la vida del rival sea mayor que `0`.',
       exito: '¡Sin tregua! Pikachu ha seguido golpeando hasta tumbar al Meowth.',
       pista: 'La condición es: pokemonEnemigo.vida > 0. El bucle se repite mientras al rival le quede vida, y cada golpe se la baja.',
+    },
+    '10-objeto-pokemon': {
+      concepto: 'Objetos',
+      titulo: '¡Yo te elijo!',
+      enunciado:
+        'Hasta ahora has usado los Pokémon que te dábamos; hoy creas el tuyo. Un objeto agrupa en propiedades todos los datos de una misma cosa. Rellena las suyas: un `mote` inventado, su especie en `nombre` (elige una de la lista: `Eevee`, `Squirtle`, `Charmander`, `Bulbasaur`, `Gengar`, `Dratini`, `Snorlax` o `Jigglypuff`), su `tipo` y su `ataque`. Al final, `entrarEnCombate(miPokemon)` lo hace aparecer en la escena.',
+      exito: '¡Ahí está tu Pokémon, con su carta y su foto! Un objeto guarda juntos todos los datos de una misma cosa.',
+      pista: 'Los textos van entre comillas: `mote: "Chispa"`, `nombre: "Eevee"` (una especie de la lista). El ataque es un número: `ataque: 55`.',
     },
   },
 };

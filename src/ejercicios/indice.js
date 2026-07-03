@@ -7,11 +7,12 @@ import ejercicio06 from './06-variables-dano.js';
 import ejercicio07 from './07-condicional-pocion.js';
 import ejercicio08 from './08-condicional-rival.js';
 import ejercicio09 from './09-bucle-while.js';
+import ejercicio10 from './10-objeto-pokemon.js';
 import { tituloTema } from '../i18n/index.js';
 
 // Lista ordenada de los ejercicios de la plataforma. El orden define la
 // progresión de dificultad y la navegación anterior/siguiente.
-export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05, ejercicio06, ejercicio07, ejercicio08, ejercicio09];
+export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05, ejercicio06, ejercicio07, ejercicio08, ejercicio09, ejercicio10];
 
 // Ids de los ejercicios existentes, para las consultas de progreso que deben
 // ignorar ids retirados (ver estado/progreso.js → contarSuperados).

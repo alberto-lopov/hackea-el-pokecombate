@@ -7,6 +7,7 @@ import {
 } from './ejecutar.js';
 import ejercicio07 from '../ejercicios/07-condicional-pocion.js';
 import ejercicio09 from '../ejercicios/09-bucle-while.js';
+import ejercicio10 from '../ejercicios/10-objeto-pokemon.js';
 
 // Mundo mínimo con un Pokémon y una acción que lo muta, para probar la
 // ejecución sin depender de un ejercicio concreto.
@@ -138,6 +139,57 @@ describe('ejecutarEjercicio · bucle while (09)', () => {
   it('el andamiaje (con hueco sin rellenar) no se da por superado', () => {
     const resultado = ejecutarEjercicio(ejercicio09, ejercicio09.codigoInicial);
     expect(resultado.superado).toBe(false);
+  });
+});
+
+// Ejercicio de objeto literal (10). El Pokémon lo construye el alumno;
+// entrarEnCombate lo registra en mundo.variables (instantaneaCartas solo mira
+// ahí) y narra la elección en el registro.
+describe('ejecutarEjercicio · objeto literal (10)', () => {
+  const solucion10 = `const miPokemon = {
+  mote: "Chispa",
+  nombre: "Eevee",
+  tipo: "Normal",
+  ataque: 55,
+};
+entrarEnCombate(miPokemon);`;
+
+  it('se supera creando un objeto válido y metiéndolo en combate', () => {
+    const resultado = ejecutarEjercicio(ejercicio10, solucion10);
+    expect(resultado.superado).toBe(true);
+  });
+
+  it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
+    const resultado = ejecutarEjercicio(ejercicio10, ejercicio10.codigoInicial);
+    expect(resultado.superado).toBe(false);
+  });
+
+  it('una especie fuera de la lista curada es incorrecta (no tendría foto)', () => {
+    const codigo = solucion10.replace('"Eevee"', '"Agumon"');
+    const resultado = ejecutarEjercicio(ejercicio10, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('rellenar un hueco de texto con "____" es incorrecto', () => {
+    const codigo = solucion10.replace('"Chispa"', '"____"');
+    const resultado = ejecutarEjercicio(ejercicio10, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('el Pokémon del alumno sale como carta normalizada y serializable', () => {
+    const mundo = ejercicio10.crearMundo({});
+    ejecutarEnMundo(mundo, solucion10);
+    const cartas = instantaneaCartas(mundo);
+    expect(cartas).toHaveLength(1);
+    expect(cartas[0]).toMatchObject({
+      mote: 'Chispa',
+      nombre: 'Eevee',
+      vida: 100,
+      vidaMaxima: 100,
+    });
+    expect(() => structuredClone(cartas)).not.toThrow();
   });
 });
 
