@@ -504,6 +504,14 @@ pantalla-ejercicio {
   height: 120px;
 }
 
+/* Aviso bajo la foto cuando la URL de sprite del alumno no carga. */
+.carta-imagen-rota-aviso {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--color-fallo);
+  text-align: center;
+}
+
 .carta-stats {
   margin: 0;
   display: grid;

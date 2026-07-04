@@ -44,6 +44,7 @@ export default {
     // alumno maneja en el código, que no se traduce (ver carta-pokemon.js).
     carta: {
       equipo: 'Team Rocket',
+      imagenRota: 'La imagen no se ha podido cargar: prueba con otra URL en sprite.',
     },
     entrenador: {
       titulo: 'Entrenador',
