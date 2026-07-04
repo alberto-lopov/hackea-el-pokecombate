@@ -143,19 +143,19 @@ describe('ejecutarEjercicio · bucle while (09)', () => {
   });
 });
 
-// Ejercicio de objeto literal (10). El Pokémon lo construye el alumno;
-// entrarEnCombate lo registra en mundo.variables (instantaneaCartas solo mira
-// ahí) y narra la elección en el registro.
+// Ejercicio de objeto literal (10). El Pokémon lo inventa el alumno (nombre,
+// tipo, ataque y la foto como URL en sprite); entrarEnCombate lo registra en
+// mundo.variables (instantaneaCartas solo mira ahí) y narra la elección.
 describe('ejecutarEjercicio · objeto literal (10)', () => {
   const solucion10 = `const miPokemon = {
-  mote: "Chispa",
-  nombre: "Eevee",
-  tipo: "Normal",
-  ataque: 55,
+  nombre: "Dracofuego",
+  tipo: "Fuego",
+  ataque: 70,
+  sprite: "https://ejemplo.test/dracofuego.png",
 };
 entrarEnCombate(miPokemon);`;
 
-  it('se supera creando un objeto válido y metiéndolo en combate', () => {
+  it('se supera inventando un objeto válido y metiéndolo en combate', () => {
     const resultado = ejecutarEjercicio(ejercicio10, solucion10);
     expect(resultado.superado).toBe(true);
   });
@@ -165,15 +165,15 @@ entrarEnCombate(miPokemon);`;
     expect(resultado.superado).toBe(false);
   });
 
-  it('una especie fuera de la lista curada es incorrecta (no tendría foto)', () => {
-    const codigo = solucion10.replace('"Eevee"', '"Agumon"');
+  it('un sprite que no es una URL http(s) es incorrecto', () => {
+    const codigo = solucion10.replace('"https://ejemplo.test/dracofuego.png"', '"dracofuego.png"');
     const resultado = ejecutarEjercicio(ejercicio10, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
   });
 
   it('rellenar un hueco de texto con "____" es incorrecto', () => {
-    const codigo = solucion10.replace('"Chispa"', '"____"');
+    const codigo = solucion10.replace('"Dracofuego"', '"____"');
     const resultado = ejecutarEjercicio(ejercicio10, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
@@ -185,8 +185,8 @@ entrarEnCombate(miPokemon);`;
     const cartas = instantaneaCartas(mundo);
     expect(cartas).toHaveLength(1);
     expect(cartas[0]).toMatchObject({
-      mote: 'Chispa',
-      nombre: 'Eevee',
+      nombre: 'Dracofuego',
+      sprite: 'https://ejemplo.test/dracofuego.png',
       vida: 100,
       vidaMaxima: 100,
     });
@@ -194,29 +194,29 @@ entrarEnCombate(miPokemon);`;
   });
 });
 
-// Ejercicio de clase con constructor (11): dos Pokémon fabricados con new
-// desde el mismo molde, de especies distintas.
+// Ejercicio de clase con constructor (11): dos Pokémon inventados fabricados
+// con new desde el mismo molde, con nombres distintos.
 describe('ejecutarEjercicio · clase y constructor (11)', () => {
   const solucion11 = `class Pokemon {
-  constructor(mote, nombre, tipo, ataque) {
-    this.mote = mote;
+  constructor(nombre, tipo, ataque, sprite) {
     this.nombre = nombre;
     this.tipo = tipo;
     this.ataque = ataque;
+    this.sprite = sprite;
   }
 }
-const primero = new Pokemon("Chispa", "Eevee", "Normal", 55);
-const segundo = new Pokemon("Burbuja", "Squirtle", "Agua", 48);
+const primero = new Pokemon("Dracofuego", "Fuego", 70, "https://ejemplo.test/dracofuego.png");
+const segundo = new Pokemon("Burbujin", "Agua", 48, "https://ejemplo.test/burbujin.png");
 entrarEnCombate(primero);
 entrarEnCombate(segundo);`;
 
-  it('se supera fabricando dos Pokémon de especies distintas con la clase', () => {
+  it('se supera fabricando dos Pokémon distintos con la clase', () => {
     const resultado = ejecutarEjercicio(ejercicio11, solucion11);
     expect(resultado.superado).toBe(true);
   });
 
-  it('dos Pokémon de la misma especie no lo superan (el molde da objetos distintos)', () => {
-    const codigo = solucion11.replace('"Burbuja", "Squirtle", "Agua"', '"Chispa 2", "Eevee", "Normal"');
+  it('dos Pokémon con el mismo nombre no lo superan (el molde da objetos distintos)', () => {
+    const codigo = solucion11.replace('"Burbujin"', '"Dracofuego"');
     const resultado = ejecutarEjercicio(ejercicio11, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
@@ -227,12 +227,12 @@ entrarEnCombate(segundo);`;
     expect(resultado.superado).toBe(false);
   });
 
-  it('cada elección deja su entrada en el registro con el mote del alumno', () => {
+  it('cada elección deja su entrada en el registro con el nombre inventado', () => {
     const mundo = ejercicio11.crearMundo({});
     ejecutarEnMundo(mundo, solucion11);
     expect(instantaneaRegistro(mundo)).toEqual([
-      { clave: 'registro.eleccion', params: { nombre: 'Chispa' } },
-      { clave: 'registro.eleccion', params: { nombre: 'Burbuja' } },
+      { clave: 'registro.eleccion', params: { nombre: 'Dracofuego' } },
+      { clave: 'registro.eleccion', params: { nombre: 'Burbujin' } },
     ]);
   });
 });
