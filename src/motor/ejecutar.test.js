@@ -6,6 +6,9 @@ import {
   instantaneaRegistro,
 } from './ejecutar.js';
 import ejercicio07 from '../ejercicios/07-condicional-pocion.js';
+import ejercicio09 from '../ejercicios/09-condicional-curar-atacar.js';
+import ejercicio10 from '../ejercicios/10-condicional-ventaja-tipo.js';
+import ejercicio11 from '../ejercicios/11-condicional-plan-combate.js';
 import ejercicio12 from '../ejercicios/12-bucle-while.js';
 import ejercicio19 from '../ejercicios/19-objeto-pokemon.js';
 import ejercicio20 from '../ejercicios/20-clase-pokemon.js';
@@ -114,6 +117,62 @@ describe('ejecutarEjercicio', () => {
   it('el andamiaje del ejercicio 07 (con hueco sin rellenar) no se da por superado', () => {
     const resultado = ejecutarEjercicio(ejercicio07, ejercicio07.codigoInicial);
     expect(resultado.superado).toBe(false);
+  });
+});
+
+// Ejercicios nuevos de condicionales (09-11): dos ramas, cadena else if y
+// operadores lógicos. En cada uno se valida la solución esperada y la
+// solución mecánica que los casos deben descartar.
+describe('ejecutarEjercicio · condicionales ampliados (09-11)', () => {
+  it('el if/else (09) se supera curando o atacando según la vida', () => {
+    const codigo = 'const { vida } = pokemon;\nif (vida < 40) {\n  usarPocion();\n} else {\n  atacar();\n}';
+    expect(ejecutarEjercicio(ejercicio09, codigo).superado).toBe(true);
+  });
+
+  it('curar siempre (sin else) falla el caso del Bulbasaur en forma', () => {
+    const resultado = ejecutarEjercicio(ejercicio09, 'usarPocion();');
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('la cadena else if (10) se supera con el multiplicador de cada tipo', () => {
+    const codigo = `const { tipo } = pokemonEnemigo;
+let multiplicador;
+if (tipo === "Fuego") {
+  multiplicador = 2;
+} else if (tipo === "Planta") {
+  multiplicador = 0.5;
+} else {
+  multiplicador = 1;
+}
+atacar(multiplicador);`;
+    expect(ejecutarEjercicio(ejercicio10, codigo).superado).toBe(true);
+  });
+
+  it('un multiplicador fijo (sin cadena) falla los casos de otros tipos', () => {
+    const resultado = ejecutarEjercicio(ejercicio10, 'atacar(2);');
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('los operadores lógicos (11) se superan uniendo las comparaciones con &&', () => {
+    const codigo =
+      'const { ataque, vida } = pokemon;\nconst { defensa } = pokemonEnemigo;\nif (ataque > defensa && vida > 0) {\n  golpear();\n}';
+    expect(ejecutarEjercicio(ejercicio11, codigo).superado).toBe(true);
+  });
+
+  it('una sola comparación (ignorar la vida) falla el caso del Pikachu debilitado', () => {
+    const codigo =
+      'const { ataque, vida } = pokemon;\nconst { defensa } = pokemonEnemigo;\nif (ataque > defensa) {\n  golpear();\n}';
+    const resultado = ejecutarEjercicio(ejercicio11, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('unir con || en vez de && falla (basta que se cumpla una)', () => {
+    const codigo =
+      'const { ataque, vida } = pokemon;\nconst { defensa } = pokemonEnemigo;\nif (ataque > defensa || vida > 0) {\n  golpear();\n}';
+    expect(ejecutarEjercicio(ejercicio11, codigo).superado).toBe(false);
   });
 });
 

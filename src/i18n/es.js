@@ -58,6 +58,8 @@ export default {
   registro: {
     pocion: 'Has usado una Poción: {nombre} recupera toda su vida.',
     golpe: '{atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
+    golpeEficaz: '¡Es supereficaz! {atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
+    golpePocoEficaz: 'No es muy eficaz… {atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
     golpeDebilita: '{atacante} golpea a {defensor} y lo debilita.',
     eleccion: '¡{nombre}, yo te elijo!',
   },
@@ -148,6 +150,30 @@ export default {
         'Un Meowth del Team Rocket (`pokemonEnemigo`) te corta el paso. El código ya saca tu `ataque` y su `defensa`; golpéalo solo si tu ataque supera su defensa. Completa la condición.',
       exito: '¡Toma! Has dejado fuera de combate al Meowth del Team Rocket.',
       pista: 'La condición es: ataque > defensa.',
+    },
+    '09-condicional-curar-atacar': {
+      concepto: 'Condicionales: if/else',
+      titulo: 'Curar o atacar',
+      enunciado:
+        'Bulbasaur planta cara a un Meowth de Team Rocket y hay que decidir entre dos caminos: si está malherido (su `vida` es menor que `40`), cúralo con `usarPocion()`; si no, ataca con `atacar()`. Con `if`/`else` tu código elige siempre exactamente una de las dos ramas. Completa la condición y coloca cada acción en su rama.',
+      exito: '¡Buena decisión! Tu código elige la rama correcta en cada combate: cura cuando hace falta y ataca cuando no.',
+      pista: 'La condición es `vida < 40`. En la rama del `if` va `usarPocion();` y en la del `else`, `atacar();`.',
+    },
+    '10-condicional-ventaja-tipo': {
+      concepto: 'Condicionales: cadena else if',
+      titulo: 'Ventaja de tipo',
+      enunciado:
+        'En Pokémon el daño depende del tipo: el Agua de Squirtle es supereficaz contra el Fuego (daño doble), poco eficaz contra la Planta (mitad) y normal contra el resto. Una cadena `if` / `else if` / `else` prueba las condiciones en orden y ejecuta solo la primera que se cumple. El código ya saca el `tipo` del rival y resuelve el caso del Fuego: completa la comparación con `"Planta"` (los textos se comparan con `===`) y los multiplicadores que faltan.',
+      exito: '¡Dominas la tabla de tipos! La cadena elige el multiplicador correcto para cada rival.',
+      pista: 'La rama que falta es `tipo === "Planta"` con multiplicador `0.5`; en el `else` va el `1` de los demás tipos.',
+    },
+    '11-condicional-plan-combate': {
+      concepto: 'Operadores lógicos',
+      titulo: 'Plan de combate',
+      enunciado:
+        'Traza el plan: Pikachu solo debe golpear con `golpear()` si su `ataque` supera la `defensa` del rival y además le queda `vida` (mayor que `0`): un Pokémon debilitado no puede luchar. El operador `&&` (Y) une dos condiciones y solo da verdadero si se cumplen las dos; sus hermanos son `||` (O, basta con una) y `!` (NO, la niega). Completa la condición compuesta.',
+      exito: '¡Plan perfecto! Pikachu solo ataca cuando puede ganar el intercambio: las dos condiciones se cumplen a la vez.',
+      pista: 'Une las dos comparaciones con `&&`: `ataque > defensa && vida > 0`.',
     },
     '12-bucle-while': {
       concepto: 'Bucles',
