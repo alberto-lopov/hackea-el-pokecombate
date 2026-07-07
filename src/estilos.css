@@ -311,6 +311,17 @@ editor-codigo {
     flex-direction: column;
   }
 
+  /* Sin sitio para la columna del entrenador: pasa arriba, sobre la escena,
+     y el divisor lateral deja de tener sentido. */
+  .combate {
+    flex-direction: column;
+  }
+
+  carta-entrenador + .cartas {
+    border-left: 0;
+    padding-left: 0;
+  }
+
   /* La barra lateral pasa a ser una barra horizontal con desplazamiento. */
   .barra-lateral {
     width: 100%;
@@ -385,12 +396,35 @@ editor-codigo {
   opacity: 0.85;
 }
 
+/* La escena de combate: el entrenador (solo en los ejercicios que narran)
+   queda anclado a la izquierda como columna fija y las cartas de los Pokémon
+   viven en su propia zona (.cartas), que envuelve por su cuenta: un equipo de
+   3-4 cartas no arrastra al entrenador al hacer wrap. */
 .combate {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
+}
+
+.combate carta-entrenador {
+  flex-shrink: 0;
+}
+
+.cartas {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
   flex-wrap: wrap;
+}
+
+/* Divisor sutil entre el entrenador y la escena, solo cuando hay entrenador. */
+carta-entrenador + .cartas {
+  border-left: 1px solid #34506b;
+  padding-left: 1.5rem;
 }
 
 .versus {

@@ -304,14 +304,16 @@ export class PantallaEjercicio extends LitElement {
             ${this.conEntrenador
               ? html`<carta-entrenador .eventos=${this.registro}></carta-entrenador>`
               : ''}
-            ${this.cartas.map(
-              (pokemon, posicion) => html`
-                ${posicion > 0 && pokemon.rival && !this.cartas[posicion - 1].rival
-                  ? html`<span class="versus" aria-hidden="true">${t('interfaz.ejercicio.versus')}</span>`
-                  : ''}
-                <carta-pokemon .pokemon=${pokemon} animacion=${this.animacion}></carta-pokemon>
-              `,
-            )}
+            <div class="cartas">
+              ${this.cartas.map(
+                (pokemon, posicion) => html`
+                  ${posicion > 0 && pokemon.rival && !this.cartas[posicion - 1].rival
+                    ? html`<span class="versus" aria-hidden="true">${t('interfaz.ejercicio.versus')}</span>`
+                    : ''}
+                  <carta-pokemon .pokemon=${pokemon} animacion=${this.animacion}></carta-pokemon>
+                `,
+              )}
+            </div>
           </section>
 
           <section class="taller">
