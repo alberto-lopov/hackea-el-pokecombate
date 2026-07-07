@@ -1,5 +1,5 @@
 // Validación del Pokémon que construye el alumno en los ejercicios de objetos
-// (10 y 11). El Pokémon es inventado de arriba abajo: nombre y tipo libres,
+// (19 y 20). El Pokémon es inventado de arriba abajo: nombre y tipo libres,
 // ataque numérico y la foto como URL externa en `sprite`. La carta carga esa
 // URL tal cual (contenido que trae el alumno, como cualquier imagen que abre
 // su navegador) y muestra un sprite propio de "imagen rota" si no responde,

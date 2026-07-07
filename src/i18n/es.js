@@ -149,7 +149,7 @@ export default {
       exito: '¡Toma! Has dejado fuera de combate al Meowth del Team Rocket.',
       pista: 'La condición es: ataque > defensa.',
     },
-    '09-bucle-while': {
+    '12-bucle-while': {
       concepto: 'Bucles',
       titulo: 'Sin tregua',
       enunciado:
@@ -157,7 +157,7 @@ export default {
       exito: '¡Sin tregua! Pikachu ha seguido golpeando hasta tumbar al Meowth.',
       pista: 'La condición es: pokemonEnemigo.vida > 0. El bucle se repite mientras al rival le quede vida, y cada golpe se la baja.',
     },
-    '10-objeto-pokemon': {
+    '19-objeto-pokemon': {
       concepto: 'Objetos',
       titulo: '¡Yo te elijo!',
       enunciado:
@@ -165,7 +165,7 @@ export default {
       exito: '¡Ahí está tu Pokémon, con su carta y su foto! Un objeto guarda juntos todos los datos de una misma cosa.',
       pista: 'Los textos van entre comillas: `nombre: "Dracofuego"`, `sprite: "https://…"` (una dirección que empiece por http). El ataque es un número: `ataque: 70`.',
     },
-    '11-clase-pokemon': {
+    '20-clase-pokemon': {
       concepto: 'Clases y constructores',
       titulo: 'La fábrica de Pokémon',
       enunciado:

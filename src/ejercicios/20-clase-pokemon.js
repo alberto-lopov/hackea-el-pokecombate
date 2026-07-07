@@ -8,10 +8,10 @@ import { esEleccionValida } from './eleccion.js';
 // descarta el copiar y pegar la misma llamada y hace que las dos cartas se
 // diferencien. La acción entrarEnCombate acumula los elegidos en
 // mundo.variables con claves correlativas (elegido1, elegido2…) y narra cada
-// elección en el registro, igual que en el 10. El texto vive en el catálogo
+// elección en el registro, igual que en el 19. El texto vive en el catálogo
 // i18n por id.
 export default {
-  id: '11-clase-pokemon',
+  id: '20-clase-pokemon',
   tema: 'objetos',
   codigoInicial: `// Una clase es el molde con el que se fabrican objetos: el
 // constructor recibe los datos y los guarda en el objeto (this).

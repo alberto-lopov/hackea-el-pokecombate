@@ -79,7 +79,7 @@ Cada fichero `ejercicios/NN-*.js` exporta por defecto un objeto **solo con la me
 
 ```js
 export default {
-  id: '04-condicional-rival',     // único; coincide con el nombre del fichero. Clave de persistencia y de texto i18n.
+  id: '08-condicional-rival',     // único; coincide con el nombre del fichero. Clave de persistencia y de texto i18n.
   tema: 'condicionales',          // tema didáctico; agrupa el ejercicio y se mapea a un saber del currículo (ver indice.js).
   codigoInicial: `…`,             // andamiaje del codebox, en español (ver convenciones abajo).
   paramsMuestra: { … },           // opcional: params para el mundo que se muestra al cargar.
@@ -107,7 +107,7 @@ Cómo se ejecuta (ver `motor/ejecutar.js`): por cada caso se crea un mundo nuevo
 
 **Discriminación con varios casos**: si la tarea es un condicional, añade un caso donde la condición sea falsa y otro donde sea verdadera, con `comprobar` distintos. Así un código sin condición (que actúe siempre) falla uno de los casos. Ejemplo en `07-condicional-pocion.js` y `08-condicional-rival.js`.
 
-**Registro de combate (opcional)**: si el ejercicio tiene acciones que merecen narración (usar una poción, golpear…), `crearMundo` crea un array `registro`, lo devuelve en el mundo y cada acción empuja un evento **`{ clave, params }`** al ejecutarse: la clave apunta al catálogo i18n (sección `registro`) y los params son **primitivos que pone el propio ejercicio** (nombres, daño), nunca prosa. Excepción deliberada: si el dato viene de un objeto construido por el alumno (el mote de su Pokémon en los ejercicios de objetos), la acción lo coerciona a primitivo con `String(...)` antes de empujarlo. La carta del entrenador (`ui/carta-entrenador.js`) resuelve cada clave con `t()` y muestra el log de la última ejecución; así la mecánica y el texto siguen separados (mismo patrón que los errores) y el registro cruza el worker como datos planos. La pantalla la monta **solo en los ejercicios con registro**, a la **izquierda** de la escena (el alumno como personaje: sprite de Red y el log debajo; antes de la primera ejecución, un aviso). Un bucle deja una entrada por iteración, lo que hace visible cuántas veces se repitió. Ejemplos en `07`, `08` y `09`.
+**Registro de combate (opcional)**: si el ejercicio tiene acciones que merecen narración (usar una poción, golpear…), `crearMundo` crea un array `registro`, lo devuelve en el mundo y cada acción empuja un evento **`{ clave, params }`** al ejecutarse: la clave apunta al catálogo i18n (sección `registro`) y los params son **primitivos que pone el propio ejercicio** (nombres, daño), nunca prosa. Excepción deliberada: si el dato viene de un objeto construido por el alumno (el mote de su Pokémon en los ejercicios de objetos), la acción lo coerciona a primitivo con `String(...)` antes de empujarlo. La carta del entrenador (`ui/carta-entrenador.js`) resuelve cada clave con `t()` y muestra el log de la última ejecución; así la mecánica y el texto siguen separados (mismo patrón que los errores) y el registro cruza el worker como datos planos. La pantalla la monta **solo en los ejercicios con registro**, a la **izquierda** de la escena (el alumno como personaje: sprite de Red y el log debajo; antes de la primera ejecución, un aviso). Un bucle deja una entrada por iteración, lo que hace visible cuántas veces se repitió. Ejemplos en `07`, `08` y `12`.
 
 ## Convenciones de andamiaje (importante)
 

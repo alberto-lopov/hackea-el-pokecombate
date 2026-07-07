@@ -6,9 +6,9 @@ import {
   instantaneaRegistro,
 } from './ejecutar.js';
 import ejercicio07 from '../ejercicios/07-condicional-pocion.js';
-import ejercicio09 from '../ejercicios/09-bucle-while.js';
-import ejercicio10 from '../ejercicios/10-objeto-pokemon.js';
-import ejercicio11 from '../ejercicios/11-clase-pokemon.js';
+import ejercicio12 from '../ejercicios/12-bucle-while.js';
+import ejercicio19 from '../ejercicios/19-objeto-pokemon.js';
+import ejercicio20 from '../ejercicios/20-clase-pokemon.js';
 
 // Mundo mínimo con un Pokémon y una acción que lo muta, para probar la
 // ejecución sin depender de un ejercicio concreto.
@@ -117,14 +117,14 @@ describe('ejecutarEjercicio', () => {
   });
 });
 
-// Ejercicio de bucle while (09). No se prueba aquí el bucle infinito: estos
+// Ejercicio de bucle while (12). No se prueba aquí el bucle infinito: estos
 // tests ejecutan el motor de forma síncrona (sin el Web Worker), así que un
 // while(true) colgaría Vitest. La protección por timeout se verifica a mano en
 // el navegador, donde el código corre en el worker.
-describe('ejecutarEjercicio · bucle while (09)', () => {
+describe('ejecutarEjercicio · bucle while (12)', () => {
   it('se supera golpeando con un while hasta tumbar al rival', () => {
     const codigo = 'while (pokemonEnemigo.vida > 0) {\n  golpear();\n}';
-    const resultado = ejecutarEjercicio(ejercicio09, codigo);
+    const resultado = ejecutarEjercicio(ejercicio12, codigo);
     expect(resultado.superado).toBe(true);
   });
 
@@ -132,22 +132,22 @@ describe('ejecutarEjercicio · bucle while (09)', () => {
     // Cinco golpes tumban al Meowth de 100, pero se pasan con el de 60: sin
     // bucle no sirve la misma cantidad para todos los casos.
     const codigo = 'golpear();\ngolpear();\ngolpear();\ngolpear();\ngolpear();';
-    const resultado = ejecutarEjercicio(ejercicio09, codigo);
+    const resultado = ejecutarEjercicio(ejercicio12, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
   });
 
   it('el andamiaje (con hueco sin rellenar) no se da por superado', () => {
-    const resultado = ejecutarEjercicio(ejercicio09, ejercicio09.codigoInicial);
+    const resultado = ejecutarEjercicio(ejercicio12, ejercicio12.codigoInicial);
     expect(resultado.superado).toBe(false);
   });
 });
 
-// Ejercicio de objeto literal (10). El Pokémon lo inventa el alumno (nombre,
+// Ejercicio de objeto literal (19). El Pokémon lo inventa el alumno (nombre,
 // tipo, ataque y la foto como URL en sprite); entrarEnCombate lo registra en
 // mundo.variables (instantaneaCartas solo mira ahí) y narra la elección.
-describe('ejecutarEjercicio · objeto literal (10)', () => {
-  const solucion10 = `const miPokemon = {
+describe('ejecutarEjercicio · objeto literal (19)', () => {
+  const solucion19 = `const miPokemon = {
   nombre: "Dracofuego",
   tipo: "Fuego",
   ataque: 70,
@@ -156,32 +156,32 @@ describe('ejecutarEjercicio · objeto literal (10)', () => {
 entrarEnCombate(miPokemon);`;
 
   it('se supera inventando un objeto válido y metiéndolo en combate', () => {
-    const resultado = ejecutarEjercicio(ejercicio10, solucion10);
+    const resultado = ejecutarEjercicio(ejercicio19, solucion19);
     expect(resultado.superado).toBe(true);
   });
 
   it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
-    const resultado = ejecutarEjercicio(ejercicio10, ejercicio10.codigoInicial);
+    const resultado = ejecutarEjercicio(ejercicio19, ejercicio19.codigoInicial);
     expect(resultado.superado).toBe(false);
   });
 
   it('un sprite que no es una URL http(s) es incorrecto', () => {
-    const codigo = solucion10.replace('"https://ejemplo.test/dracofuego.png"', '"dracofuego.png"');
-    const resultado = ejecutarEjercicio(ejercicio10, codigo);
+    const codigo = solucion19.replace('"https://ejemplo.test/dracofuego.png"', '"dracofuego.png"');
+    const resultado = ejecutarEjercicio(ejercicio19, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
   });
 
   it('rellenar un hueco de texto con "____" es incorrecto', () => {
-    const codigo = solucion10.replace('"Dracofuego"', '"____"');
-    const resultado = ejecutarEjercicio(ejercicio10, codigo);
+    const codigo = solucion19.replace('"Dracofuego"', '"____"');
+    const resultado = ejecutarEjercicio(ejercicio19, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
   });
 
   it('el Pokémon del alumno sale como carta normalizada y serializable', () => {
-    const mundo = ejercicio10.crearMundo({});
-    ejecutarEnMundo(mundo, solucion10);
+    const mundo = ejercicio19.crearMundo({});
+    ejecutarEnMundo(mundo, solucion19);
     const cartas = instantaneaCartas(mundo);
     expect(cartas).toHaveLength(1);
     expect(cartas[0]).toMatchObject({
@@ -194,10 +194,10 @@ entrarEnCombate(miPokemon);`;
   });
 });
 
-// Ejercicio de clase con constructor (11): dos Pokémon inventados fabricados
+// Ejercicio de clase con constructor (20): dos Pokémon inventados fabricados
 // con new desde el mismo molde, con nombres distintos.
-describe('ejecutarEjercicio · clase y constructor (11)', () => {
-  const solucion11 = `class Pokemon {
+describe('ejecutarEjercicio · clase y constructor (20)', () => {
+  const solucion20 = `class Pokemon {
   constructor(nombre, tipo, ataque, sprite) {
     this.nombre = nombre;
     this.tipo = tipo;
@@ -211,25 +211,25 @@ entrarEnCombate(primero);
 entrarEnCombate(segundo);`;
 
   it('se supera fabricando dos Pokémon distintos con la clase', () => {
-    const resultado = ejecutarEjercicio(ejercicio11, solucion11);
+    const resultado = ejecutarEjercicio(ejercicio20, solucion20);
     expect(resultado.superado).toBe(true);
   });
 
   it('dos Pokémon con el mismo nombre no lo superan (el molde da objetos distintos)', () => {
-    const codigo = solucion11.replace('"Burbujin"', '"Dracofuego"');
-    const resultado = ejecutarEjercicio(ejercicio11, codigo);
+    const codigo = solucion20.replace('"Burbujin"', '"Dracofuego"');
+    const resultado = ejecutarEjercicio(ejercicio20, codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
   });
 
   it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
-    const resultado = ejecutarEjercicio(ejercicio11, ejercicio11.codigoInicial);
+    const resultado = ejecutarEjercicio(ejercicio20, ejercicio20.codigoInicial);
     expect(resultado.superado).toBe(false);
   });
 
   it('cada elección deja su entrada en el registro con el nombre inventado', () => {
-    const mundo = ejercicio11.crearMundo({});
-    ejecutarEnMundo(mundo, solucion11);
+    const mundo = ejercicio20.crearMundo({});
+    ejecutarEnMundo(mundo, solucion20);
     expect(instantaneaRegistro(mundo)).toEqual([
       { clave: 'registro.eleccion', params: { nombre: 'Dracofuego' } },
       { clave: 'registro.eleccion', params: { nombre: 'Burbujin' } },
@@ -283,6 +283,7 @@ describe('instantaneaCartas', () => {
     const cartas = instantaneaCartas(mundo);
     expect(cartas.map((c) => c.nombre)).toEqual(['Pikachu', 'Meowth']);
   });
+
 });
 
 describe('instantaneaRegistro', () => {
@@ -305,7 +306,7 @@ describe('instantaneaRegistro', () => {
   });
 
   it('un bucle deja una entrada por iteración (el registro hace visible el bucle)', () => {
-    const mundo = ejercicio09.crearMundo({ vida: 100 });
+    const mundo = ejercicio12.crearMundo({ vida: 100 });
     ejecutarEnMundo(mundo, 'while (pokemonEnemigo.vida > 0) { golpear(); }');
     const registro = instantaneaRegistro(mundo);
     expect(registro).toHaveLength(5);
@@ -316,7 +317,7 @@ describe('instantaneaRegistro', () => {
   });
 
   it('devuelve copias serializables, no las referencias del mundo', () => {
-    const mundo = ejercicio09.crearMundo({ vida: 60 });
+    const mundo = ejercicio12.crearMundo({ vida: 60 });
     ejecutarEnMundo(mundo, 'golpear();');
     const registro = instantaneaRegistro(mundo);
     expect(registro[0]).not.toBe(mundo.registro[0]);
