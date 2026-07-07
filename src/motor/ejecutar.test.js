@@ -284,6 +284,20 @@ describe('instantaneaCartas', () => {
     expect(cartas.map((c) => c.nombre)).toEqual(['Pikachu', 'Meowth']);
   });
 
+  it('una variable que es una lista (el equipo) aporta sus Pokémon como cartas, en orden', () => {
+    const mundo = {
+      variables: {
+        equipo: [
+          { nombre: 'Bulbasaur', ataque: 49 },
+          { nombre: 'Charmander', ataque: 52 },
+          { nombre: 'Squirtle', ataque: 48 },
+        ],
+        umbral: 20,
+      },
+    };
+    const cartas = instantaneaCartas(mundo);
+    expect(cartas.map((c) => c.nombre)).toEqual(['Bulbasaur', 'Charmander', 'Squirtle']);
+  });
 });
 
 describe('instantaneaRegistro', () => {

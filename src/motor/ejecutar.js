@@ -62,11 +62,14 @@ function datosPrimitivos(pokemon) {
 // un Web Worker sin problema, y reasignar el array dispara el repintado
 // reactivo en la vista): cada Pokémon se normaliza (uno a medio hacer, como los
 // que definirá el alumno en POO, se completa con los defaults de crearPokemon)
-// y se reduce a sus datos primitivos. Los aliados se pintan antes que los
-// rivales, de forma explícita, para que el orden no dependa de cómo crearMundo
-// haya insertado las variables.
+// y se reduce a sus datos primitivos. Una variable que sea una lista (el equipo
+// de los ejercicios de estructuras de datos) aporta como cartas los Pokémon que
+// contiene, en su orden. Los aliados se pintan antes que los rivales, de forma
+// explícita, para que el orden no dependa de cómo crearMundo haya insertado las
+// variables.
 export function instantaneaCartas(mundo) {
   return Object.values(mundo.variables)
+    .flatMap((valor) => (Array.isArray(valor) ? valor : [valor]))
     .filter(esPokemon)
     .map((pokemon) => datosPrimitivos(normalizarPokemon(pokemon)))
     .sort((a, b) => Number(a.rival) - Number(b.rival));
