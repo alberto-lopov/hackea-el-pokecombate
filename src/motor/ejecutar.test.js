@@ -10,6 +10,8 @@ import ejercicio09 from '../ejercicios/09-condicional-curar-atacar.js';
 import ejercicio10 from '../ejercicios/10-condicional-ventaja-tipo.js';
 import ejercicio11 from '../ejercicios/11-condicional-plan-combate.js';
 import ejercicio12 from '../ejercicios/12-bucle-while.js';
+import ejercicio13 from '../ejercicios/13-bucle-for-doble-patada.js';
+import ejercicio14 from '../ejercicios/14-bucle-for-golpes-furia.js';
 import ejercicio19 from '../ejercicios/19-objeto-pokemon.js';
 import ejercicio20 from '../ejercicios/20-clase-pokemon.js';
 
@@ -199,6 +201,32 @@ describe('ejecutarEjercicio · bucle while (12)', () => {
   it('el andamiaje (con hueco sin rellenar) no se da por superado', () => {
     const resultado = ejecutarEjercicio(ejercicio12, ejercicio12.codigoInicial);
     expect(resultado.superado).toBe(false);
+  });
+});
+
+// Ejercicios de for (13-14): número fijo de vueltas y límite que viene de un
+// dato (veces), que es lo que descarta escribir los golpes a mano.
+describe('ejecutarEjercicio · bucle for (13-14)', () => {
+  it('la Doble Patada (13) se supera con un for de dos vueltas', () => {
+    const codigo = 'for (let patada = 1; patada <= 2; patada = patada + 1) {\n  patear();\n}';
+    expect(ejecutarEjercicio(ejercicio13, codigo).superado).toBe(true);
+  });
+
+  it('pasarse de patadas deja la vida fuera del valor esperado y falla', () => {
+    const codigo = 'for (let patada = 1; patada <= 3; patada = patada + 1) {\n  patear();\n}';
+    expect(ejecutarEjercicio(ejercicio13, codigo).superado).toBe(false);
+  });
+
+  it('Golpes Furia (14) se supera comparando el contador con veces', () => {
+    const codigo =
+      'const { veces } = movimiento;\nfor (let golpe = 1; golpe <= veces; golpe = golpe + 1) {\n  golpear();\n}';
+    expect(ejecutarEjercicio(ejercicio14, codigo).superado).toBe(true);
+  });
+
+  it('una tanda fija de golpes falla el caso con otro número de veces', () => {
+    const resultado = ejecutarEjercicio(ejercicio14, 'golpear();\ngolpear();');
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
   });
 });
 

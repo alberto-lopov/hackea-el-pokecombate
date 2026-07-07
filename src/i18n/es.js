@@ -61,6 +61,8 @@ export default {
     golpeEficaz: '¡Es supereficaz! {atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
     golpePocoEficaz: 'No es muy eficaz… {atacante} golpea a {defensor} y le quita {dano} puntos de vida.',
     golpeDebilita: '{atacante} golpea a {defensor} y lo debilita.',
+    patada: '{atacante} patea a {defensor} y le quita {dano} puntos de vida.',
+    zarpazo: '{atacante} araña a {defensor} y le quita {dano} puntos de vida.',
     eleccion: '¡{nombre}, yo te elijo!',
   },
   errores: {
@@ -182,6 +184,22 @@ export default {
         'El Meowth del Team Rocket (`pokemonEnemigo`) aguanta varios golpes. Pikachu debe golpear con `golpear()` una y otra vez hasta tumbarlo. Completa la condición del `while`: que el bucle se repita mientras la vida del rival sea mayor que `0`.',
       exito: '¡Sin tregua! Pikachu ha seguido golpeando hasta tumbar al Meowth.',
       pista: 'La condición es: pokemonEnemigo.vida > 0. El bucle se repite mientras al rival le quede vida, y cada golpe se la baja.',
+    },
+    '13-bucle-for-doble-patada': {
+      concepto: 'Bucle for',
+      titulo: 'Doble Patada',
+      enunciado:
+        'Hitmonlee usa Doble Patada: dos patadas, ni una más. Cuando sabes de antemano cuántas veces repetir algo, el bucle `for` es tu movimiento: un contador que empieza en `1`, una condición que decide si toca otra vuelta y un paso que lo hace crecer. Completa el límite de la condición para que `patear()` se ejecute exactamente `2` veces.',
+      exito: '¡Doble impacto! El for ha repetido la patada exactamente dos veces.',
+      pista: 'El contador empieza en 1 y debe seguir mientras `patada <= 2`: el límite es `2`.',
+    },
+    '14-bucle-for-golpes-furia': {
+      concepto: 'Bucle for con límite variable',
+      titulo: 'Golpes Furia',
+      enunciado:
+        'Golpes Furia golpea entre 2 y 5 veces, y cada uso fija cuántas. El código ya saca `veces` del movimiento; completa la condición del `for` para que `golpear()` se repita exactamente esas veces. Ojo: escribir los golpes a mano no sirve, porque el número cambia en cada combate.',
+      exito: '¡Ataque frenético! El for ha dado justo los golpes que pedía el movimiento, valgan 2 o 5.',
+      pista: 'La condición compara el contador con el dato: `golpe <= veces`.',
     },
     '19-objeto-pokemon': {
       concepto: 'Objetos',
