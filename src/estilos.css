@@ -112,6 +112,20 @@ pantalla-ejercicio {
   align-content: start;
 }
 
+/* Los paneles del centro (combate, taller…) no dictan el ancho del layout: sin
+   esto, una línea larga en el codebox (p. ej. la URL de un sprite) fija el
+   ancho mínimo del panel (min-width: auto de los ítems de grid) y desborda la
+   pantalla. Acotado el ancho, la línea larga se queda dentro del editor con su
+   scroll horizontal (.cm-scroller ya tiene overflow: auto). */
+.ejercicio-centro > * {
+  min-width: 0;
+}
+
+editor-codigo {
+  display: block;
+  min-width: 0;
+}
+
 /* Va primero en el DOM (orden de lectura y de foco: el alumno y el lector de
    pantalla reciben antes el título y el enunciado), pero se coloca a la derecha
    con order. En pantallas estrechas el media query la lleva arriba. */
