@@ -19,7 +19,7 @@ describe('ejerciciosAgrupados', () => {
 
   it('omite los temas que aún no tienen ejercicios', () => {
     const grupos = ejerciciosAgrupados();
-    expect(grupos.some((g) => g.tema.tema === 'estructuras-datos')).toBe(false);
+    expect(grupos.some((g) => g.tema.tema === 'funciones')).toBe(false);
   });
 
   it('conserva el índice global de cada ejercicio, en orden, para la navegación', () => {

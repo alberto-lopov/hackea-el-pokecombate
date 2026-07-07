@@ -63,6 +63,9 @@ export default {
     golpeDebilita: '{atacante} golpea a {defensor} y lo debilita.',
     patada: '{atacante} patea a {defensor} y le quita {dano} puntos de vida.',
     zarpazo: '{atacante} araña a {defensor} y le quita {dano} puntos de vida.',
+    recuento: 'Pokémon debilitados en el equipo: {cantidad}.',
+    curacion: '{nombre} recupera toda su vida.',
+    presentacion: '¡Adelante, {ficha}!',
     eleccion: '¡{nombre}, yo te elijo!',
   },
   errores: {
@@ -200,6 +203,38 @@ export default {
         'Golpes Furia golpea entre 2 y 5 veces, y cada uso fija cuántas. El código ya saca `veces` del movimiento; completa la condición del `for` para que `golpear()` se repita exactamente esas veces. Ojo: escribir los golpes a mano no sirve, porque el número cambia en cada combate.',
       exito: '¡Ataque frenético! El for ha dado justo los golpes que pedía el movimiento, valgan 2 o 5.',
       pista: 'La condición compara el contador con el dato: `golpe <= veces`.',
+    },
+    '15-equipo-recuento': {
+      concepto: 'Listas: recorrido con bucle',
+      titulo: 'Recuento tras la batalla',
+      enunciado:
+        'Tu `equipo` es una lista: una colección ordenada de Pokémon donde `equipo[0]` es el primero y `equipo.length` dice cuántos hay. Tras la batalla, recórrela con un `for` y cuenta cuántos miembros están debilitados (su `vida` es igual a `0`; la igualdad se comprueba con `===`); el código ya comunica el total con `informar(...)`. Completa la condición y la suma del contador.',
+      exito: '¡Recuento correcto! Has recorrido la lista entera y contado solo los que cumplen la condición.',
+      pista: 'La condición es `equipo[i].vida === 0` y el contador crece con `debilitados + 1`.',
+    },
+    '16-equipo-mas-fuerte': {
+      concepto: 'Listas: búsqueda del máximo',
+      titulo: 'El más fuerte del equipo',
+      enunciado:
+        'Elige al Pokémon de más `ataque` del `equipo` para abrir el siguiente combate. El truco clásico: guarda un candidato (empieza siendo el primero, `equipo[0]`) y recorre el resto de la lista; cada vez que uno lo supere, el relevo: pasa a ser el nuevo candidato. Completa la comparación y el relevo; `elegir(...)` ya manda al ganador al combate.',
+      exito: '¡Buen ojo! Has recorrido la lista y el candidato final es el de más ataque, esté donde esté.',
+      pista: 'Compara `equipo[i].ataque > masFuerte.ataque` y, si se cumple, el relevo es `masFuerte = equipo[i]`.',
+    },
+    '17-equipo-centro-pokemon': {
+      concepto: 'Listas: método forEach',
+      titulo: 'El Centro Pokémon',
+      enunciado:
+        'Las listas traen sus propios recorridos: `forEach` ejecuta una función una vez por cada miembro, sin contador ni condición que escribir. La función flecha `(miembro) => { … }` recibe en `miembro` cada Pokémon del `equipo`, uno por vuelta. Rellena el cuerpo para curar a cada uno con `curar(miembro)`: la enfermera del Centro Pokémon hace el resto.',
+      exito: '¡Equipo al completo y como nuevo! forEach ha pasado por todos los miembros, fueran los que fueran.',
+      pista: 'En el cuerpo va `curar(miembro);`: forEach ya se encarga de repetirlo para cada Pokémon.',
+    },
+    '18-equipo-fichas': {
+      concepto: 'Listas: método map',
+      titulo: 'La ficha del equipo',
+      enunciado:
+        'Toca presentar al equipo. `map` recorre la lista y fabrica una lista nueva del mismo tamaño: para cada miembro guarda lo que devuelva la función flecha. Construye la ficha de cada Pokémon uniendo textos, como en «El apodo»: su `nombre`, un espacio y su `tipo` entre paréntesis, por ejemplo `"Pikachu (Eléctrico)"`. `presentar(...)` anunciará la lista resultante.',
+      exito: '¡Presentación estelar! map ha convertido la lista de Pokémon en una lista de fichas, una por miembro.',
+      pista: 'Devuelve `miembro.nombre + " (" + miembro.tipo + ")"`: el espacio y los paréntesis de la ficha son texto entre comillas.',
     },
     '19-objeto-pokemon': {
       concepto: 'Objetos',

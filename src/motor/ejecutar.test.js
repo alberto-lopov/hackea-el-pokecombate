@@ -12,6 +12,10 @@ import ejercicio11 from '../ejercicios/11-condicional-plan-combate.js';
 import ejercicio12 from '../ejercicios/12-bucle-while.js';
 import ejercicio13 from '../ejercicios/13-bucle-for-doble-patada.js';
 import ejercicio14 from '../ejercicios/14-bucle-for-golpes-furia.js';
+import ejercicio15 from '../ejercicios/15-equipo-recuento.js';
+import ejercicio16 from '../ejercicios/16-equipo-mas-fuerte.js';
+import ejercicio17 from '../ejercicios/17-equipo-centro-pokemon.js';
+import ejercicio18 from '../ejercicios/18-equipo-fichas.js';
 import ejercicio19 from '../ejercicios/19-objeto-pokemon.js';
 import ejercicio20 from '../ejercicios/20-clase-pokemon.js';
 
@@ -227,6 +231,75 @@ describe('ejecutarEjercicio · bucle for (13-14)', () => {
     const resultado = ejecutarEjercicio(ejercicio14, 'golpear();\ngolpear();');
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('incorrecto');
+  });
+});
+
+// Ejercicios del equipo Pokémon (15-18): la lista se recorre con bucle (15 y
+// 16) y con los métodos de iteración forEach y map (17 y 18). Los casos con
+// equipos de tamaño o composición distinta descartan las soluciones escritas
+// a mano posición a posición.
+describe('ejecutarEjercicio · equipo como lista (15-18)', () => {
+  it('el recuento de debilitados (15) se supera recorriendo con for', () => {
+    const codigo = `let debilitados = 0;
+for (let i = 0; i < equipo.length; i = i + 1) {
+  if (equipo[i].vida === 0) {
+    debilitados = debilitados + 1;
+  }
+}
+informar(debilitados);`;
+    expect(ejecutarEjercicio(ejercicio15, codigo).superado).toBe(true);
+  });
+
+  it('informar un número fijo falla el caso con otras bajas', () => {
+    const resultado = ejecutarEjercicio(ejercicio15, 'informar(1);');
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('la búsqueda del máximo (16) elige al de más ataque esté donde esté', () => {
+    const codigo = `let masFuerte = equipo[0];
+for (let i = 1; i < equipo.length; i = i + 1) {
+  if (equipo[i].ataque > masFuerte.ataque) {
+    masFuerte = equipo[i];
+  }
+}
+elegir(masFuerte);`;
+    expect(ejecutarEjercicio(ejercicio16, codigo).superado).toBe(true);
+  });
+
+  it('elegir una posición a dedo falla el caso con el máximo en otra posición', () => {
+    const resultado = ejecutarEjercicio(ejercicio16, 'elegir(equipo[2]);');
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('el Centro Pokémon (17) cura a todo el equipo con forEach', () => {
+    const codigo = 'equipo.forEach((miembro) => {\n  curar(miembro);\n});';
+    expect(ejecutarEjercicio(ejercicio17, codigo).superado).toBe(true);
+  });
+
+  it('curar posición a posición falla con un equipo de otro tamaño', () => {
+    const codigo = 'curar(equipo[0]);\ncurar(equipo[1]);\ncurar(equipo[2]);';
+    const resultado = ejecutarEjercicio(ejercicio17, codigo);
+    expect(resultado.superado).toBe(false);
+  });
+
+  it('la ficha del equipo (18) fabrica la lista nueva con map', () => {
+    const codigo =
+      'const fichas = equipo.map((miembro) => {\n  return miembro.nombre + " (" + miembro.tipo + ")";\n});\npresentar(fichas);';
+    expect(ejecutarEjercicio(ejercicio18, codigo).superado).toBe(true);
+  });
+
+  it('map narra cada ficha en el registro de combate', () => {
+    const mundo = ejercicio18.crearMundo(ejercicio18.paramsMuestra);
+    ejecutarEnMundo(
+      mundo,
+      'presentar(equipo.map((miembro) => miembro.nombre + " (" + miembro.tipo + ")"));',
+    );
+    expect(instantaneaRegistro(mundo)[0]).toEqual({
+      clave: 'registro.presentacion',
+      params: { ficha: 'Bulbasaur (Planta)' },
+    });
   });
 });
 
