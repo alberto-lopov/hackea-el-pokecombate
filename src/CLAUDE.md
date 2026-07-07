@@ -120,7 +120,7 @@ El codebox arranca con `codigoInicial`: código guiado donde el alumno solo comp
   const { ataque } = pokemon;   // el alumno ve de dónde sale el dato
   ```
   en lugar de devolver `variables: { pokemon, ataque: pokemon.ataque }` (la variable aparecería de la nada). Esta decisión es deliberada: el andamiaje debe ser honesto sobre el origen de cada valor.
-- **Enemigos (Team Rocket)**: la variable del rival se llama `pokemonEnemigo`, y se crea con `crearPokemon(nombre, { …, rival: true })`. El flag `rival` lo usa `carta-pokemon` para pintarlo distinto (borde rojizo y etiqueta "Team Rocket"). Cuando hay dos o más cartas, la escena muestra un separador "VS".
+- **Enemigos (Team Rocket)**: la variable del rival se llama `pokemonEnemigo`, y se crea con `crearPokemon(nombre, { …, rival: true })`. El flag `rival` lo usa `carta-pokemon` para pintarlo distinto (borde rojizo y etiqueta "Team Rocket"). Cuando la escena tiene aliados y rivales, un separador "VS" divide los dos bandos (los aliados van siempre delante); una escena solo de aliados, como el equipo, no lleva separador.
 - **Progresión**: el ejercicio 01 no muestra ninguna sintaxis de propiedad (variable pura: declarar y asignar un literal). A partir del 02 ya se usa desestructuración prerrellenada para leer datos del Pokémon.
 
 ## Añadir un ejercicio nuevo

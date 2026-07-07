@@ -306,7 +306,7 @@ export class PantallaEjercicio extends LitElement {
               : ''}
             ${this.cartas.map(
               (pokemon, posicion) => html`
-                ${posicion > 0
+                ${posicion > 0 && pokemon.rival && !this.cartas[posicion - 1].rival
                   ? html`<span class="versus" aria-hidden="true">${t('interfaz.ejercicio.versus')}</span>`
                   : ''}
                 <carta-pokemon .pokemon=${pokemon} animacion=${this.animacion}></carta-pokemon>
