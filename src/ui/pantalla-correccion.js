@@ -154,7 +154,13 @@ export class PantallaCorreccion extends LitElement {
               })}`
             : ''}
         </p>
-        <p class="entrega-resumen ${conFallos ? 'con-fallos' : ''}">
+        <p
+          class="entrega-resumen ${conFallos
+            ? 'con-fallos'
+            : entrega.items.length === 0
+              ? 'sin-soluciones'
+              : ''}"
+        >
           ${t('interfaz.correccion.resumen', {
             validos: entrega.validos,
             total: entrega.items.length,

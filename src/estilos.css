@@ -392,6 +392,12 @@ editor-codigo {
   color: var(--color-fallo);
 }
 
+/* Entrega sin ninguna solución que verificar: ni acierto ni fallo, neutro. */
+.entrega-resumen.sin-soluciones {
+  color: var(--color-texto);
+  opacity: 0.7;
+}
+
 .entrega-error {
   margin: 0.5rem 0 0;
   color: var(--color-fallo);
