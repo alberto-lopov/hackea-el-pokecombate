@@ -128,7 +128,18 @@ export class PantallaCorreccion extends LitElement {
       `;
     }
 
-    const conFallos = entrega.validos < entrega.items.length;
+    // Dos señales independientes de fraude. Una, que una solución presente no
+    // verifique (casos que no pasa). Otra, que el fichero declare más superados
+    // de los que trae soluciones: como la exportación honesta cumple el
+    // invariante solución ⟺ superado, un `superados` mayor que las soluciones
+    // presentes (las de ejercicios de hoy más las de retirados, que no podemos
+    // re-ejecutar pero sí contar) solo se explica editando el recuento a mano.
+    // Se cuentan las presentes, no las que verifican, para no confundir el
+    // recuento inflado con una solución que falla (esa ya la marca lo anterior).
+    const solucionesPresentes = entrega.items.length + entrega.desconocidos;
+    const recuentoInflado =
+      typeof entrega.superados === 'number' && entrega.superados > solucionesPresentes;
+    const conFallos = entrega.validos < entrega.items.length || recuentoInflado;
     return html`
       <article class="entrega">
         <h2 class="entrega-titulo">${entrega.nombre}</h2>
@@ -155,6 +166,14 @@ export class PantallaCorreccion extends LitElement {
             ? html`· ${t('interfaz.correccion.desconocidos', { n: entrega.desconocidos })}`
             : ''}
         </p>
+        ${recuentoInflado
+          ? html`<p class="entrega-error">
+              ${t('interfaz.correccion.recuentoInflado', {
+                superados: entrega.superados,
+                presentes: solucionesPresentes,
+              })}
+            </p>`
+          : ''}
         ${entrega.items.length > 0
           ? html`<ul class="lista-correccion">
               ${entrega.items.map((item) => this.renderItem(item))}

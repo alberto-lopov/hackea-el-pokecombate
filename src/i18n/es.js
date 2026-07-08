@@ -34,6 +34,8 @@ export default {
       fecha: 'Exportado el {fecha}',
       declarado: 'declara {superados} de {total} superados',
       resumen: '{validos} de {total} soluciones verificadas',
+      recuentoInflado:
+        '⚠ Declara {superados} superados pero el fichero solo trae {presentes} soluciones: recuento editado a mano.',
       noEntregados: '{n} sin entregar',
       desconocidos: '{n} de ejercicios que ya no existen',
       estadoValido: 'Verificada',
