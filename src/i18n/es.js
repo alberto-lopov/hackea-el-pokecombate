@@ -18,8 +18,27 @@ export default {
       contador: '{superados} de {total} {plural}',
       reiniciar: 'Reiniciar mi progreso',
       exportar: 'Exportar resultados',
+      corregir: 'Modo profesor: corregir entregas',
       confirmReinicio:
         '¿Seguro que quieres reiniciar tu progreso? Se borrarán los ejercicios superados y el código que hayas guardado.',
+    },
+    correccion: {
+      titulo: 'Corrección de entregas',
+      volver: '← Volver',
+      intro:
+        'Carga uno o varios ficheros de resultados (JSON) exportados por el alumnado. Cada solución se vuelve a ejecutar aquí contra los casos de su ejercicio, así que el veredicto no depende de lo que declare el fichero.',
+      cargar: 'Cargar ficheros de resultados…',
+      procesando: 'Verificando soluciones…',
+      sinEntregas: 'Aún no has cargado ninguna entrega.',
+      ficheroInvalido: 'No se ha podido leer este fichero como resultados válidos.',
+      fecha: 'Exportado el {fecha}',
+      declarado: 'declara {superados} de {total} superados',
+      resumen: '{validos} de {total} soluciones verificadas',
+      noEntregados: '{n} sin entregar',
+      desconocidos: '{n} de ejercicios que ya no existen',
+      estadoValido: 'Verificada',
+      estadoInvalido: 'No supera los casos',
+      verCodigo: 'Ver código',
     },
     barra: {
       aria: 'Ejercicios',

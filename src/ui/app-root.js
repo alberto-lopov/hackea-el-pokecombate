@@ -3,11 +3,13 @@ import { ejercicios } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
 import './pantalla-lista.js';
 import './pantalla-ejercicio.js';
+import './pantalla-correccion.js';
 import './barra-lateral.js';
 
 // Shell de la aplicación y única fuente de verdad de la navegación: qué pantalla
-// se ve (`lista` o `ejercicio`) y qué ejercicio está activo. Las pantallas son
-// componentes controlados: reciben el índice y emiten eventos para cambiarlo.
+// se ve (`lista`, `ejercicio` o `correccion`) y qué ejercicio está activo. Las
+// pantallas son componentes controlados: reciben el índice y emiten eventos
+// para cambiarlo.
 export class AppRoot extends LitElement {
   static properties = {
     pantalla: { state: true },
@@ -39,12 +41,23 @@ export class AppRoot extends LitElement {
     progreso.olvidarUltimo();
   }
 
+  abrirCorreccion() {
+    this.pantalla = 'correccion';
+  }
+
   render() {
     if (this.pantalla === 'lista') {
       return html`
         <pantalla-lista
           @seleccionar=${(evento) => this.abrirEjercicio(evento.detail.indice)}
+          @ir-a-correccion=${this.abrirCorreccion}
         ></pantalla-lista>
+      `;
+    }
+
+    if (this.pantalla === 'correccion') {
+      return html`
+        <pantalla-correccion @ir-a-lista=${this.irALista}></pantalla-correccion>
       `;
     }
 

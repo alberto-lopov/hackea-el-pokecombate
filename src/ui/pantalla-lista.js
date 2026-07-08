@@ -55,6 +55,10 @@ export class PantallaLista extends LitElement {
     progreso.reiniciar();
   }
 
+  corregir() {
+    this.dispatchEvent(new CustomEvent('ir-a-correccion', { bubbles: true }));
+  }
+
   // Vuelca el progreso a un JSON entregable (sin backend). No lleva nombre de
   // alumno (la identidad la pone Moodle al entregar) ni marca de integridad: la
   // robustez la da el visor de corrección, que re-ejecuta cada solución contra
@@ -137,6 +141,9 @@ export class PantallaLista extends LitElement {
           </button>
           <button type="button" class="boton-reiniciar" @click=${this.reiniciar}>
             <span aria-hidden="true">⚠️</span> ${t('interfaz.lista.reiniciar')}
+          </button>
+          <button type="button" class="boton-modo-profesor" @click=${this.corregir}>
+            ${t('interfaz.lista.corregir')}
           </button>
         </footer>
       </main>
