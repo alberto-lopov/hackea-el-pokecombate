@@ -150,9 +150,16 @@ export class CartaPokemon extends LitElement {
     if (!pokemon) return html``;
 
     const porcentajeVida = porcentaje(pokemon.vida, pokemon.vidaMaxima);
+    // Estado derivado: un Pokémon con la vida a 0 (o menos) está debilitado,
+    // fuera de combate. Se pinta atenuado y en gris (ver estilos.css), y se
+    // anuncia con una etiqueta de texto visible: el estado no depende solo del
+    // color (medida DUA), y el lector de pantalla la lee sin más.
+    const debilitado = pokemon.vida <= 0;
 
     return html`
-      <article class="carta ${pokemon.rival ? 'carta-rival' : ''} ${this.animacion}">
+      <article
+        class="carta ${pokemon.rival ? 'carta-rival' : ''} ${debilitado ? 'carta-debilitada' : ''} ${this.animacion}"
+      >
         <header class="carta-cabecera">
           <span class="carta-titular">
             <span class="carta-nombre">${pokemon.mote ?? pokemon.nombre}</span>
@@ -161,6 +168,9 @@ export class CartaPokemon extends LitElement {
           <span class="carta-tipo" data-tipo=${slugTipo(pokemon.tipo)}>${pokemon.tipo}</span>
         </header>
         ${pokemon.rival ? html`<p class="carta-equipo">${t('interfaz.carta.equipo')}</p>` : ''}
+        ${debilitado
+          ? html`<p class="carta-estado">${t('interfaz.carta.debilitado')}</p>`
+          : ''}
 
         <div class="carta-imagen">
           ${this.spriteRoto

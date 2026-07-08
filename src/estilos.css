@@ -642,6 +642,28 @@ carta-entrenador + .cartas {
   color: var(--color-fallo);
 }
 
+/* Pokémon debilitado (vida a 0): fuera de combate. El sprite se apaga en gris y
+   aparece la etiqueta "Debilitado". El estado se comunica con texto, no solo
+   con el gris (medida DUA de no depender del color). Vale para aliados y
+   rivales: es el mismo componente de carta. */
+.carta-debilitada .carta-imagen img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.carta-estado {
+  margin: -0.25rem 0 0.5rem;
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-texto);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+}
+
 .carta-cabecera {
   display: flex;
   align-items: baseline;
