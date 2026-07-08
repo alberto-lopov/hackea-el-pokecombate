@@ -88,6 +88,18 @@ export function solucionGuardada(idEjercicio) {
   return almacen.soluciones[idEjercicio];
 }
 
+// Soluciones ganadoras de los ejercicios existentes, por id, para exportar el
+// progreso al profesor. Filtra a los ids dados por la misma razón que
+// contarSuperados: el almacén puede arrastrar soluciones de ejercicios
+// retirados en versiones anteriores, y no deben colarse en la exportación.
+export function solucionesGuardadas(idsExistentes) {
+  const soluciones = {};
+  for (const id of idsExistentes) {
+    if (almacen.soluciones[id] !== undefined) soluciones[id] = almacen.soluciones[id];
+  }
+  return soluciones;
+}
+
 // Cuenta los superados de entre los ids dados (los ejercicios que existen
 // ahora): el almacén puede arrastrar marcas de ejercicios retirados en
 // versiones anteriores, y no deben inflar el contador ("10 de 9 superados").

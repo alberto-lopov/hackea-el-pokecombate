@@ -55,6 +55,29 @@ export class PantallaLista extends LitElement {
     progreso.reiniciar();
   }
 
+  // Vuelca el progreso a un JSON entregable (sin backend). No lleva nombre de
+  // alumno (la identidad la pone Moodle al entregar) ni marca de integridad: la
+  // robustez la da el visor de corrección, que re-ejecuta cada solución contra
+  // los casos del ejercicio (falsear `superado` a mano es inútil). Invariante:
+  // hay solución guardada si y solo si el ejercicio está superado.
+  exportar() {
+    const datos = {
+      fecha: new Date().toISOString(),
+      superados: progreso.contarSuperados(idsEjercicios),
+      total: ejercicios.length,
+      soluciones: progreso.solucionesGuardadas(idsEjercicios),
+    };
+    const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = `resultados-${datos.fecha.slice(0, 10)}.json`;
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+    URL.revokeObjectURL(url);
+  }
+
   render() {
     const grupos = ejerciciosAgrupados();
     const plural = t(this.superados === 1 ? 'interfaz.superadoSingular' : 'interfaz.superadoPlural');
@@ -109,6 +132,9 @@ export class PantallaLista extends LitElement {
         )}
 
         <footer class="pie-lista">
+          <button type="button" class="boton-exportar" @click=${this.exportar}>
+            <span aria-hidden="true">⬇️</span> ${t('interfaz.lista.exportar')}
+          </button>
           <button type="button" class="boton-reiniciar" @click=${this.reiniciar}>
             <span aria-hidden="true">⚠️</span> ${t('interfaz.lista.reiniciar')}
           </button>

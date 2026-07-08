@@ -17,6 +17,7 @@ export default {
       titulo: 'Hackea el combate',
       contador: '{superados} de {total} {plural}',
       reiniciar: 'Reiniciar mi progreso',
+      exportar: 'Exportar resultados',
       confirmReinicio:
         '¿Seguro que quieres reiniciar tu progreso? Se borrarán los ejercicios superados y el código que hayas guardado.',
     },
