@@ -147,7 +147,7 @@ export class PantallaCorreccion extends LitElement {
           ${typeof entrega.fecha === 'string'
             ? t('interfaz.correccion.fecha', { fecha: entrega.fecha.slice(0, 10) })
             : ''}
-          ${typeof entrega.superados === 'number'
+          ${typeof entrega.superados === 'number' && typeof entrega.total === 'number'
             ? html`· ${t('interfaz.correccion.declarado', {
                 superados: entrega.superados,
                 total: entrega.total,
