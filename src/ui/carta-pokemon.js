@@ -26,6 +26,20 @@ const STATS_SIMPLES = [
 // Stats que pueden destellar al cambiar: la vida más los simples.
 const STATS_DESTELLABLES = ['vida', ...STATS_SIMPLES.map((stat) => stat.clave)];
 
+// Normaliza el tipo a un identificador sin acentos ni mayúsculas para el
+// atributo data-tipo, con el que estilos.css pinta el tag con el color canónico
+// del tipo (Fuego rojizo, Agua azul…). Un tipo inventado por el alumno en los
+// ejercicios de objetos que no tenga color asignado cae al neutro de reserva
+// del tag (ninguna regla data-tipo casa con su slug).
+function slugTipo(tipo) {
+  if (typeof tipo !== 'string') return '';
+  return tipo
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 // Color de la barra de vida según la vida restante: verde por defecto, amarillo
 // por debajo del 50 % y rojo por debajo del 25 %.
 function claseVida(porcentajeVida) {
@@ -144,7 +158,7 @@ export class CartaPokemon extends LitElement {
             <span class="carta-nombre">${pokemon.mote ?? pokemon.nombre}</span>
             ${pokemon.mote ? html`<span class="carta-especie">${pokemon.nombre}</span>` : ''}
           </span>
-          <span class="carta-tipo">${pokemon.tipo}</span>
+          <span class="carta-tipo" data-tipo=${slugTipo(pokemon.tipo)}>${pokemon.tipo}</span>
         </header>
         ${pokemon.rival ? html`<p class="carta-equipo">${t('interfaz.carta.equipo')}</p>` : ''}
 

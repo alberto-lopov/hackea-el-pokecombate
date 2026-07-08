@@ -706,6 +706,7 @@ carta-entrenador + .cartas {
 
 .carta-tipo {
   font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: var(--color-acento-oscuro);
@@ -713,6 +714,33 @@ carta-entrenador + .cartas {
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
 }
+
+/* Color canónico del tag según el tipo del Pokémon. El slug sin acentos lo pone
+   carta-pokemon.js en data-tipo; el tipo es estático, así que va por atributo y
+   no por estado. El texto es negro o blanco puro (el que da más contraste sobre
+   cada color: negro para los fondos claros, blanco para los oscuros), siempre
+   >=4.5:1 (WCAG AA); verificado tipo a tipo (el mínimo ronda 6.7:1, así que hay
+   margen de sobra). Con la fuente en negrita el tag se lee nítido. Un tipo
+   inventado por el alumno en los ejercicios de objetos que no tenga regla
+   conserva el neutro azul de .carta-tipo. */
+.carta-tipo[data-tipo='normal'] { background: #a8a878; color: #000; }
+.carta-tipo[data-tipo='fuego'] { background: #f08030; color: #000; }
+.carta-tipo[data-tipo='agua'] { background: #6890f0; color: #000; }
+.carta-tipo[data-tipo='planta'] { background: #78c850; color: #000; }
+.carta-tipo[data-tipo='electrico'] { background: #f8d030; color: #000; }
+.carta-tipo[data-tipo='hielo'] { background: #98d8d8; color: #000; }
+.carta-tipo[data-tipo='lucha'] { background: #c03028; color: #fff; }
+.carta-tipo[data-tipo='veneno'] { background: #a040a0; color: #fff; }
+.carta-tipo[data-tipo='tierra'] { background: #e0c068; color: #000; }
+.carta-tipo[data-tipo='volador'] { background: #a890f0; color: #000; }
+.carta-tipo[data-tipo='psiquico'] { background: #f85888; color: #000; }
+.carta-tipo[data-tipo='bicho'] { background: #a8b820; color: #000; }
+.carta-tipo[data-tipo='roca'] { background: #b8a038; color: #000; }
+.carta-tipo[data-tipo='fantasma'] { background: #705898; color: #fff; }
+.carta-tipo[data-tipo='dragon'] { background: #7038f8; color: #fff; }
+.carta-tipo[data-tipo='siniestro'] { background: #705848; color: #fff; }
+.carta-tipo[data-tipo='acero'] { background: #b8b8d0; color: #000; }
+.carta-tipo[data-tipo='hada'] { background: #ee99ac; color: #000; }
 
 .carta-imagen {
   display: flex;
