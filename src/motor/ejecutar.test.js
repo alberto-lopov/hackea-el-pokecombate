@@ -16,6 +16,7 @@ import ejercicio15 from '../ejercicios/15-equipo-recuento.js';
 import ejercicio16 from '../ejercicios/16-equipo-mas-fuerte.js';
 import ejercicio17 from '../ejercicios/17-equipo-centro-pokemon.js';
 import ejercicio18 from '../ejercicios/18-equipo-fichas.js';
+import ejercicio19 from '../ejercicios/19-funcion-entrenamiento.js';
 import ejercicio22 from '../ejercicios/22-objeto-pokemon.js';
 import ejercicio23 from '../ejercicios/23-clase-pokemon.js';
 
@@ -300,6 +301,37 @@ elegir(masFuerte);`;
       clave: 'registro.presentacion',
       params: { ficha: 'Bulbasaur (Planta)' },
     });
+  });
+});
+
+// Ejercicio de definir y llamar una función (19). Patrón de llamadas
+// prerrellenadas del tema funciones: el alumno escribe la definición, las
+// llamadas del andamiaje la ejecutan y los casos comprueban el efecto sobre
+// el mundo, como en cualquier otro ejercicio.
+describe('ejecutarEjercicio · funciones, definir y llamar (19)', () => {
+  it('se supera escribiendo el cuerpo de la función', () => {
+    const codigo = ejercicio19.codigoInicial.replace(
+      '  ____;\n  ____;',
+      '  machacarSaco();\n  meditar();',
+    );
+    expect(ejecutarEjercicio(ejercicio19, codigo).superado).toBe(true);
+  });
+
+  it('entrenar fuera de la función (una sola vez) no supera los casos', () => {
+    const codigo = `const { dias } = plan;
+function entrenar() {}
+machacarSaco();
+meditar();
+for (let dia = 1; dia <= dias; dia = dia + 1) {
+  entrenar();
+}`;
+    const resultado = ejecutarEjercicio(ejercicio19, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
+    expect(ejecutarEjercicio(ejercicio19, ejercicio19.codigoInicial).superado).toBe(false);
   });
 });
 

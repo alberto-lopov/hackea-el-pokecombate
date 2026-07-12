@@ -17,9 +17,11 @@ describe('ejerciciosAgrupados', () => {
     expect(grupos.find((g) => g.tema.tema === 'bucles').tema.titulo).toBe('Bucles');
   });
 
-  it('omite los temas que aún no tienen ejercicios', () => {
+  it('agrupa los ejercicios de funciones en su tema, mapeado a A.1.3', () => {
     const grupos = ejerciciosAgrupados();
-    expect(grupos.some((g) => g.tema.tema === 'funciones')).toBe(false);
+    const funciones = grupos.find((g) => g.tema.tema === 'funciones');
+    expect(funciones).toBeDefined();
+    expect(funciones.tema.saber).toBe('PRYC.2.A.1.3');
   });
 
   it('conserva el índice global de cada ejercicio, en orden, para la navegación', () => {

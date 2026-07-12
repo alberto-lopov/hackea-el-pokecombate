@@ -88,6 +88,8 @@ export default {
     zarpazo: '{atacante} araña a {defensor} y le quita {dano} puntos de vida.',
     recuento: 'Pokémon debilitados en el equipo: {cantidad}.',
     curacion: '{nombre} recupera toda su vida.',
+    saco: '{nombre} machaca el saco: su ataque sube a {ataque}.',
+    meditar: '{nombre} medita: su defensa sube a {defensa}.',
     presentacion: '¡Adelante, {ficha}!',
     eleccion: '¡{nombre}, yo te elijo!',
   },
@@ -258,6 +260,14 @@ export default {
         'Toca presentar al equipo. `map` recorre la lista y fabrica una lista nueva del mismo tamaño: para cada miembro guarda lo que devuelva la función flecha. Construye la ficha de cada Pokémon uniendo textos, como en «El apodo»: su `nombre`, un espacio y su `tipo` entre paréntesis, por ejemplo `"Pikachu (Eléctrico)"`. `presentar(...)` anunciará la lista resultante.',
       exito: '¡Presentación estelar! map ha convertido la lista de Pokémon en una lista de fichas, una por miembro.',
       pista: 'Devuelve `miembro.nombre + " (" + miembro.tipo + ")"`: el espacio y los paréntesis de la ficha son texto entre comillas.',
+    },
+    '19-funcion-entrenamiento': {
+      concepto: 'Funciones: definir y llamar',
+      titulo: 'La rutina de entrenamiento',
+      enunciado:
+        'Una función agrupa varios pasos bajo un nombre, para escribirlos una sola vez y repetirlos con una sola llamada. Machop entrena a diario la misma rutina: machacar el saco (sube su `ataque`) y meditar (sube su `defensa`). Escribe el cuerpo de la función `entrenar()` con esas dos acciones, `machacarSaco()` y `meditar()`; el código ya la llama una vez por cada día que dure el plan.',
+      exito: '¡Entrenamiento completado! Has escrito la rutina una sola vez y la función la ha repetido cada día.',
+      pista: 'En el cuerpo van las dos llamadas: `machacarSaco();` y `meditar();`.',
     },
     '22-objeto-pokemon': {
       concepto: 'Objetos',
