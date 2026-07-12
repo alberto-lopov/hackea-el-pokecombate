@@ -269,6 +269,14 @@ export default {
       exito: '¡Entrenamiento completado! Has escrito la rutina una sola vez y la función la ha repetido cada día.',
       pista: 'En el cuerpo van las dos llamadas: `machacarSaco();` y `meditar();`.',
     },
+    '20-funcion-botiquin': {
+      concepto: 'Funciones: parámetros',
+      titulo: 'El botiquín del equipo',
+      enunciado:
+        'Un parámetro hace que la misma función sirva para cualquier Pokémon: al que llegue en cada llamada, dentro de `atender` se le llama `pokemon`, sea quien sea. Completa la función para dar una poción, `darPocion(pokemon)`, solo a quien la necesita: los que tienen la `vida` por debajo de `30`. El código ya pasa revista al `equipo` llamando a `atender` con cada miembro.',
+      exito: '¡Botiquín bien administrado! La misma función ha decidido por cada miembro: poción a los malheridos y, a los sanos, ni gastarla.',
+      pista: 'La condición es `pokemon.vida < 30`, y dentro va `darPocion(pokemon);`.',
+    },
     '22-objeto-pokemon': {
       concepto: 'Objetos',
       titulo: '¡Yo te elijo!',

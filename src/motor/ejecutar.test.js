@@ -17,6 +17,7 @@ import ejercicio16 from '../ejercicios/16-equipo-mas-fuerte.js';
 import ejercicio17 from '../ejercicios/17-equipo-centro-pokemon.js';
 import ejercicio18 from '../ejercicios/18-equipo-fichas.js';
 import ejercicio19 from '../ejercicios/19-funcion-entrenamiento.js';
+import ejercicio20 from '../ejercicios/20-funcion-botiquin.js';
 import ejercicio22 from '../ejercicios/22-objeto-pokemon.js';
 import ejercicio23 from '../ejercicios/23-clase-pokemon.js';
 
@@ -332,6 +333,30 @@ for (let dia = 1; dia <= dias; dia = dia + 1) {
 
   it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
     expect(ejecutarEjercicio(ejercicio19, ejercicio19.codigoInicial).superado).toBe(false);
+  });
+});
+
+// Ejercicio de parámetros (20): la misma función atiende a cada miembro del
+// equipo que le pasa el forEach prerrellenado.
+describe('ejecutarEjercicio · funciones con parámetros (20)', () => {
+  it('se supera dando la poción solo a los malheridos', () => {
+    const codigo = ejercicio20.codigoInicial
+      .replace('if (____)', 'if (pokemon.vida < 30)')
+      .replace('____;', 'darPocion(pokemon);');
+    expect(ejecutarEjercicio(ejercicio20, codigo).superado).toBe(true);
+  });
+
+  it('dar la poción sin condición cura de más y no supera los casos', () => {
+    const codigo = ejercicio20.codigoInicial
+      .replace('if (____)', 'if (true)')
+      .replace('____;', 'darPocion(pokemon);');
+    const resultado = ejecutarEjercicio(ejercicio20, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
+    expect(ejecutarEjercicio(ejercicio20, ejercicio20.codigoInicial).superado).toBe(false);
   });
 });
 
