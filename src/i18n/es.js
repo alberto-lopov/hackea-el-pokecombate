@@ -277,6 +277,14 @@ export default {
       exito: '¡Botiquín bien administrado! La misma función ha decidido por cada miembro: poción a los malheridos y, a los sanos, ni gastarla.',
       pista: 'La condición es `pokemon.vida < 30`, y dentro va `darPocion(pokemon);`.',
     },
+    '21-funcion-dano': {
+      concepto: 'Funciones: valor de retorno',
+      titulo: 'La fórmula del daño',
+      enunciado:
+        'Una función también puede calcular un resultado y entregarlo con `return` a quien la llamó. Recupera la fórmula de «El daño del golpe»: el `ataque` del atacante menos la `defensa` del defensor. Haz que `calcularDano` la devuelva usando sus dos parámetros; el código ya la usa dos veces, una contra cada rival del Team Rocket.',
+      exito: '¡Doble golpe! La misma fórmula, escrita una sola vez, ha calculado el daño justo contra cada rival.',
+      pista: 'Devuelve `atacante.ataque - defensor.defensa`: los parámetros son los Pokémon de cada llamada.',
+    },
     '22-objeto-pokemon': {
       concepto: 'Objetos',
       titulo: '¡Yo te elijo!',

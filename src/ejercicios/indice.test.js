@@ -22,6 +22,7 @@ describe('ejerciciosAgrupados', () => {
     const funciones = grupos.find((g) => g.tema.tema === 'funciones');
     expect(funciones).toBeDefined();
     expect(funciones.tema.saber).toBe('PRYC.2.A.1.3');
+    expect(funciones.ejercicios).toHaveLength(3);
   });
 
   it('conserva el índice global de cada ejercicio, en orden, para la navegación', () => {

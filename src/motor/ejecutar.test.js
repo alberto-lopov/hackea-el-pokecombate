@@ -18,6 +18,7 @@ import ejercicio17 from '../ejercicios/17-equipo-centro-pokemon.js';
 import ejercicio18 from '../ejercicios/18-equipo-fichas.js';
 import ejercicio19 from '../ejercicios/19-funcion-entrenamiento.js';
 import ejercicio20 from '../ejercicios/20-funcion-botiquin.js';
+import ejercicio21 from '../ejercicios/21-funcion-dano.js';
 import ejercicio22 from '../ejercicios/22-objeto-pokemon.js';
 import ejercicio23 from '../ejercicios/23-clase-pokemon.js';
 
@@ -357,6 +358,35 @@ describe('ejecutarEjercicio · funciones con parámetros (20)', () => {
 
   it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
     expect(ejecutarEjercicio(ejercicio20, ejercicio20.codigoInicial).superado).toBe(false);
+  });
+});
+
+// Ejercicio de valor de retorno (21): el return del alumno se aplica al mundo
+// a través de las llamadas prerrellenadas contra dos rivales.
+describe('ejecutarEjercicio · funciones con valor de retorno (21)', () => {
+  it('se supera devolviendo ataque menos defensa', () => {
+    const codigo = ejercicio21.codigoInicial.replace(
+      'return ____;',
+      'return atacante.ataque - defensor.defensa;',
+    );
+    expect(ejecutarEjercicio(ejercicio21, codigo).superado).toBe(true);
+  });
+
+  it('devolver un número fijo falla en el caso con otros stats', () => {
+    const codigo = ejercicio21.codigoInicial.replace('return ____;', 'return 15;');
+    const resultado = ejecutarEjercicio(ejercicio21, codigo);
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('incorrecto');
+  });
+
+  it('si falta la definición, la llamada prerrellenada avisa de nombre no definido', () => {
+    const resultado = ejecutarEjercicio(ejercicio21, 'golpear(koffing, calcularDano(pokemon, koffing));');
+    expect(resultado.superado).toBe(false);
+    expect(resultado.motivo).toBe('error');
+  });
+
+  it('el andamiaje (huecos sin rellenar) no se da por superado', () => {
+    expect(ejecutarEjercicio(ejercicio21, ejercicio21.codigoInicial).superado).toBe(false);
   });
 });
 
