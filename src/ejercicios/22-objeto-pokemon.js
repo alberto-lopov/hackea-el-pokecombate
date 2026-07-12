@@ -12,7 +12,7 @@ import { esEleccionValida } from './eleccion.js';
 // de `sprite` para la foto y enseña el sprite de imagen rota si no carga.
 // El texto vive en el catálogo i18n por id.
 export default {
-  id: '19-objeto-pokemon',
+  id: '22-objeto-pokemon',
   tema: 'objetos',
   codigoInicial: `// ¡Inventa tu propio Pokémon! Un objeto agrupa en propiedades
 // todos los datos de una misma cosa. Rellena los huecos:

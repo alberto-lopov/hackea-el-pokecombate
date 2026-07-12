@@ -259,7 +259,7 @@ export default {
       exito: '¡Presentación estelar! map ha convertido la lista de Pokémon en una lista de fichas, una por miembro.',
       pista: 'Devuelve `miembro.nombre + " (" + miembro.tipo + ")"`: el espacio y los paréntesis de la ficha son texto entre comillas.',
     },
-    '19-objeto-pokemon': {
+    '22-objeto-pokemon': {
       concepto: 'Objetos',
       titulo: '¡Yo te elijo!',
       enunciado:
@@ -267,7 +267,7 @@ export default {
       exito: '¡Ahí está tu Pokémon, con su carta y su foto! Un objeto guarda juntos todos los datos de una misma cosa.',
       pista: 'Los textos van entre comillas: `nombre: "Dracofuego"`, `sprite: "https://…"` (una dirección que empiece por http). El ataque es un número: `ataque: 70`.',
     },
-    '20-clase-pokemon': {
+    '23-clase-pokemon': {
       concepto: 'Clases y constructores',
       titulo: 'La fábrica de Pokémon',
       enunciado:

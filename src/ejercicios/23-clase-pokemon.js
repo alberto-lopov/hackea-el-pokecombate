@@ -11,7 +11,7 @@ import { esEleccionValida } from './eleccion.js';
 // elección en el registro, igual que en el 19. El texto vive en el catálogo
 // i18n por id.
 export default {
-  id: '20-clase-pokemon',
+  id: '23-clase-pokemon',
   tema: 'objetos',
   codigoInicial: `// Una clase es el molde con el que se fabrican objetos: el
 // constructor recibe los datos y los guarda en el objeto (this).

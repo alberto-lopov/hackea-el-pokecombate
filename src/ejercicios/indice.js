@@ -16,13 +16,13 @@ import ejercicio15 from './15-equipo-recuento.js';
 import ejercicio16 from './16-equipo-mas-fuerte.js';
 import ejercicio17 from './17-equipo-centro-pokemon.js';
 import ejercicio18 from './18-equipo-fichas.js';
-import ejercicio19 from './19-objeto-pokemon.js';
-import ejercicio20 from './20-clase-pokemon.js';
+import ejercicio22 from './22-objeto-pokemon.js';
+import ejercicio23 from './23-clase-pokemon.js';
 import { tituloTema } from '../i18n/index.js';
 
 // Lista ordenada de los ejercicios de la plataforma. El orden define la
 // progresión de dificultad y la navegación anterior/siguiente.
-export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05, ejercicio06, ejercicio07, ejercicio08, ejercicio09, ejercicio10, ejercicio11, ejercicio12, ejercicio13, ejercicio14, ejercicio15, ejercicio16, ejercicio17, ejercicio18, ejercicio19, ejercicio20];
+export const ejercicios = [ejercicio01, ejercicio02, ejercicio03, ejercicio04, ejercicio05, ejercicio06, ejercicio07, ejercicio08, ejercicio09, ejercicio10, ejercicio11, ejercicio12, ejercicio13, ejercicio14, ejercicio15, ejercicio16, ejercicio17, ejercicio18, ejercicio22, ejercicio23];
 
 // Ids de los ejercicios existentes, para las consultas de progreso que deben
 // ignorar ids retirados (ver estado/progreso.js → contarSuperados).
