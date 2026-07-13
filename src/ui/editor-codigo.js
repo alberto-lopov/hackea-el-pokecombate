@@ -2,6 +2,19 @@ import { LitElement, html } from 'lit';
 import { EditorView, basicSetup } from 'codemirror';
 import { javascript } from '@codemirror/lang-javascript';
 import { oneDark } from '@codemirror/theme-one-dark';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
+import { t } from '../i18n/index.js';
+
+// El gris de comentarios de One Dark (#7d8799) no llega al contraste AA
+// (4.5:1) sobre el fondo del editor, y el andamiaje didáctico vive en los
+// comentarios. Este estilo lo sustituye por un gris más claro que sí cumple
+// sobre el fondo y sobre la línea activa. Los estilos de resaltado montados
+// antes ganan en el CSS generado, así que esta extensión debe ir ANTES que
+// oneDark en la lista de extensiones.
+const comentariosAccesibles = syntaxHighlighting(
+  HighlightStyle.define([{ tag: tags.comment, color: '#9aa5b5' }])
+);
 
 // Componente que aloja un editor CodeMirror 6 con resaltado de JavaScript y el
 // tema One Dark. CodeMirror gestiona su propio DOM, así que el EditorView se
@@ -19,7 +32,12 @@ export class EditorCodigo extends LitElement {
       extensions: [
         basicSetup,
         javascript(),
+        comentariosAccesibles,
         oneDark,
+        // El contenteditable de CodeMirror es un textbox ARIA y necesita
+        // nombre accesible; sin él, el lector de pantalla anuncia un campo
+        // anónimo.
+        EditorView.contentAttributes.of({ 'aria-label': t('interfaz.editor.aria') }),
         // Avisa hacia arriba cuando el alumno edita, para que quien aloja el
         // editor pueda persistir el código sin acoplar este componente al
         // almacén. Los cambios programáticos (ponerCodigo) no cuentan: solo

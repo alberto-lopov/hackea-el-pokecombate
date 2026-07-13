@@ -46,6 +46,9 @@ export default {
       aria: 'Ejercicios',
       volver: '← Todos los ejercicios',
     },
+    editor: {
+      aria: 'Editor de código',
+    },
     ejercicio: {
       anterior: '← Anterior',
       siguiente: 'Siguiente →',

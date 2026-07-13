@@ -5,7 +5,7 @@
   --color-acento: #ffcb05; /* amarillo Pokémon */
   --color-acento-oscuro: #3b4cca; /* azul Pokémon */
   --color-acierto: #4caf50;
-  --color-fallo: #e53935;
+  --color-fallo: #ff6b6b; /* rojo con contraste AA (>=4.5:1) como texto sobre fondo y panel */
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -435,7 +435,7 @@ editor-codigo {
 
 .badge-invalido {
   background: var(--color-fallo);
-  color: #fff;
+  color: #2d090b; /* texto oscuro: el blanco no da contraste AA sobre este rojo */
 }
 
 .item-codigo {
@@ -473,7 +473,7 @@ editor-codigo {
 
 .boton-reiniciar:hover {
   background: var(--color-fallo);
-  color: #fff;
+  color: var(--color-fondo); /* texto oscuro: el blanco no da contraste AA sobre este rojo */
 }
 
 /* En pantallas estrechas la descripción deja de ir a la derecha y pasa arriba,
@@ -630,7 +630,7 @@ carta-entrenador + .cartas {
 /* La carta de un rival (Team Rocket) se distingue con borde y fondo rojizos. */
 .carta-rival {
   border-color: var(--color-fallo);
-  background: linear-gradient(180deg, #4a2b33, #3a2229);
+  background: linear-gradient(180deg, #452831, #3a2229); /* tope oscurecido: la etiqueta Team Rocket necesita AA sobre él */
 }
 
 .carta-equipo {
