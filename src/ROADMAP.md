@@ -87,6 +87,11 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
   - [x] Las vistas se repintan al cambiar el idioma: todos los componentes con texto visible (lista, barra, pantalla de ejercicio, carta) están suscritos al store de idioma (mismo patrón observable que el progreso).
   - [ ] **Catálogo en inglés + selector de idioma: DENTRO del alcance del TFM** (decisión del autor 2026-07-18; sustituye al planteamiento anterior de "decidir al implantar"). El cap. 7 de la memoria declara el inglés como parte del proyecto y deja como trabajo futuro solo los idiomas ligados a la composición real del grupo (señaladamente el francés si predomina alumnado de escolarización marroquí). Contexto previo: duda resuelta con el tutor (2026-07-02), la i18n se cuenta como medida DUA en 5.1.6. Contexto: la programación del IES Salduba cita las culturas marroquí, filipina y rusa; en el padrón de Marbella (2026, 36 % de extranjeros y 155 nacionalidades) la marroquí es la nacionalidad extranjera más numerosa, seguida de la británica, la ucraniana y la rusa. **Inglés** como opción por defecto (máxima cobertura: nativos británicos/estadounidenses, cooficial en Filipinas, lengua franca del alumnado ruso/ucraniano/nórdico y primera lengua extranjera que ya cursa todo el alumnado); **francés** como alternativa seria si el grupo concentra alumnado marroquí (lengua vehicular de la escolarización en Marruecos).
 
+## Publicación (apuntado el 2026-07-18)
+
+- [ ] **Despliegue en GitHub Pages (github.io) con la build de Vite**, para que la plataforma sea accesible desde el navegador sin clonar el repo. Investigar: opción `base` de Vite (Pages sirve bajo `/<repo>/`, las rutas relativas de la build deben resolver ahí), workflow de despliegue (GitHub Actions oficial de Pages contra `dist/`) y comprobar que el Web Worker y la PokéAPI funcionan servidos desde Pages.
+- [ ] **Extraer el historial `[code]` al repositorio público** (GPL v3 + PDF del TFM): método completo documentado en el CLAUDE.md de la raíz (clon espejo + `git filter-repo` con commit callback por prefijo + verificación cruzada por rutas). Ejecutarlo solo cuando el usuario lo pida.
+
 ## Deuda técnica y notas de arquitectura
 
 Puntos menores detectados en la revisión de arquitectura (ninguno bloquea; ordenados por valor). No son bugs, son cosas a contemplar cuando el proyecto crezca.
