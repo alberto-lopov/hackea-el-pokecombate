@@ -111,6 +111,9 @@ app-root {
 barra-lateral {
   display: flex;
   flex-shrink: 0;
+  /* La columna conserva el fondo de panel hasta el pie aunque el nav interior
+     (pegajoso, con scroll propio) sea más corto que la página. */
+  background: var(--color-panel);
 }
 
 pantalla-ejercicio {
@@ -119,8 +122,11 @@ pantalla-ejercicio {
   min-width: 0;
 }
 
-/* Barra lateral de navegación entre niveles. Se estira en vertical dentro de su
-   host (display: flex), así que su fondo cubre toda la altura. */
+/* Barra lateral de navegación entre niveles. El nav es pegajoso y con scroll
+   vertical propio, acotado a la ventana: una lista larga de niveles se
+   desplaza dentro de la barra y no estira la página (la altura de la página
+   la dictan la escena y el codebox, no la lista). El fondo de panel a toda
+   altura lo pone el host (ver barra-lateral más arriba). */
 .barra-lateral {
   width: 240px;
   padding: 1.5rem 1rem;
@@ -128,6 +134,11 @@ pantalla-ejercicio {
   display: grid;
   gap: 1.25rem;
   align-content: start;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
 }
 
 /* Tres zonas de la pantalla de ejercicio: la navegación es la barra lateral
@@ -592,7 +603,8 @@ details[open] > summary .chevron {
     padding-left: 0;
   }
 
-  /* La barra lateral pasa a ser una barra horizontal con desplazamiento. */
+  /* La barra lateral pasa a ser una barra horizontal con desplazamiento; el
+     modo pegajoso con scroll vertical propio es solo del layout de columna. */
   .barra-lateral {
     width: 100%;
     display: flex;
@@ -600,6 +612,9 @@ details[open] > summary .chevron {
     gap: 1rem;
     overflow-x: auto;
     padding: 0.75rem 1rem;
+    position: static;
+    max-height: none;
+    align-self: auto;
   }
 
   .barra-volver {
