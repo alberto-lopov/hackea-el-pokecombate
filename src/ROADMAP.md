@@ -36,7 +36,7 @@ Orden de ataque (de más a menos crítico/irreversible): arquitectura base → c
 - [x] `app-root` con estado de pantalla (lista ↔ ejercicio) como única fuente de verdad de la navegación; las pantallas son componentes controlados (reciben índice, emiten eventos).
 - [x] `barra-lateral`: navegación entre niveles desde la pantalla de ejercicio, con el nivel actual resaltado.
 - [x] `pantalla-lista`: ejercicios agrupados por temas (saberes `PRYC.2.A.x`), con superados señalizados.
-- [ ] Temas plegables (collapsible) en la lista y/o la barra lateral, con el del ejercicio actual abierto por defecto, para que el grupo de niveles no ocupe tanto cuando crezcan.
+- [x] **Temas plegables** en la lista y la barra lateral (2026-07-19): `<details>`/`<summary>` nativos (teclado y lector de pantalla gratis, sin ARIA a mano), chevron propio que gira al abrir. En la lista todos abiertos de inicio; en la barra solo el tema del ejercicio activo, que se reabre al navegar hacia él sin tocar los pliegues manuales del alumno (el `open` no va bindeado en la plantilla: los toggles sobreviven a los repintados de progreso e idioma). Además, la barra tiene **scroll vertical propio y posición pegajosa** (acotada a la altura de la ventana): una lista larga de niveles se desplaza dentro de la barra sin estirar la página, cuya altura dictan la escena y el codebox.
 - [x] Rediseñar el layout de la pantalla de ejercicio en tres zonas: navegación (barra lateral) · centro (anterior/siguiente arriba, cartas de combate y codebox) · descripción del ejercicio a la derecha.
 
 ## 4. Diseño didáctico de ejercicios
