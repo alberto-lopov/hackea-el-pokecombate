@@ -54,7 +54,7 @@ describe('ejecutarEnMundo', () => {
     const mundo = mundoDePrueba();
     const resultado = ejecutarEnMundo(mundo, 'inexistente = 5;');
     expect(resultado.ok).toBe(false);
-    expect(resultado.mensaje).toBeTruthy();
+    expect(resultado.error.clave).toBeTruthy();
   });
 
   it('captura los errores de sintaxis en vez de lanzarlos', () => {
@@ -114,7 +114,7 @@ describe('ejecutarEjercicio', () => {
     const resultado = ejecutarEjercicio(ejercicioCondicional(), codigo);
     expect(resultado.superado).toBe(false);
     expect(resultado.motivo).toBe('error');
-    expect(resultado.mensaje).toMatch(/hueco/);
+    expect(resultado.error).toEqual({ clave: 'errores.hueco' });
   });
 
   it('valida un ejercicio real (07) con su solución correcta', () => {

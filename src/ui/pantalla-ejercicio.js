@@ -187,7 +187,8 @@ export class PantallaEjercicio extends LitElement {
 
   // Compone el mensaje que se muestra al alumno a partir del motivo que devuelve
   // el motor (que ya no conoce la prosa): éxito y pista salen del texto del
-  // ejercicio (con genéricos de reserva); el error ya viene traducido.
+  // ejercicio (con genéricos de reserva); el error llega como { clave, params }
+  // y se traduce aquí, en el hilo principal, con el idioma activo de verdad.
   mensajeResultado(resultado, ejercicio) {
     const textos = textoEjercicio(ejercicio.id);
     if (resultado.motivo === 'superado') {
@@ -199,7 +200,7 @@ export class PantallaEjercicio extends LitElement {
     if (resultado.motivo === 'timeout') {
       return t('errores.timeout');
     }
-    return resultado.mensaje;
+    return t(resultado.error.clave, resultado.error.params);
   }
 
   // Ejecuta el código en el Web Worker (hilo aparte con timeout): así un bucle

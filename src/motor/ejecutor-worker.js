@@ -10,7 +10,6 @@
 // deshabilita el botón con `ejecutando`). El worker es compartido, así que dos
 // ejecuciones simultáneas se pisarían (el timeout de una mataría a la otra). Si
 // algún día hace falta concurrencia, habría que encolar o rechazar aquí.
-import { t } from '../i18n/index.js';
 
 // Tope de ejecución. Holgado para cualquier ejercicio legítimo (operaciones
 // triviales) y corto para que un bucle infinito se note enseguida.
@@ -60,11 +59,12 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
       // El worker captura los errores del código del alumno en ejecutar.js, así
       // que esto solo salta ante un fallo inesperado del propio worker. Se
       // registra el detalle crudo en consola (para depurar) pero al alumno se le
-      // da un mensaje genérico traducido, nunca la jerga en inglés.
+      // da la clave del error genérico (la vista la traduce con t(), como
+      // cualquier otro error), nunca la jerga en inglés.
       limpiar();
       console.error('Fallo inesperado del worker:', evento.message);
       resolver({
-        resultado: { superado: false, motivo: 'error', mensaje: t('errores.interno') },
+        resultado: { superado: false, motivo: 'error', error: { clave: 'errores.interno' } },
         cartas: null,
         registro: null,
       });

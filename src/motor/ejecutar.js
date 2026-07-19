@@ -1,4 +1,4 @@
-import { traducirError } from './errores.js';
+import { clasificarError } from './errores.js';
 import { esPokemon, normalizarPokemon } from '../dominio/pokemon.js';
 
 // Ejecuta el código del alumno dentro de un mundo concreto, inyectando sus
@@ -17,7 +17,7 @@ export function ejecutarEnMundo(mundo, codigo) {
     funcion(...valores);
     return { ok: true };
   } catch (error) {
-    return { ok: false, mensaje: traducirError(error) };
+    return { ok: false, error: clasificarError(error) };
   }
 }
 
@@ -27,13 +27,14 @@ export function ejecutarEnMundo(mundo, codigo) {
 // catálogo i18n). Quien llama compone el mensaje a partir del motivo:
 //   'superado'   → todos los casos pasan.
 //   'incorrecto' → un caso no se cumple (procede mostrar la pista).
-//   'error'      → el código lanzó; `mensaje` ya viene traducido por errores.js.
+//   'error'      → el código lanzó; `error` es la { clave, params } que decide
+//                  errores.js, y la vista la traduce con t().
 export function ejecutarEjercicio(ejercicio, codigo) {
   for (const caso of ejercicio.casos) {
     const mundo = ejercicio.crearMundo(caso.params ?? {});
     const ejecucion = ejecutarEnMundo(mundo, codigo);
     if (!ejecucion.ok) {
-      return { superado: false, motivo: 'error', mensaje: ejecucion.mensaje, caso: caso.descripcion };
+      return { superado: false, motivo: 'error', error: ejecucion.error, caso: caso.descripcion };
     }
 
     if (!caso.comprobar(mundo)) {

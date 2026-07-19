@@ -1,13 +1,13 @@
-import { t } from '../i18n/index.js';
-
-// Traduce los errores de JavaScript a mensajes en clave Pokémon, para que el
+// Clasifica los errores de JavaScript en claves del catálogo i18n, para que el
 // alumno novel no se enfrente a la jerga cruda del lenguaje. Es una capa fina:
-// reconoce los errores más habituales y deja el resto con un mensaje genérico.
-// Decide la clave del mensaje; el texto vive en el catálogo i18n (ver
-// i18n/es.js → errores) para que se traduzca con el resto de la interfaz.
-export function traducirError(error) {
+// reconoce los errores más habituales y deja el resto en la clave genérica.
+// Devuelve { clave, params }, nunca texto: la traducción la hace la vista con
+// t() en el hilo principal, donde el idioma activo es el correcto (el worker no
+// tiene localStorage y no puede saberlo). Mismo patrón que el registro de
+// combate.
+export function clasificarError(error) {
   if (error instanceof SyntaxError) {
-    return t('errores.sintaxis');
+    return { clave: 'errores.sintaxis' };
   }
 
   const mensaje = String(error?.message ?? '');
@@ -24,18 +24,18 @@ export function traducirError(error) {
   if (noDefinido) {
     // Los ejercicios marcan con ____ los huecos que el alumno debe rellenar.
     // Si quedan sin completar, JavaScript los toma por una variable inexistente:
-    // damos un mensaje específico en vez del genérico de variable desconocida.
+    // damos una clave específica en vez de la genérica de variable desconocida.
     if (/^_+$/.test(noDefinido[1])) {
-      return t('errores.hueco');
+      return { clave: 'errores.hueco' };
     }
-    return t('errores.noDefinido', { nombre: noDefinido[1] });
+    return { clave: 'errores.noDefinido', params: { nombre: noDefinido[1] } };
   }
 
   // «x is not a function» es común a los tres motores (Safari añade detalle
   // entre paréntesis después, que no molesta).
   const noFuncion = mensaje.match(/([\p{L}\p{N}_$]+) is not a function/u);
   if (noFuncion) {
-    return t('errores.noFuncion', { nombre: noFuncion[1] });
+    return { clave: 'errores.noFuncion', params: { nombre: noFuncion[1] } };
   }
 
   // Propiedad de algo que no existe. Chrome: «Cannot read/set properties of
@@ -47,8 +47,8 @@ export function traducirError(error) {
     mensaje.includes("can't access property") ||
     mensaje.includes('is not an object')
   ) {
-    return t('errores.propiedad');
+    return { clave: 'errores.propiedad' };
   }
 
-  return t('errores.generico', { mensaje });
+  return { clave: 'errores.generico', params: { mensaje } };
 }
