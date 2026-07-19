@@ -28,6 +28,14 @@ function obtenerWorker() {
   return worker;
 }
 
+// Desecha un worker inservible (muerto o bloqueado) y anula el singleton: la
+// próxima ejecución crea uno nuevo con obtenerWorker(). Único punto de desecho,
+// para que las rutas de fallo y de timeout no puedan divergir.
+function desecharWorker(w) {
+  w.terminate();
+  if (worker === w) worker = null;
+}
+
 // Ejecuta el código del ejercicio `id` en el worker y resuelve con
 // { resultado, cartas, registro }. En timeout, `resultado.motivo` es 'timeout'
 // y `cartas`/`registro` son null (el código nunca terminó, así que la escena se
@@ -56,19 +64,17 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
     }
 
     function alFallar(evento) {
-      // El worker captura los errores del código del alumno en ejecutar.js, así
-      // que esto solo salta ante un fallo inesperado del propio worker. Se
-      // registra el detalle crudo en consola (para depurar) pero al alumno se le
-      // da la clave del error genérico (la vista la traduce con t(), como
-      // cualquier otro error), nunca la jerga en inglés.
+      // El worker responde sus errores internos como resultado del trabajo y
+      // corta los throws diferidos del alumno (ver worker.js), así que este
+      // evento solo llega cuando el worker ha muerto de verdad (p. ej. falló al
+      // evaluar sus módulos) y no responderá ya nunca: se desecha para que no
+      // encadene timeouts como singleton muerto. Se registra el detalle crudo
+      // en consola (para depurar) pero al alumno se le da la clave del error
+      // genérico (la vista la traduce con t(), como cualquier otro error),
+      // nunca la jerga en inglés.
       limpiar();
       console.error('Fallo inesperado del worker:', evento.message);
-      // Un worker que dispara `error` puede haber muerto evaluando sus módulos
-      // y no responder ya nunca: si se conservara como singleton, todas las
-      // ejecuciones siguientes acabarían en timeout contra un worker muerto.
-      // Se desecha como en el timeout y la próxima ejecución crea uno nuevo.
-      w.terminate();
-      worker = null;
+      desecharWorker(w);
       resolver({
         resultado: { superado: false, motivo: 'error', error: { clave: 'errores.interno' } },
         cartas: null,
@@ -77,10 +83,7 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
     }
 
     const temporizador = setTimeout(() => {
-      // Mata el worker bloqueado y anula el singleton: la próxima llamada crea
-      // uno nuevo.
-      w.terminate();
-      worker = null;
+      desecharWorker(w);
       limpiar();
       resolver({ resultado: { superado: false, motivo: 'timeout' }, cartas: null, registro: null });
     }, timeout);
