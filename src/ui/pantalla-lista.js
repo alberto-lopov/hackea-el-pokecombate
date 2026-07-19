@@ -82,6 +82,10 @@ export class PantallaLista extends LitElement {
     URL.revokeObjectURL(url);
   }
 
+  // Los temas son <details> plegables, todos abiertos de inicio. El `open` de
+  // la plantilla es un atributo estático: Lit no lo reescribe al repintar, así
+  // que los pliegues manuales del alumno sobreviven a los repintados de
+  // progreso e idioma.
   render() {
     const grupos = ejerciciosAgrupados();
     const plural = t(this.superados === 1 ? 'interfaz.superadoSingular' : 'interfaz.superadoPlural');
@@ -101,8 +105,11 @@ export class PantallaLista extends LitElement {
 
         ${grupos.map(
           (grupo) => html`
-            <section class="tema">
-              <h2 class="tema-titulo">${grupo.tema.titulo}</h2>
+            <details class="tema" open>
+              <summary class="tema-encabezado">
+                <span class="chevron" aria-hidden="true">▸</span>
+                <h2 class="tema-titulo">${grupo.tema.titulo}</h2>
+              </summary>
               <p class="saber">${grupo.tema.saber}</p>
               <ul class="lista-ejercicios">
                 ${grupo.ejercicios.map(({ ejercicio, indice }) => {
@@ -131,7 +138,7 @@ export class PantallaLista extends LitElement {
                   `;
                 })}
               </ul>
-            </section>
+            </details>
           `,
         )}
 

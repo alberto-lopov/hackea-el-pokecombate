@@ -39,6 +39,7 @@ body {
 button:focus-visible,
 a:focus-visible,
 select:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid var(--color-acento);
   outline-offset: 2px;
@@ -260,8 +261,39 @@ editor-codigo {
   padding: 1.25rem;
 }
 
-.tema-titulo {
+/* Temas plegables (details/summary nativos, en la lista y en la barra): el
+   summary es el encabezado del tema y el estado abierto/plegado lo anuncia el
+   propio elemento, sin ARIA a mano. El marcador nativo se quita y lo sustituye
+   el chevron (un span aria-hidden en la plantilla) que gira al abrir. */
+.tema-encabezado,
+.barra-tema-titulo {
+  cursor: pointer;
+  list-style: none;
+}
+
+.tema-encabezado::-webkit-details-marker,
+.barra-tema-titulo::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  display: inline-block;
+  margin-right: 0.45rem;
+  transition: transform 0.15s ease;
+}
+
+details[open] > summary .chevron {
+  transform: rotate(90deg);
+}
+
+.tema-encabezado {
+  display: flex;
+  align-items: center;
   margin: 0 0 0.25rem;
+}
+
+.tema-titulo {
+  margin: 0;
 }
 
 .tarjeta-ejercicio {

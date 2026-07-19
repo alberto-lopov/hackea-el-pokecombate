@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import { ejerciciosAgrupados } from '../ejercicios/indice.js';
+import { ejercicios, ejerciciosAgrupados } from '../ejercicios/indice.js';
 import * as progreso from '../estado/progreso.js';
 import * as idioma from '../estado/idioma.js';
 import { t, textoEjercicio } from '../i18n/index.js';
@@ -40,6 +40,21 @@ export class BarraLateral extends LitElement {
     this.dispatchEvent(new CustomEvent('seleccionar', { detail: { indice }, bubbles: true }));
   }
 
+  // Los temas son <details> plegados por defecto; solo el del ejercicio activo
+  // se abre, y se reabre al navegar a un ejercicio de otro tema. El atributo
+  // `open` no va bindeado en la plantilla a propósito: así los pliegues y
+  // despliegues manuales del alumno sobreviven a los repintados (progreso,
+  // idioma) y aquí solo se abre el tema activo, sin tocar los demás.
+  abrirTemaActivo() {
+    const tema = ejercicios[this.indice]?.tema;
+    const detalles = this.querySelector(`details[data-tema="${tema}"]`);
+    if (detalles) detalles.open = true;
+  }
+
+  updated(cambios) {
+    if (cambios.has('indice')) this.abrirTemaActivo();
+  }
+
   irALista() {
     this.dispatchEvent(new CustomEvent('ir-a-lista', { bubbles: true }));
   }
@@ -54,8 +69,10 @@ export class BarraLateral extends LitElement {
         </button>
         ${grupos.map(
           (grupo) => html`
-            <div class="barra-tema">
-              <p class="barra-tema-titulo">${grupo.tema.titulo}</p>
+            <details class="barra-tema" data-tema=${grupo.tema.tema}>
+              <summary class="barra-tema-titulo">
+                <span class="chevron" aria-hidden="true">▸</span>${grupo.tema.titulo}
+              </summary>
               <ul class="barra-lista">
                 ${grupo.ejercicios.map(
                   ({ ejercicio, indice }) => html`
@@ -82,7 +99,7 @@ export class BarraLateral extends LitElement {
                   `,
                 )}
               </ul>
-            </div>
+            </details>
           `,
         )}
       </nav>
