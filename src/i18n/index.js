@@ -1,11 +1,12 @@
 import { idiomaActual, IDIOMA_POR_DEFECTO } from '../estado/idioma.js';
 import es from './es.js';
+import en from './en.js';
 
 // Resolutor de texto dependiente del idioma activo (ver estado/idioma.js). Lee
 // del catálogo del idioma en curso y, si falta una clave, cae al idioma por
 // defecto. Todo el texto visible pasa por aquí para que añadir un idioma sea
 // solo añadir un catálogo, sin tocar las vistas.
-const catalogos = { es };
+const catalogos = { es, en };
 
 function catalogo(idioma) {
   return catalogos[idioma] ?? catalogos[IDIOMA_POR_DEFECTO];

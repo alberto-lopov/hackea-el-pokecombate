@@ -1,12 +1,10 @@
 // Idioma activo de la interfaz, persistido en localStorage. Mismo patrón
 // observable que progreso.js: mantiene un valor en memoria, lo reescribe en cada
 // cambio y avisa a los oyentes para que las vistas que muestran texto se
-// repinten. De momento solo hay un idioma (español); el store existe para que
-// añadir un selector y un segundo idioma sea trivial y no haya que recablear las
-// vistas. Ver [[i18n]].
+// repinten. Ver [[i18n]].
 const CLAVE_IDIOMA = 'pokemon-idioma';
 
-export const IDIOMAS = ['es'];
+export const IDIOMAS = ['es', 'en'];
 export const IDIOMA_POR_DEFECTO = 'es';
 
 function cargar() {

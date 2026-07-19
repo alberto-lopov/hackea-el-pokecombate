@@ -32,7 +32,7 @@ src/
 ├── ejercicios/ NN-*.js             un ejercicio por fichero (solo mecánica; el texto va en i18n).
 │               indice.js           lista ordenada, temas y agrupación por saber.
 ├── i18n/       index.js            resolutor del idioma activo: t(), tituloTema(), textoEjercicio().
-│               es.js               catálogo español (interfaz, errores, temas, ejercicios).
+│               es.js, en.js        catálogos por idioma (interfaz, errores, registro, temas, ejercicios).
 ├── estado/     progreso.js         persistencia en localStorage (superados + código).
 │               idioma.js           idioma activo (store observable, persistido).
 ├── ui/         app-root.js         shell y única fuente de verdad de la navegación.
@@ -153,10 +153,10 @@ Es además un **store observable**: cada mutación pasa por `guardar()`, que per
 
 ## Internacionalización (i18n)
 
-**Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). De momento solo hay español; no hay selector todavía.
+**Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). Hay dos idiomas: español (por defecto) e inglés; no hay selector todavía.
 
-- **`estado/idioma.js`**: store observable del idioma activo (mismo patrón que `progreso.js`), persistido en `localStorage` (`pokemon-idioma`), seguro sin almacenamiento (Node/tests caen a `'es'`). API: `idiomaActual`, `cambiarIdioma`, `suscribir`. Hoy `IDIOMAS = ['es']`.
-- **`i18n/es.js`**: el catálogo, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `registro` (entradas del registro de combate), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`.**
+- **`estado/idioma.js`**: store observable del idioma activo (mismo patrón que `progreso.js`), persistido en `localStorage` (`pokemon-idioma`), seguro sin almacenamiento (Node/tests caen a `'es'`). API: `idiomaActual`, `cambiarIdioma`, `suscribir`. Hoy `IDIOMAS = ['es', 'en']`.
+- **`i18n/es.js` y `i18n/en.js`**: los catálogos, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `registro` (entradas del registro de combate), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`**; un test de paridad en `i18n/index.test.js` vigila que los catálogos tengan exactamente las mismas claves. En el inglés, los identificadores y valores del código citados en los enunciados se quedan en español (se glosan entre paréntesis cuando hace falta) y la narrativa usa las frases canónicas inglesas de Pokémon ("It's super effective!", "fainted", "I choose you!").
 - **`i18n/index.js`**: `t(clave, params)` baja por ruta de puntos (`'interfaz.lista.titulo'`) e interpola `{marcadores}`; si la clave no existe devuelve la propia clave (el fallo se ve en pantalla). `tituloTema(tema)` resuelve el título de un tema por su identificador. `textoEjercicio(id)` devuelve el bundle de texto del ejercicio.
 - **Regla**: ningún literal visible nuevo se escribe en una vista; va al catálogo y se lee con `t()` / `textoEjercicio()`. No se traducen los códigos de saber (`PRYC.2.A.x`) ni los identificadores del código.
 - **Límite deliberado (codebox y stats de la carta)**: el `codigoInicial` (código y sus comentarios) **se queda en español** en el fichero de ejercicio, no se externaliza. El alumno programa con identificadores en español por diseño; la traducción cubre las consignas, no el código. Por la misma razón, las **etiquetas de stats de la carta** (Vida, Ataque, Defensa) van fijas en español fuera del catálogo: nombran los mismos datos que el alumno maneja en el código (`pokemon.ataque`, `vida < 20`), y traducirlas rompería la correspondencia carta ↔ código. Documentar así la medida en la memoria, sin venderla como localización total.
