@@ -49,8 +49,11 @@ export class PantallaCorreccion extends LitElement {
 
   // Procesa los ficheros elegidos uno a uno. La verificación es en serie (await
   // por solución): el worker es single-flight y dos ejecuciones simultáneas se
-  // pisarían. Se reasigna `entregas` tras cada fichero para ir mostrando avance.
+  // pisarían. Por lo mismo, mientras se procesa un lote no puede arrancar otro
+  // (el input queda deshabilitado y esta guarda cubre la carrera del cambio en
+  // vuelo). Se reasigna `entregas` tras cada fichero para ir mostrando avance.
   async alCargarFicheros(evento) {
+    if (this.procesando) return;
     const ficheros = [...evento.target.files];
     // Vacía el input para poder volver a elegir el mismo fichero más tarde.
     evento.target.value = '';
@@ -207,6 +210,7 @@ export class PantallaCorreccion extends LitElement {
             accept="application/json,.json"
             multiple
             class="sr-only"
+            ?disabled=${this.procesando}
             @change=${this.alCargarFicheros}
           />
           ${t('interfaz.correccion.cargar')}

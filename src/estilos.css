@@ -394,6 +394,18 @@ editor-codigo {
   outline-offset: 2px;
 }
 
+/* Mientras se verifica un lote el input va deshabilitado (el worker es
+   single-flight: dos lotes a la vez se pisarían) y el botón lo refleja. */
+.boton-cargar:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton-cargar:has(input:disabled):hover {
+  background: transparent;
+  color: var(--color-texto);
+}
+
 .correccion-procesando,
 .correccion-vacio {
   margin-top: 1.5rem;
