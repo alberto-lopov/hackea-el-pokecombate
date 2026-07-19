@@ -8,6 +8,10 @@
 // "I choose you!").
 export default {
   interfaz: {
+    tituloApp: 'Pokémon · Learn to Program',
+    idioma: {
+      selector: 'Interface language',
+    },
     superadoSingular: 'cleared',
     superadoPlural: 'cleared',
     superadoSr: ' (cleared)',

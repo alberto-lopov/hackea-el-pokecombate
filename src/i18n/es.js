@@ -10,6 +10,10 @@
 // traducen: son contenido técnico, no consigna.
 export default {
   interfaz: {
+    tituloApp: 'Pokémon · Aprende a programar',
+    idioma: {
+      selector: 'Idioma de la interfaz',
+    },
     superadoSingular: 'superado',
     superadoPlural: 'superados',
     superadoSr: ' (superado)',

@@ -38,6 +38,7 @@ body {
    Solo en :focus-visible para no mostrarlo en clics de ratón. */
 button:focus-visible,
 a:focus-visible,
+select:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid var(--color-acento);
   outline-offset: 2px;
@@ -60,14 +61,50 @@ a:focus-visible,
   gap: 1.25rem;
 }
 
+/* El shell es una columna de alto mínimo la ventana: barra superior arriba y
+   la pantalla activa ocupando el resto (así los banners laterales del
+   ejercicio llegan hasta el fondo sin sumar scroll por la barra). */
+app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior global, común a las tres pantallas: hoy solo aloja el
+   selector de idioma. Es el landmark banner de la página, fuera del <main>
+   de cada pantalla. */
+.barra-superior {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.4rem 1.5rem;
+  background: var(--color-panel);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.selector-idioma {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.selector-idioma select {
+  font: inherit;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+}
+
 /* Pantalla de ejercicio: barra lateral + contenido. Los hosts de los
    componentes son los ítems flex; align-items: stretch los iguala en altura y
-   min-height: 100vh asegura que los banners laterales lleguen hasta el fondo de
-   la página aunque el contenido del centro sea más corto. */
+   flex: 1 la estira hasta el fondo de la columna del shell aunque el contenido
+   del centro sea más corto. */
 .disposicion {
   display: flex;
   align-items: stretch;
-  min-height: 100vh;
+  flex: 1;
 }
 
 barra-lateral {

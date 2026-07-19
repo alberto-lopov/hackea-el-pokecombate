@@ -41,6 +41,7 @@ src/
 │               barra-lateral.js    navegación entre niveles.
 │               carta-pokemon.js    carta con stats reactivos y destello.
 │               carta-entrenador.js el alumno en escena: sprite (Red) + registro de combate.
+│               selector-idioma.js  selector del idioma de la interfaz (barra superior global).
 │               editor-codigo.js    aloja CodeMirror de forma estable.
 │               formato-texto.js    marcado ligero (backticks → código) para los enunciados.
 └── main.js     registra <app-root>.
@@ -153,7 +154,7 @@ Es además un **store observable**: cada mutación pasa por `guardar()`, que per
 
 ## Internacionalización (i18n)
 
-**Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). Hay dos idiomas: español (por defecto) e inglés; no hay selector todavía.
+**Todo el texto visible está externalizado** a un catálogo por idioma, para que añadir un idioma sea **añadir un fichero** y no recablear las vistas (medida DUA de representación múltiple). Hay dos idiomas: español (por defecto) e inglés, con selector en la barra superior global (`ui/selector-idioma.js`, montado por `app-root`, que también mantiene `<html lang>` y el `<title>` alineados con el idioma activo).
 
 - **`estado/idioma.js`**: store observable del idioma activo (mismo patrón que `progreso.js`), persistido en `localStorage` (`pokemon-idioma`), seguro sin almacenamiento (Node/tests caen a `'es'`). API: `idiomaActual`, `cambiarIdioma`, `suscribir`. Hoy `IDIOMAS = ['es', 'en']`.
 - **`i18n/es.js` y `i18n/en.js`**: los catálogos, en secciones `interfaz` (chrome), `errores` (mensajes del motor), `registro` (entradas del registro de combate), `temas` (título por identificador de tema) y `ejercicios` (texto por id del ejercicio: `concepto`, `titulo`, `enunciado`, `exito`, `pista`). **Añadir un idioma = añadir `i18n/<código>.js` con la misma forma y registrarlo en `index.js`**; un test de paridad en `i18n/index.test.js` vigila que los catálogos tengan exactamente las mismas claves. En el inglés, los identificadores y valores del código citados en los enunciados se quedan en español (se glosan entre paréntesis cuando hace falta) y la narrativa usa las frases canónicas inglesas de Pokémon ("It's super effective!", "fainted", "I choose you!").
