@@ -487,6 +487,12 @@ editor-codigo {
   color: #2d090b; /* texto oscuro: el blanco no da contraste AA sobre este rojo */
 }
 
+.badge-neutro {
+  /* Sin veredicto (fallo de la plataforma al verificar): ni verde ni rojo. */
+  background: #9aa5b5;
+  color: #10141c; /* contraste ~6:1 sobre este gris, AA holgado */
+}
+
 .item-codigo {
   grid-column: 1 / -1;
   font-size: 0.85rem;

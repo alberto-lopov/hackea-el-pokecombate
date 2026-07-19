@@ -87,7 +87,17 @@ export class PantallaCorreccion extends LitElement {
       const codigo = soluciones[id];
       if (codigo === undefined) continue;
       const { resultado } = await ejecutarEnWorker(id, codigo);
-      items.push({ id, titulo: textoEjercicio(id).titulo, codigo, valido: resultado.superado });
+      // errores.interno es un fallo de la plataforma (worker muerto), nunca del
+      // código del alumno: ese item queda como no verificable, sin veredicto.
+      const infraestructura =
+        resultado.motivo === 'error' && resultado.error?.clave === 'errores.interno';
+      items.push({
+        id,
+        titulo: textoEjercicio(id).titulo,
+        codigo,
+        valido: resultado.superado,
+        infraestructura,
+      });
     }
 
     return {
@@ -101,17 +111,19 @@ export class PantallaCorreccion extends LitElement {
       desconocidos: Object.keys(soluciones).filter((id) => !idsEjercicios.includes(id)).length,
       noEntregados: idsEjercicios.filter((id) => soluciones[id] === undefined).length,
       validos: items.filter((item) => item.valido).length,
+      noVerificables: items.filter((item) => item.infraestructura).length,
     };
   }
 
   renderItem(item) {
+    const badge = item.valido
+      ? ['badge-valido', 'estadoValido']
+      : item.infraestructura
+        ? ['badge-neutro', 'estadoNoVerificable']
+        : ['badge-invalido', 'estadoInvalido'];
     return html`
       <li class="item-correccion">
-        <span class="badge ${item.valido ? 'badge-valido' : 'badge-invalido'}">
-          ${item.valido
-            ? t('interfaz.correccion.estadoValido')
-            : t('interfaz.correccion.estadoInvalido')}
-        </span>
+        <span class="badge ${badge[0]}">${t(`interfaz.correccion.${badge[1]}`)}</span>
         <span class="item-titulo">${item.titulo}</span>
         <details class="item-codigo">
           <summary>${t('interfaz.correccion.verCodigo')}</summary>
@@ -142,7 +154,10 @@ export class PantallaCorreccion extends LitElement {
     const solucionesPresentes = entrega.items.length + entrega.desconocidos;
     const recuentoInflado =
       typeof entrega.superados === 'number' && entrega.superados > solucionesPresentes;
-    const conFallos = entrega.validos < entrega.items.length || recuentoInflado;
+    // Los items no verificables (fallo de la plataforma, no del alumno) no
+    // cuentan como fallo: no deben teñir la entrega con la señal de fraude.
+    const conFallos =
+      entrega.validos < entrega.items.length - entrega.noVerificables || recuentoInflado;
     return html`
       <article class="entrega">
         <h2 class="entrega-titulo">${entrega.nombre}</h2>
@@ -168,6 +183,9 @@ export class PantallaCorreccion extends LitElement {
             validos: entrega.validos,
             total: entrega.items.length,
           })}
+          ${entrega.noVerificables > 0
+            ? html`· ${t('interfaz.correccion.noVerificables', { n: entrega.noVerificables })}`
+            : ''}
           ${entrega.noEntregados > 0
             ? html`· ${t('interfaz.correccion.noEntregados', { n: entrega.noEntregados })}`
             : ''}

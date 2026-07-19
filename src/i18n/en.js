@@ -40,8 +40,10 @@ export default {
         '⚠ It declares {superados} cleared but the file only holds {presentes} solutions: the tally was edited by hand.',
       noEntregados: '{n} not submitted',
       desconocidos: '{n} from exercises that no longer exist',
+      noVerificables: '{n} not verified due to a platform failure',
       estadoValido: 'Verified',
       estadoInvalido: 'Fails its test cases',
+      estadoNoVerificable: 'Could not be verified',
       verCodigo: 'View code',
     },
     barra: {

@@ -42,8 +42,10 @@ export default {
         '⚠ Declara {superados} superados pero el fichero solo trae {presentes} soluciones: recuento editado a mano.',
       noEntregados: '{n} sin entregar',
       desconocidos: '{n} de ejercicios que ya no existen',
+      noVerificables: '{n} sin verificar por un fallo de la plataforma',
       estadoValido: 'Verificada',
       estadoInvalido: 'No supera los casos',
+      estadoNoVerificable: 'No verificable',
       verCodigo: 'Ver código',
     },
     barra: {
