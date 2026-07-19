@@ -63,6 +63,12 @@ export function ejecutarEnWorker(id, codigo, { timeout = TIMEOUT_POR_DEFECTO } =
       // cualquier otro error), nunca la jerga en inglés.
       limpiar();
       console.error('Fallo inesperado del worker:', evento.message);
+      // Un worker que dispara `error` puede haber muerto evaluando sus módulos
+      // y no responder ya nunca: si se conservara como singleton, todas las
+      // ejecuciones siguientes acabarían en timeout contra un worker muerto.
+      // Se desecha como en el timeout y la próxima ejecución crea uno nuevo.
+      w.terminate();
+      worker = null;
       resolver({
         resultado: { superado: false, motivo: 'error', error: { clave: 'errores.interno' } },
         cartas: null,
