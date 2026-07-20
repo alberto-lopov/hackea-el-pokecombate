@@ -26,7 +26,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # node 24 (npm 11) para que coincida con el lock generado en local;
+          # node 20/22 traen npm 10, que rechaza el lock como desincronizado.
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
